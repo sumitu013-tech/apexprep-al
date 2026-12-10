@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexPrep AI — Global Mastery Platform</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Executive Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <button class="icon-btn menu-trigger" onclick="toggleMenu()" title="Menu">☰</button>
+        <div>
+          <h1>ApexPrep <span class="pro-tag">AI</span></h1>
+          <p id="day-badge">Release Day 1 • 2 Modules / Subject</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <select id="lang-select" class="lang-select" onchange="changeLanguage(this.value)" title="Select Language">
+          <option value="hinglish">Hinglish</option>
+          <option value="hindi">हिंदी</option>
+          <option value="english">English</option>
+        </select>
+        <button id="sound-btn" class="icon-btn" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- Sub-Header: Profile Mini-Pill, Global Rank & Revision -->
+    <div class="sub-bar">
+      <button class="rank-pill" onclick="openLeaderboard()" title="View Global Rank">
+        🏆 <span id="rank-label">Rank</span> <b id="global-rank-display">#--</b>
+      </button>
+      <div class="xp-pill">XP <b id="xp-count">0</b></div>
+      <button id="rev-btn" class="rev-btn" onclick="openRevision()">
+        <span id="rev-label">Revision</span> (<span id="rev-count">0</span>)
+      </button>
+    </div>
+
+    <!-- Subject Navigation Tabs -->
+    <nav id="subject-tabs" class="subject-tabs"></nav>
+
+    <!-- Main Content Viewport -->
+    <main id="main-view" class="main-view"></main>
+
+    <!-- Footer Controls -->
+    <footer class="bottom-bar">
+      <span id="lock-status">3-Tier Progressive Lock</span>
+      <button id="next-day-btn" class="next-day-btn" onclick="releaseNextDay()">+ Release Next Day</button>
+    </footer>
+  </div>
+
+  <!-- Slide-Out Navigation Menu Drawer -->
+  <div id="menu-drawer" class="drawer-overlay hidden" onclick="closeMenuOnOverlay(event)">
+    <div class="drawer-panel">
+      <div class="drawer-profile-card" onclick="closeMenu(); openProfileModal();">
+        <div class="avatar-circle" id="drawer-avatar">S</div>
+        <div style="flex:1; min-width:0;">
+          <div class="drawer-name" id="drawer-name">Student</div>
+          <div class="drawer-sub" id="drawer-exam">Target: SSC CGL • Edit Profile</div>
+        </div>
+        <span style="color:#60a5fa; font-size:12px;">✎</span>
+      </div>
+
+      <div class="drawer-links">
+        <button class="drawer-item" onclick="closeMenu(); renderTopicList();">📚 <span id="m-roadmap">Syllabus Roadmap</span></button>
+        <button class="drawer-item" onclick="closeMenu(); openLeaderboard();">🏆 <span id="m-rank">Global Leaderboard</span></button>
+        <button class="drawer-item" onclick="closeMenu(); openRevision();">🔄 <span id="m-rev">Daily Revision</span></button>
+        <button class="drawer-item" onclick="closeMenu(); openProfileModal();">👤 <span id="m-prof">My Profile & Stats</span></button>
+        <button class="drawer-item share-highlight" onclick="closeMenu(); shareApp();">📤 <span id="m-share">Share App & Earn +100 XP</span></button>
+      </div>
+
+      <div class="drawer-footer">
+        <div>Referral Code: <b id="ref-code-display" style="color:#38bdf8;">APEX100</b></div>
+        <div style="margin-top:4px; font-size:11px; color:#64748b;">ApexPrep AI v1.0 • Play-to-Master</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Setup / Edit Modal -->
+  <div id="profile-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="prof-modal-title">Aspirant Profile</h3>
+        <button class="close-btn" onclick="closeProfileModal()">✕</button>
+      </div>
+
+      <div class="profile-stats-row">
+        <div class="p-stat"><b id="p-stat-rank">#--</b><span>Global Rank</span></div>
+        <div class="p-stat"><b id="p-stat-xp">0</b><span>Total XP</span></div>
+        <div class="p-stat"><b id="p-stat-done">0</b><span>Mastered</span></div>
+      </div>
+
+      <label class="field-label">Your Full Name</label>
+      <input type="text" id="input-name" class="text-input" placeholder="Enter your name (e.g., Sumit)" />
+
+      <label class="field-label">City / State</label>
+      <input type="text" id="input-city" class="text-input" placeholder="e.g., Dhanbad, Jharkhand" />
+
+      <label class="field-label">Target Exam</label>
+      <select id="input-exam" class="text-input">
+        <option value="SSC CGL / CHSL">SSC CGL / CHSL</option>
+        <option value="RRB NTPC / Group D">RRB NTPC / Group D</option>
+        <option value="Banking (IBPS / SBI)">Banking (IBPS / SBI)</option>
+        <option value="State Police / PCS">State Police / PCS</option>
+        <option value="Foundation (School / Beginner)">Foundation (School / Beginner)</option>
+      </select>
+
+      <div class="modal-actions" style="gap:8px; margin-top:14px;">
+        <button onclick="shareApp()" class="btn-secondary" style="flex:1;">📤 Share Rank</button>
+        <button onclick="saveProfile()" class="btn-primary" style="margin-top:0; flex:1;">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rough Scratchpad Modal -->
+  <div id="scratchpad-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Rough Scratchpad</h3>
+        <button class="close-btn" onclick="closeScratchpad()">✕</button>
+      </div>
+      <canvas id="draw-canvas" width="340" height="250"></canvas>
+      <div class="modal-actions">
+        <button onclick="clearCanvas()" class="btn-secondary">Clear</button>
+        <button onclick="closeScratchpad()" class="btn-primary" style="margin-top:0; width:auto; padding:8px 18px;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="topics_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
