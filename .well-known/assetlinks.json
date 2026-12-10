@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.sumitu013_tech.twa",
+        "sha256_cert_fingerprints": ["80:98:4C:98:99:B0:13:3A:4E:3E:7C:73:CC:75:0E:A5:3A:6C:8E:17:37:93:D7:B6:7B:5D:16:5B:53:F2:22:59"]
+      }
+    }]
