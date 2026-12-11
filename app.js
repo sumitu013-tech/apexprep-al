@@ -766,3 +766,6 @@ document.addEventListener('DOMContentLoaded', function() {
   const rankBadge = document.getElementById('rankBadge') || document.querySelector('[id*="rank" i]');
   if (rankBadge) rankBadge.addEventListener('click', showLiveLeaderboard);
 });
+
+
+refreshLiveRank();
