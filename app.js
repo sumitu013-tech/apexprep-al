@@ -703,7 +703,7 @@ init();// === Growth & Retention Features ===
     localStorage.setItem('apex_streak', JSON.stringify(streak));
   }
   const badge = document.getElementById('streakBadge');
-  if (badge) badge.textContent = '?? Streak: ' + streak.count + ' Days';
+  if (badge) badge.textContent = '&#128293; Streak: ' + streak.count + ' Days';
 })();
 
 function shareWhatsApp(subject, score, accuracy) {
@@ -761,3 +761,8 @@ async function showLiveLeaderboard() {
     });
   } catch (e) { list.innerHTML = '<div>Could not load leaderboard</div>'; }
 }
+// Wire rank badge click to live leaderboard
+document.addEventListener('DOMContentLoaded', function() {
+  const rankBadge = document.getElementById('rankBadge') || document.querySelector('[id*="rank" i]');
+  if (rankBadge) rankBadge.addEventListener('click', showLiveLeaderboard);
+});

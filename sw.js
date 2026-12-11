@@ -1,4 +1,4 @@
-const CACHE_NAME = "apexprep-v1";
+const CACHE_NAME = "apexprep-v5";
 const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./topics_data.js", "./manifest.json"];
 
 self.addEventListener("install", (e) => {
