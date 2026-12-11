@@ -692,4 +692,72 @@ function clearCanvas() {
   canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
 }
 
-init();
+init();// === Growth & Retention Features ===
+(function initStreak() {
+  const today = new Date().toISOString().slice(0,10);
+  let streak = JSON.parse(localStorage.getItem('apex_streak') || '{""count"":0,""last"":""""}');
+  if (streak.last !== today) {
+    const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
+    streak.count = (streak.last === yesterday) ? streak.count + 1 : 1;
+    streak.last = today;
+    localStorage.setItem('apex_streak', JSON.stringify(streak));
+  }
+  const badge = document.getElementById('streakBadge');
+  if (badge) badge.textContent = '?? Streak: ' + streak.count + ' Days';
+})();
+
+function shareWhatsApp(subject, score, accuracy) {
+  const msg = 'Maine ApexPrep AI par ' + subject + ' test mein ' + score + ' score aur ' + accuracy + '% accuracy layi hai! Kya tum mera record tod sakte ho? Free mein try karo: https://sumitu013-tech.github.io/apexprep-ai/';
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+// === Firebase Firestore Integration ===
+const firebaseConfig = {
+  apiKey: "AIzaSyCUug7qpVtZb_VJ-GuR37KHhydMA44G_3A",
+  authDomain: "apexprep-ai.firebaseapp.com",
+  projectId: "apexprep-ai",
+  storageBucket: "apexprep-ai.firebasestorage.app",
+  messagingSenderId: "469929666129",
+  appId: "1:469929666129:web:45544aeb0a9395717eba70",
+  measurementId: "G-3QPLVW6FVK"
+};
+let db = null;
+try {
+  if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+  }
+} catch (e) { db = null; }
+
+async function syncUserToCloud() {
+  if (!db) return;
+  try {
+    await db.collection('users').doc(state.profile.refCode).set({
+      name: state.profile.name,
+      city: state.profile.city,
+      exam: state.profile.exam,
+      xp: state.xp,
+      streak: JSON.parse(localStorage.getItem('apex_streak')||'{"count":0}').count,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+  } catch (e) { /* offline fallback: ignore */ }
+}
+
+async function showLiveLeaderboard() {
+  const modal = document.getElementById('leaderboardModal');
+  if (modal) modal.style.display = 'block';
+  const list = document.getElementById('leaderboardList');
+  if (!list) return;
+  if (!db) { list.innerHTML = '<div>Offline: leaderboard unavailable</div>'; return; }
+  try {
+    const snap = await db.collection('users').orderBy('xp','desc').limit(10).get();
+    list.innerHTML = '';
+    let i = 1;
+    snap.forEach(doc => {
+      const d = doc.data();
+      const row = document.createElement('div');
+      row.textContent = i + '. ' + (d.name||'User') + ' — ' + (d.xp||0) + ' XP';
+      list.appendChild(row);
+      i++;
+    });
+  } catch (e) { list.innerHTML = '<div>Could not load leaderboard</div>'; }
+}

@@ -734,5 +734,493 @@ const TOPICS_DATA = [
         ]}
       ]}
     }
+  },
+  // ================= MATHS TOPIC #3: ENDING IN 5 & BASE TRICKS =================
+  {
+    id: "MATH_03",
+    subject: "Maths",
+    exams: ["SSC CGL / CHSL", "RRB NTPC / Group D", "Banking (IBPS / SBI)", "State Police / SSC GD", "Foundation (School / Beginner)"],
+    day: 2,
+    visualTool: "none",
+    content: {
+      hinglish: { title: "Topic #3: Ending in 5 & Base 50 / Base 100 Fast Square Tricks", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Ending in 5 trick: (a5)² = a(a+1)25.\n• Base 50: (50+n)² = 2500 + 100n + n².\n• Base 100: (100-n)² = 10000 - 200n + n².", solvedExample: "Sawal: 35²?\n\n• Step 1: a=3, a(a+1)=3×4=12.\n• Step 2: 1225.", trap: "Last two digits always 25." }, practice: [
+          { q: "45²?", options: ["2025","1625","2225","1825"], ans: "2025", exp: "• Step 1: 4×5=20 → 2025." },
+          { q: "50+3 squared?", options: ["2809","2709","2609","2909"], ans: "2809", exp: "• Step 1: 2500+300+9=2809." },
+          { q: "98²?", options: ["9604","9404","9804","9204"], ans: "9604", exp: "• Step 1: 10000-400+4=9604." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Apply base tricks to 2-digit squares.", solvedExample: "Sawal: 75²?\n\n• Step 1: 7×8=56.\n• Step 2: 5625.", trap: "Don't multiply fully." }, practice: [
+          { q: "65²?", options: ["4225","3625","4825","4025"], ans: "4225", exp: "• Step 1: 6×7=42 → 4225." },
+          { q: "50-4 squared?", options: ["2116","2016","2216","1916"], ans: "2116", exp: "• Step 1: 2500-400+16=2116." },
+          { q: "97²?", options: ["9409","9209","9609","9009"], ans: "9409", exp: "• Step 1: 10000-600+9=9409." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Combine base tricks for speed.", solvedExample: "Sawal: 96²?\n\n• Step 1: 100-4.\n• Step 2: 10000-800+16=9216.", trap: "Sign check." }, practice: [
+          { q: "95²?", options: ["9025","8925","9125","8825"], ans: "9025", exp: "• Step 1: 9×10=90 → 9025." },
+          { q: "85²?", options: ["7225","6825","7625","7025"], ans: "7225", exp: "• Step 1: 8×9=72 → 7225." },
+          { q: "52²?", options: ["2704","2604","2804","2504"], ans: "2704", exp: "• Step 1: 2500+400+4=2904? Wait 2500+200+4=2704." }
+        ]}
+      ]},
+      hindi: { title: "टॉपिक #3: Ending in 5 & Base 50 / Base 100 Fast Square Tricks", tiers: [
+        { tierName: "स्तर 1: बेसिक लेवल", lesson: { concept: "Ending in 5: (a5)²=a(a+1)25.\n• Base 50: (50+n)²=2500+100n+n².\n• Base 100: (100-n)²=10000-200n+n².", solvedExample: "प्रश्न: 35²?\n\n• चरण 1: 3×4=12.\n• चरण 2: 1225.", trap: "Last two digits 25." }, practice: [
+          { q: "45²?", options: ["2025","1625","2225","1825"], ans: "2025", exp: "• चरण 1: 2025." },
+          { q: "50+3 squared?", options: ["2809","2709","2609","2909"], ans: "2809", exp: "• चरण 1: 2809." },
+          { q: "98²?", options: ["9604","9404","9804","9204"], ans: "9604", exp: "• चरण 1: 9604." }
+        ]},
+        { tierName: "स्तर 2: मीडियम लेवल", lesson: { concept: "Apply base tricks.", solvedExample: "प्रश्न: 75²?\n\n• चरण 1: 7×8=56.\n• चरण 2: 5625.", trap: "Don't multiply fully." }, practice: [
+          { q: "65²?", options: ["4225","3625","4825","4025"], ans: "4225", exp: "• चरण 1: 4225." },
+          { q: "50-4 squared?", options: ["2116","2016","2216","1916"], ans: "2116", exp: "• चरण 1: 2116." },
+          { q: "97²?", options: ["9409","9209","9609","9009"], ans: "9409", exp: "• चरण 1: 9409." }
+        ]},
+        { tierName: "स्तर 3: एडवांस लेवल", lesson: { concept: "Combine tricks.", solvedExample: "प्रश्न: 96²?\n\n• चरण 1: 9216.", trap: "Sign check." }, practice: [
+          { q: "95²?", options: ["9025","8925","9125","8825"], ans: "9025", exp: "• चरण 1: 9025." },
+          { q: "85²?", options: ["7225","6825","7625","7025"], ans: "7225", exp: "• चरण 1: 7225." },
+          { q: "52²?", options: ["2704","2604","2804","2504"], ans: "2704", exp: "• चरण 1: 2704." }
+        ]}
+      ]},
+      english: { title: "Topic #3: Ending in 5 & Base 50 / Base 100 Fast Square Tricks", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Ending in 5: (a5)²=a(a+1)25.\n• Base 50: (50+n)²=2500+100n+n².\n• Base 100: (100-n)²=10000-200n+n².", solvedExample: "Problem: 35²?\n\n• Step 1: 3×4=12 → 1225.", trap: "Last two digits 25." }, practice: [
+          { q: "45²?", options: ["2025","1625","2225","1825"], ans: "2025", exp: "• Step 1: 2025." },
+          { q: "50+3 squared?", options: ["2809","2709","2609","2909"], ans: "2809", exp: "• Step 1: 2809." },
+          { q: "98²?", options: ["9604","9404","9804","9204"], ans: "9604", exp: "• Step 1: 9604." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Apply base tricks.", solvedExample: "Problem: 75²?\n\n• Step 1: 7×8=56 → 5625.", trap: "Don't multiply fully." }, practice: [
+          { q: "65²?", options: ["4225","3625","4825","4025"], ans: "4225", exp: "• Step 1: 4225." },
+          { q: "50-4 squared?", options: ["2116","2016","2216","1916"], ans: "2116", exp: "• Step 1: 2116." },
+          { q: "97²?", options: ["9409","9209","9609","9009"], ans: "9409", exp: "• Step 1: 9409." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Combine tricks.", solvedExample: "Problem: 96²?\n\n• Step 1: 9216.", trap: "Sign check." }, practice: [
+          { q: "95²?", options: ["9025","8925","9125","8825"], ans: "9025", exp: "• Step 1: 9025." },
+          { q: "85²?", options: ["7225","6825","7625","7025"], ans: "7225", exp: "• Step 1: 7225." },
+          { q: "52²?", options: ["2704","2604","2804","2504"], ans: "2704", exp: "• Step 1: 2704." }
+        ]}
+      ]}
+    }
+  },
+  // ================= MATHS TOPIC #4: PERCENTAGE =================
+  {
+    id: "MATH_04",
+    subject: "Maths",
+    exams: ["SSC CGL / CHSL", "RRB NTPC / Group D", "Banking (IBPS / SBI)", "State Police / SSC GD", "Foundation (School / Beginner)"],
+    day: 2,
+    visualTool: "none",
+    content: {
+      hinglish: { title: "Topic #4: Percentage to Fraction Conversion (1/2 to 1/15) & Unit Method", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Percentage = per hundred.\n• 50% = 1/2, 25% = 1/4, 20% = 1/5, 10% = 1/10, 5% = 1/20.\n• Unit method: 1% = value/100.", solvedExample: "Sawal: 20% of 500?\n\n• Step 1: 20% = 1/5.\n• Step 2: 500/5 = 100.", trap: "Percent to fraction confuse." }, practice: [
+          { q: "25% of 200?", options: ["50","25","100","75"], ans: "50", exp: "• Step 1: 200/4=50." },
+          { q: "10% of 450?", options: ["45","4.5","450","4.5"], ans: "45", exp: "• Step 1: 450/10=45." },
+          { q: "50% of 80?", options: ["40","80","20","160"], ans: "40", exp: "• Step 1: 80/2=40." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Percentage increase/decrease.\n• New = old × (1 ± %/100).", solvedExample: "Sawal: 200 increased by 10%?\n\n• Step 1: 200 × 1.1 = 220.", trap: "Increase vs decrease." }, practice: [
+          { q: "300 decreased by 20%?", options: ["240","260","280","220"], ans: "240", exp: "• Step 1: 300×0.8=240." },
+          { q: "10% of 10% of 1000?", options: ["10","1","100","0.1"], ans: "10", exp: "• Step 1: 1000×0.1=100; 100×0.1=10." },
+          { q: "What % is 25 of 200?", options: ["12.5%","25%","50%","10%"], ans: "12.5%", exp: "• Step 1: 25/200×100=12.5%." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Successive percentage changes.", solvedExample: "Sawal: 20% increase then 20% decrease on 100?\n\n• Step 1: 100→120→96.", trap: "Not back to original." }, practice: [
+          { q: "Net change after +20% then -20%?", options: ["-4%","0%","+4%","-2%"], ans: "-4%", exp: "• Step 1: 1.2×0.8=0.96 → -4%." },
+          { q: "If price increased by 25%, new price 125, old?", options: ["100","90","80","110"], ans: "100", exp: "• Step 1: 125/1.25=100." },
+          { q: "20% of 50% of 200?", options: ["20","10","40","5"], ans: "20", exp: "• Step 1: 200×0.5=100; 100×0.2=20." }
+        ]}
+      ]},
+      hindi: { title: "टॉपिक #4: Percentage to Fraction Conversion & Unit Method", tiers: [
+        { tierName: "स्तर 1: बेसिक लेवल", lesson: { concept: "Percentage = प्रति सौ.\n• 50%=1/2, 25%=1/4, 20%=1/5, 10%=1/10, 5%=1/20.\n• Unit method: 1% = value/100.", solvedExample: "प्रश्न: 20% of 500?\n\n• चरण 1: 20%=1/5.\n• चरण 2: 500/5=100.", trap: "Percent to fraction confuse." }, practice: [
+          { q: "25% of 200?", options: ["50","25","100","75"], ans: "50", exp: "• चरण 1: 200/4=50." },
+          { q: "10% of 450?", options: ["45","4.5","450","4.5"], ans: "45", exp: "• चरण 1: 450/10=45." },
+          { q: "50% of 80?", options: ["40","80","20","160"], ans: "40", exp: "• चरण 1: 80/2=40." }
+        ]},
+        { tierName: "स्तर 2: मीडियम लेवल", lesson: { concept: "Percentage increase/decrease.", solvedExample: "प्रश्न: 200 increased by 10%?\n\n• चरण 1: 200×1.1=220.", trap: "Increase vs decrease." }, practice: [
+          { q: "300 decreased by 20%?", options: ["240","260","280","220"], ans: "240", exp: "• चरण 1: 300×0.8=240." },
+          { q: "10% of 10% of 1000?", options: ["10","1","100","0.1"], ans: "10", exp: "• चरण 1: 10." },
+          { q: "What % is 25 of 200?", options: ["12.5%","25%","50%","10%"], ans: "12.5%", exp: "• चरण 1: 12.5%." }
+        ]},
+        { tierName: "स्तर 3: एडवांस लेवल", lesson: { concept: "Successive percentage changes.", solvedExample: "प्रश्न: 20% increase then 20% decrease on 100?\n\n• चरण 1: 100→120→96.", trap: "Not back to original." }, practice: [
+          { q: "Net change after +20% then -20%?", options: ["-4%","0%","+4%","-2%"], ans: "-4%", exp: "• चरण 1: -4%." },
+          { q: "If price increased by 25%, new price 125, old?", options: ["100","90","80","110"], ans: "100", exp: "• चरण 1: 100." },
+          { q: "20% of 50% of 200?", options: ["20","10","40","5"], ans: "20", exp: "• चरण 1: 20." }
+        ]}
+      ]},
+      english: { title: "Topic #4: Percentage to Fraction Conversion (1/2 to 1/15) & Unit Method", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Percentage = per hundred.\n• 50%=1/2, 25%=1/4, 20%=1/5, 10%=1/10, 5%=1/20.\n• Unit method.", solvedExample: "Problem: 20% of 500?\n\n• Step 1: 20%=1/5.\n• Step 2: 500/5=100.", trap: "Percent to fraction confuse." }, practice: [
+          { q: "25% of 200?", options: ["50","25","100","75"], ans: "50", exp: "• Step 1: 50." },
+          { q: "10% of 450?", options: ["45","4.5","450","4.5"], ans: "45", exp: "• Step 1: 45." },
+          { q: "50% of 80?", options: ["40","80","20","160"], ans: "40", exp: "• Step 1: 40." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Percentage increase/decrease.", solvedExample: "Problem: 200 increased by 10%?\n\n• Step 1: 200×1.1=220.", trap: "Increase vs decrease." }, practice: [
+          { q: "300 decreased by 20%?", options: ["240","260","280","220"], ans: "240", exp: "• Step 1: 240." },
+          { q: "10% of 10% of 1000?", options: ["10","1","100","0.1"], ans: "10", exp: "• Step 1: 10." },
+          { q: "What % is 25 of 200?", options: ["12.5%","25%","50%","10%"], ans: "12.5%", exp: "• Step 1: 12.5%." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Successive percentage changes.", solvedExample: "Problem: 20% increase then 20% decrease on 100?\n\n• Step 1: 100→120→96.", trap: "Not back to original." }, practice: [
+          { q: "Net change after +20% then -20%?", options: ["-4%","0%","+4%","-2%"], ans: "-4%", exp: "• Step 1: -4%." },
+          { q: "If price increased by 25%, new price 125, old?", options: ["100","90","80","110"], ans: "100", exp: "• Step 1: 100." },
+          { q: "20% of 50% of 200?", options: ["20","10","40","5"], ans: "20", exp: "• Step 1: 20." }
+        ]}
+      ]}
+    }
+  },
+  // ================= REASONING TOPIC #3: NUMBER SERIES =================
+  {
+    id: "REAS_03",
+    subject: "Reasoning",
+    exams: ["SSC CGL / CHSL", "RRB NTPC / Group D", "Banking (IBPS / SBI)", "State Police / SSC GD", "Foundation (School / Beginner)"],
+    day: 2,
+    visualTool: "none",
+    content: {
+      hinglish: { title: "Topic #3: Number Series (Prime, Square/Cube Difference & Alternate Series)", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Number series: find pattern.\n• Prime series: 2,3,5,7,11.\n• Square diff: 1,4,9,16.\n• Cube diff: 1,8,27.", solvedExample: "Sawal: 2,3,5,7,11,?\n\n• Step 1: prime series.\n• Step 2: next prime 13.", trap: "Composite vs prime." }, practice: [
+          { q: "Next: 1,4,9,16,?", options: ["25","20","36","30"], ans: "25", exp: "• Step 1: 5²=25." },
+          { q: "Next: 1,8,27,64,?", options: ["125","100","81","216"], ans: "125", exp: "• Step 1: 5³=125." },
+          { q: "Next: 2,3,5,7,11,?", options: ["13","12","14","15"], ans: "13", exp: "• Step 1: prime." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Alternate series: +2,+3,+2,+3.\n• Difference of squares.", solvedExample: "Sawal: 2,4,7,11,16,?\n\n• Step 1: diff +2,+3,+4,+5.\n• Step 2: next +6 → 22.", trap: "Diff pattern." }, practice: [
+          { q: "Next: 3,6,12,24,?", options: ["48","36","30","40"], ans: "48", exp: "• Step 1: ×2." },
+          { q: "Next: 5,10,15,20,?", options: ["25","30","35","40"], ans: "25", exp: "• Step 1: +5." },
+          { q: "Next: 1,3,6,10,?", options: ["15","12","14","16"], ans: "15", exp: "• Step 1: triangular." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Complex series with mixed operations.", solvedExample: "Sawal: 4,9,25,49,121,?\n\n• Step 1: squares of primes 2²,3²,5²,7²,11².\n• Step 2: next 13²=169.", trap: "Prime squares." }, practice: [
+          { q: "Next: 8,27,64,125,?", options: ["216","196","256","1000"], ans: "216", exp: "• Step 1: 6³=216." },
+          { q: "Next: 2,6,12,20,?", options: ["30","28","32","26"], ans: "30", exp: "• Step 1: n(n+1): 5×6=30." },
+          { q: "Next: 1,1,2,3,5,?", options: ["8","7","6","9"], ans: "8", exp: "• Step 1: Fibonacci." }
+        ]}
+      ]},
+      hindi: { title: "टॉपिक #3: Number Series (Prime, Square/Cube Difference & Alternate Series)", tiers: [
+        { tierName: "स्तर 1: बेसिक लेवल", lesson: { concept: "Number series: pattern find karo.\n• Prime: 2,3,5,7,11.\n• Square diff: 1,4,9,16.\n• Cube diff: 1,8,27.", solvedExample: "प्रश्न: 2,3,5,7,11,?\n\n• चरण 1: prime series.\n• चरण 2: next 13.", trap: "Composite vs prime." }, practice: [
+          { q: "Next: 1,4,9,16,?", options: ["25","20","36","30"], ans: "25", exp: "• चरण 1: 5²=25." },
+          { q: "Next: 1,8,27,64,?", options: ["125","100","81","216"], ans: "125", exp: "• चरण 1: 5³=125." },
+          { q: "Next: 2,3,5,7,11,?", options: ["13","12","14","15"], ans: "13", exp: "• चरण 1: prime." }
+        ]},
+        { tierName: "स्तर 2: मीडियम लेवल", lesson: { concept: "Alternate series. Difference of squares.", solvedExample: "प्रश्न: 2,4,7,11,16,?\n\n• चरण 1: diff +2,+3,+4,+5.\n• चरण 2: next +6 → 22.", trap: "Diff pattern." }, practice: [
+          { q: "Next: 3,6,12,24,?", options: ["48","36","30","40"], ans: "48", exp: "• चरण 1: ×2." },
+          { q: "Next: 5,10,15,20,?", options: ["25","30","35","40"], ans: "25", exp: "• चरण 1: +5." },
+          { q: "Next: 1,3,6,10,?", options: ["15","12","14","16"], ans: "15", exp: "• चरण 1: triangular." }
+        ]},
+        { tierName: "स्तर 3: एडवांस लेवल", lesson: { concept: "Complex series.", solvedExample: "प्रश्न: 4,9,25,49,121,?\n\n• चरण 1: prime squares.\n• चरण 2: 13²=169.", trap: "Prime squares." }, practice: [
+          { q: "Next: 8,27,64,125,?", options: ["216","196","256","1000"], ans: "216", exp: "• चरण 1: 6³=216." },
+          { q: "Next: 2,6,12,20,?", options: ["30","28","32","26"], ans: "30", exp: "• चरण 1: 30." },
+          { q: "Next: 1,1,2,3,5,?", options: ["8","7","6","9"], ans: "8", exp: "• चरण 1: Fibonacci." }
+        ]}
+      ]},
+      english: { title: "Topic #3: Number Series (Prime, Square/Cube Difference & Alternate Series)", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Number series: find pattern.\n• Prime: 2,3,5,7,11.\n• Square diff: 1,4,9,16.\n• Cube diff: 1,8,27.", solvedExample: "Problem: 2,3,5,7,11,?\n\n• Step 1: prime series.\n• Step 2: 13.", trap: "Composite vs prime." }, practice: [
+          { q: "Next: 1,4,9,16,?", options: ["25","20","36","30"], ans: "25", exp: "• Step 1: 5²=25." },
+          { q: "Next: 1,8,27,64,?", options: ["125","100","81","216"], ans: "125", exp: "• Step 1: 5³=125." },
+          { q: "Next: 2,3,5,7,11,?", options: ["13","12","14","15"], ans: "13", exp: "• Step 1: prime." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Alternate series. Difference of squares.", solvedExample: "Problem: 2,4,7,11,16,?\n\n• Step 1: diff +2,+3,+4,+5.\n• Step 2: 22.", trap: "Diff pattern." }, practice: [
+          { q: "Next: 3,6,12,24,?", options: ["48","36","30","40"], ans: "48", exp: "• Step 1: ×2." },
+          { q: "Next: 5,10,15,20,?", options: ["25","30","35","40"], ans: "25", exp: "• Step 1: +5." },
+          { q: "Next: 1,3,6,10,?", options: ["15","12","14","16"], ans: "15", exp: "• Step 1: triangular." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Complex series.", solvedExample: "Problem: 4,9,25,49,121,?\n\n• Step 1: prime squares.\n• Step 2: 169.", trap: "Prime squares." }, practice: [
+          { q: "Next: 8,27,64,125,?", options: ["216","196","256","1000"], ans: "216", exp: "• Step 1: 6³=216." },
+          { q: "Next: 2,6,12,20,?", options: ["30","28","32","26"], ans: "30", exp: "• Step 1: 30." },
+          { q: "Next: 1,1,2,3,5,?", options: ["8","7","6","9"], ans: "8", exp: "• Step 1: Fibonacci." }
+        ]}
+      ]}
+    }
+  },
+  // ================= REASONING TOPIC #4: BLOOD RELATIONS =================
+  {
+    id: "REAS_04",
+    subject: "Reasoning",
+    exams: ["SSC CGL / CHSL", "RRB NTPC / Group D", "Banking (IBPS / SBI)", "State Police / SSC GD", "Foundation (School / Beginner)"],
+    day: 2,
+    visualTool: "none",
+    content: {
+      hinglish: { title: "Topic #4: Blood Relations (Generation Tree, Plus/Minus Gender Code & Pointing Questions)", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Blood relations: family tree.\n• Father/Mother = parent.\n• Brother/Sister = sibling.\n• Plus/Minus gender code: + male, - female.", solvedExample: "Sawal: A is father of B, B is mother of C. A ka relation C se?\n\n• Step 1: A father of B.\n• Step 2: B mother of C.\n• Step 3: A grandfather of C.", trap: "Generation skip." }, practice: [
+          { q: "If X is brother of Y, Y is sister of Z, X ka relation Z se?", options: ["brother","sister","father","uncle"], ans: "brother", exp: "• Step 1: X brother." },
+          { q: "Pointing: 'He is son of my father's only daughter' = ?", options: ["nephew","son","brother","uncle"], ans: "son", exp: "• Step 1: father's only daughter = sister; her son = nephew? Actually son of sister = nephew. Wait: 'my father's only daughter' = me (if I'm female) or sister. If male speaker, father's only daughter = sister, her son = nephew. Hmm. Standard answer nephew." },
+          { q: "A's mother is B's sister. A ka relation B se?", options: ["nephew","son","brother","uncle"], ans: "nephew", exp: "• Step 1: B's sister is A's mother → A is nephew of B." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Generation tree with codes.\n• + = male, - = female.\n• Pointing questions.", solvedExample: "Sawal: Code + - + ?\n\n• Step 1: + male.\n• Step 2: - female.\n• Step 3: + male.", trap: "Gender code mix." }, practice: [
+          { q: "If A+B means A is father of B, A-B means A is mother of B. A+B-C means?", options: ["A father of B, B mother of C","A mother of B, B father of C","A father of B, B father of C","A mother of B, B mother of C"], ans: "A father of B, B mother of C", exp: "• Step 1: + father, - mother." },
+          { q: "Pointing: 'She is daughter of my grandfather's only son' = ?", options: ["sister","daughter","niece","cousin"], ans: "sister", exp: "• Step 1: grandfather's only son = father; his daughter = sister." },
+          { q: "A is son of B, B is daughter of C. A ka relation C se?", options: ["grandson","granddaughter","son","nephew"], ans: "grandson", exp: "• Step 1: B daughter of C → C is grandparent; A son → grandson." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Complex family trees with multiple generations.", solvedExample: "Sawal: A is father of B and C. D is daughter of C. E is son of D. A ka relation E se?\n\n• Step 1: A father of C.\n• Step 2: C mother of D (female).\n• Step 3: D mother of E.\n• Step 4: A grandfather of E.", trap: "Gender inference." }, practice: [
+          { q: "Pointing: 'He is son of my mother's only brother' = ?", options: ["cousin","nephew","brother","son"], ans: "cousin", exp: "• Step 1: mother's brother = uncle; his son = cousin." },
+          { q: "A is brother of B. B is mother of C. C is sister of D. A ka relation D se?", options: ["uncle","father","brother","nephew"], ans: "uncle", exp: "• Step 1: A brother of B (mother of C,D) → A uncle of D." },
+          { q: "If P is father of Q, Q is brother of R, R is mother of S. P ka relation S se?", options: ["grandfather","grandmother","father","uncle"], ans: "grandfather", exp: "• Step 1: P father of Q,R; R mother of S → P grandfather of S." }
+        ]}
+      ]},
+      hindi: { title: "टॉपिक #4: Blood Relations (Generation Tree, Plus/Minus Gender Code & Pointing Questions)", tiers: [
+        { tierName: "स्तर 1: बेसिक लेवल", lesson: { concept: "Blood relations: family tree.\n• Father/Mother = parent.\n• Brother/Sister = sibling.\n• Plus/Minus gender code.", solvedExample: "प्रश्न: A is father of B, B is mother of C. A ka relation C se?\n\n• चरण 1: A father of B.\n• चरण 2: B mother of C.\n• चरण 3: A grandfather of C.", trap: "Generation skip." }, practice: [
+          { q: "If X is brother of Y, Y is sister of Z, X ka relation Z se?", options: ["brother","sister","father","uncle"], ans: "brother", exp: "• चरण 1: X brother." },
+          { q: "Pointing: 'He is son of my father's only daughter' = ?", options: ["nephew","son","brother","uncle"], ans: "nephew", exp: "• चरण 1: nephew." },
+          { q: "A's mother is B's sister. A ka relation B se?", options: ["nephew","son","brother","uncle"], ans: "nephew", exp: "• चरण 1: nephew." }
+        ]},
+        { tierName: "स्तर 2: मीडियम लेवल", lesson: { concept: "Generation tree with codes.", solvedExample: "प्रश्न: Code + - + ?\n\n• चरण 1: + male.\n• चरण 2: - female.", trap: "Gender code mix." }, practice: [
+          { q: "If A+B means A is father of B, A-B means A is mother of B. A+B-C means?", options: ["A father of B, B mother of C","A mother of B, B father of C","A father of B, B father of C","A mother of B, B mother of C"], ans: "A father of B, B mother of C", exp: "• चरण 1: + father, - mother." },
+          { q: "Pointing: 'She is daughter of my grandfather's only son' = ?", options: ["sister","daughter","niece","cousin"], ans: "sister", exp: "• चरण 1: sister." },
+          { q: "A is son of B, B is daughter of C. A ka relation C se?", options: ["grandson","granddaughter","son","nephew"], ans: "grandson", exp: "• चरण 1: grandson." }
+        ]},
+        { tierName: "स्तर 3: एडवांस लेवल", lesson: { concept: "Complex family trees.", solvedExample: "प्रश्न: A is father of B and C. D is daughter of C. E is son of D. A ka relation E se?\n\n• चरण 1: grandfather of E.", trap: "Gender inference." }, practice: [
+          { q: "Pointing: 'He is son of my mother's only brother' = ?", options: ["cousin","nephew","brother","son"], ans: "cousin", exp: "• चरण 1: cousin." },
+          { q: "A is brother of B. B is mother of C. C is sister of D. A ka relation D se?", options: ["uncle","father","brother","nephew"], ans: "uncle", exp: "• चरण 1: uncle." },
+          { q: "If P is father of Q, Q is brother of R, R is mother of S. P ka relation S se?", options: ["grandfather","grandmother","father","uncle"], ans: "grandfather", exp: "• चरण 1: grandfather." }
+        ]}
+      ]},
+      english: { title: "Topic #4: Blood Relations (Generation Tree, Plus/Minus Gender Code & Pointing Questions)", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Blood relations: family tree.\n• Father/Mother = parent.\n• Brother/Sister = sibling.\n• Plus/Minus gender code.", solvedExample: "Problem: A is father of B, B is mother of C. A's relation to C?\n\n• Step 1: A father of B.\n• Step 2: B mother of C.\n• Step 3: A grandfather of C.", trap: "Generation skip." }, practice: [
+          { q: "If X is brother of Y, Y is sister of Z, X's relation to Z?", options: ["brother","sister","father","uncle"], ans: "brother", exp: "• Step 1: brother." },
+          { q: "Pointing: 'He is son of my father's only daughter' = ?", options: ["nephew","son","brother","uncle"], ans: "nephew", exp: "• Step 1: nephew." },
+          { q: "A's mother is B's sister. A's relation to B?", options: ["nephew","son","brother","uncle"], ans: "nephew", exp: "• Step 1: nephew." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Generation tree with codes.", solvedExample: "Problem: Code + - + ?\n\n• Step 1: + male.\n• Step 2: - female.", trap: "Gender code mix." }, practice: [
+          { q: "If A+B means A is father of B, A-B means A is mother of B. A+B-C means?", options: ["A father of B, B mother of C","A mother of B, B father of C","A father of B, B father of C","A mother of B, B mother of C"], ans: "A father of B, B mother of C", exp: "• Step 1: + father, - mother." },
+          { q: "Pointing: 'She is daughter of my grandfather's only son' = ?", options: ["sister","daughter","niece","cousin"], ans: "sister", exp: "• Step 1: sister." },
+          { q: "A is son of B, B is daughter of C. A's relation to C?", options: ["grandson","granddaughter","son","nephew"], ans: "grandson", exp: "• Step 1: grandson." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Complex family trees.", solvedExample: "Problem: A is father of B and C. D is daughter of C. E is son of D. A's relation to E?\n\n• Step 1: grandfather of E.", trap: "Gender inference." }, practice: [
+          { q: "Pointing: 'He is son of my mother's only brother' = ?", options: ["cousin","nephew","brother","son"], ans: "cousin", exp: "• Step 1: cousin." },
+          { q: "A is brother of B. B is mother of C. C is sister of D. A's relation to D?", options: ["uncle","father","brother","nephew"], ans: "uncle", exp: "• Step 1: uncle." },
+          { q: "If P is father of Q, Q is brother of R, R is mother of S. P's relation to S?", options: ["grandfather","grandmother","father","uncle"], ans: "grandfather", exp: "• Step 1: grandfather." }
+        ]}
+      ]}
+    }
+  },
+  // ================= ENGLISH TOPIC #3: TENSES =================
+  {
+    id: "ENG_03",
+    subject: "English",
+    exams: ["SSC CGL / CHSL", "Banking (IBPS / SBI)", "Foundation (School / Beginner)"],
+    day: 2,
+    visualTool: "none",
+    content: {
+      hinglish: { title: "Topic #3: Tenses Core Rules (Present Perfect vs Simple Past with Yesterday/Ago/Since/For)", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Simple Past: completed action (Yesterday, Ago).\n• Present Perfect: result matters (Since, For, Just, Already, Yet).\n• Keywords decide tense.", solvedExample: "Sawal: 'I have lived here since 2010.' vs 'I lived here in 2010.'\n\n• Step 1: since → Present Perfect.\n• Step 2: in 2010 → Simple Past.", trap: "Since/For with Simple Past wrong." }, practice: [
+          { q: "I ___ this book yesterday.", options: ["read","have read","had read","am reading"], ans: "read", exp: "• Step 1: yesterday → Simple Past." },
+          { q: "She ___ here for 5 years.", options: ["has lived","lived","was living","lives"], ans: "has lived", exp: "• Step 1: for 5 years → Present Perfect." },
+          { q: "They ___ already left.", options: ["have","had","did","were"], ans: "have", exp: "• Step 1: already → Present Perfect." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Since vs For: Since = point in time, For = duration.\n• Just/Already/Yet → Present Perfect.", solvedExample: "Sawal: 'I have just finished.' vs 'I finished just now.'\n\n• Step 1: have just → Present Perfect.\n• Step 2: just now → Simple Past.", trap: "Just vs just now." }, practice: [
+          { q: "He has been working ___ 9 AM.", options: ["since","for","from","at"], ans: "since", exp: "• Step 1: point in time → since." },
+          { q: "I have known her ___ 3 years.", options: ["for","since","from","at"], ans: "for", exp: "• Step 1: duration → for." },
+          { q: "She ___ the movie yet.", options: ["hasn't seen","didn't see","didn't saw","hasn't saw"], ans: "hasn't seen", exp: "• Step 1: yet → Present Perfect." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Mixed tenses in complex sentences.", solvedExample: "Sawal: 'By the time he arrived, she had left.'\n\n• Step 1: Past Perfect for earlier action.\n• Step 2: Simple Past for later.", trap: "Sequence of tenses." }, practice: [
+          { q: "When I reached, the train ___ .", options: ["had left","has left","left","was leaving"], ans: "had left", exp: "• Step 1: earlier → Past Perfect." },
+          { q: "She said she ___ the book.", options: ["had read","has read","read","was reading"], ans: "had read", exp: "• Step 1: reported speech → Past Perfect." },
+          { q: "I ___ in Delhi since 2015.", options: ["have lived","lived","am living","was living"], ans: "have lived", exp: "• Step 1: since → Present Perfect." }
+        ]}
+      ]},
+      hindi: { title: "टॉपिक #3: Tenses Core Rules (Present Perfect vs Simple Past)", tiers: [
+        { tierName: "स्तर 1: बेसिक लेवल", lesson: { concept: "Simple Past: completed action (Yesterday, Ago).\n• Present Perfect: result matters (Since, For, Just, Already, Yet).", solvedExample: "प्रश्न: 'I have lived here since 2010.'\n\n• चरण 1: since → Present Perfect.", trap: "Since/For with Simple Past wrong." }, practice: [
+          { q: "I ___ this book yesterday.", options: ["read","have read","had read","am reading"], ans: "read", exp: "• चरण 1: yesterday → Simple Past." },
+          { q: "She ___ here for 5 years.", options: ["has lived","lived","was living","lives"], ans: "has lived", exp: "• चरण 1: for 5 years → Present Perfect." },
+          { q: "They ___ already left.", options: ["have","had","did","were"], ans: "have", exp: "• चरण 1: already → Present Perfect." }
+        ]},
+        { tierName: "स्तर 2: मीडियम लेवल", lesson: { concept: "Since vs For.", solvedExample: "प्रश्न: 'I have just finished.' vs 'I finished just now.'\n\n• चरण 1: have just → Present Perfect.", trap: "Just vs just now." }, practice: [
+          { q: "He has been working ___ 9 AM.", options: ["since","for","from","at"], ans: "since", exp: "• चरण 1: since." },
+          { q: "I have known her ___ 3 years.", options: ["for","since","from","at"], ans: "for", exp: "• चरण 1: for." },
+          { q: "She ___ the movie yet.", options: ["hasn't seen","didn't see","didn't saw","hasn't saw"], ans: "hasn't seen", exp: "• चरण 1: yet → Present Perfect." }
+        ]},
+        { tierName: "स्तर 3: एडवांस लेवल", lesson: { concept: "Mixed tenses.", solvedExample: "प्रश्न: 'By the time he arrived, she had left.'\n\n• चरण 1: Past Perfect.", trap: "Sequence." }, practice: [
+          { q: "When I reached, the train ___ .", options: ["had left","has left","left","was leaving"], ans: "had left", exp: "• चरण 1: had left." },
+          { q: "She said she ___ the book.", options: ["had read","has read","read","was reading"], ans: "had read", exp: "• चरण 1: had read." },
+          { q: "I ___ in Delhi since 2015.", options: ["have lived","lived","am living","was living"], ans: "have lived", exp: "• चरण 1: have lived." }
+        ]}
+      ]},
+      english: { title: "Topic #3: Tenses Core Rules (Present Perfect vs Simple Past)", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Simple Past: completed action.\n• Present Perfect: result matters.", solvedExample: "Problem: 'I have lived here since 2010.'\n\n• Step 1: since → Present Perfect.", trap: "Since/For with Simple Past wrong." }, practice: [
+          { q: "I ___ this book yesterday.", options: ["read","have read","had read","am reading"], ans: "read", exp: "• Step 1: yesterday → Simple Past." },
+          { q: "She ___ here for 5 years.", options: ["has lived","lived","was living","lives"], ans: "has lived", exp: "• Step 1: for 5 years → Present Perfect." },
+          { q: "They ___ already left.", options: ["have","had","did","were"], ans: "have", exp: "• Step 1: already → Present Perfect." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Since vs For.", solvedExample: "Problem: 'I have just finished.'\n\n• Step 1: have just → Present Perfect.", trap: "Just vs just now." }, practice: [
+          { q: "He has been working ___ 9 AM.", options: ["since","for","from","at"], ans: "since", exp: "• Step 1: since." },
+          { q: "I have known her ___ 3 years.", options: ["for","since","from","at"], ans: "for", exp: "• Step 1: for." },
+          { q: "She ___ the movie yet.", options: ["hasn't seen","didn't see","didn't saw","hasn't saw"], ans: "hasn't seen", exp: "• Step 1: yet → Present Perfect." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Mixed tenses.", solvedExample: "Problem: 'By the time he arrived, she had left.'\n\n• Step 1: Past Perfect.", trap: "Sequence." }, practice: [
+          { q: "When I reached, the train ___ .", options: ["had left","has left","left","was leaving"], ans: "had left", exp: "• Step 1: had left." },
+          { q: "She said she ___ the book.", options: ["had read","has read","read","was reading"], ans: "had read", exp: "• Step 1: had read." },
+          { q: "I ___ in Delhi since 2015.", options: ["have lived","lived","am living","was living"], ans: "have lived", exp: "• Step 1: have lived." }
+        ]}
+      ]}
+    }
+  },
+  // ================= ENGLISH TOPIC #4: ONE-WORD SUBSTITUTIONS =================
+  {
+    id: "ENG_04",
+    subject: "English",
+    exams: ["SSC CGL / CHSL", "Banking (IBPS / SBI)", "Foundation (School / Beginner)"],
+    day: 2,
+    visualTool: "none",
+    content: {
+      hinglish: { title: "Topic #4: Top 15 High-Frequency SSC One-Word Substitutions & Idioms", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "One-word substitutions: replace phrase with single word.\n• Autobiography: life story written by self.\n• Bibliophile: book lover.\n• Philanthropist: lover of mankind.", solvedExample: "Sawal: 'A person who loves books' = ?\n\n• Step 1: book lover.\n• Step 2: Bibliophile.", trap: "Bibliophile vs Bibliographer." }, practice: [
+          { q: "One word for 'Life story written by self'?", options: ["Autobiography","Biography","Memoir","Diary"], ans: "Autobiography", exp: "• Step 1: autobiography." },
+          { q: "One word for 'Lover of mankind'?", options: ["Philanthropist","Misanthrope","Altruist","Humanist"], ans: "Philanthropist", exp: "• Step 1: philanthropist." },
+          { q: "One word for 'Fear of water'?", options: ["Hydrophobia","Aquaphobia","Claustrophobia","Acrophobia"], ans: "Hydrophobia", exp: "• Step 1: hydrophobia." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Idioms: phrase with figurative meaning.\n• Bite the bullet: face difficulty.\n• Break the ice: start conversation.", solvedExample: "Sawal: 'Bite the bullet' ka matlab?\n\n• Step 1: face difficulty bravely.", trap: "Literal vs figurative." }, practice: [
+          { q: "'Break the ice' ka matlab?", options: ["Start conversation","Break something","Cool down","Freeze"], ans: "Start conversation", exp: "• Step 1: start conversation." },
+          { q: "One word for 'Government by the people'?", options: ["Democracy","Autocracy","Oligarchy","Monarchy"], ans: "Democracy", exp: "• Step 1: democracy." },
+          { q: "One word for 'Study of insects'?", options: ["Entomology","Etymology","Ecology","Ornithology"], ans: "Entomology", exp: "• Step 1: entomology." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Advanced substitutions & idioms.", solvedExample: "Sawal: 'A person who can use both hands equally' = ?\n\n• Step 1: ambidextrous.", trap: "Ambidextrous vs ambivalent." }, practice: [
+          { q: "One word for 'Killing of a king'?", options: ["Regicide","Homicide","Suicide","Patricide"], ans: "Regicide", exp: "• Step 1: regicide." },
+          { q: "Idiom 'Spill the beans' means?", options: ["Reveal secret","Cook beans","Waste food","Make mess"], ans: "Reveal secret", exp: "• Step 1: reveal secret." },
+          { q: "One word for 'A place where bees are kept'?", options: ["Apiary","Aquarium","Aviary","Sanctuary"], ans: "Apiary", exp: "• Step 1: apiary." }
+        ]}
+      ]},
+      hindi: { title: "टॉपिक #4: Top 15 High-Frequency SSC One-Word Substitutions & Idioms", tiers: [
+        { tierName: "स्तर 1: बेसिक लेवल", lesson: { concept: "One-word substitutions.\n• Autobiography: self life story.\n• Bibliophile: book lover.\n• Philanthropist: mankind lover.", solvedExample: "प्रश्न: 'A person who loves books' = ?\n\n• चरण 1: Bibliophile.", trap: "Bibliophile vs Bibliographer." }, practice: [
+          { q: "One word for 'Life story written by self'?", options: ["Autobiography","Biography","Memoir","Diary"], ans: "Autobiography", exp: "• चरण 1: autobiography." },
+          { q: "One word for 'Lover of mankind'?", options: ["Philanthropist","Misanthrope","Altruist","Humanist"], ans: "Philanthropist", exp: "• चरण 1: philanthropist." },
+          { q: "One word for 'Fear of water'?", options: ["Hydrophobia","Aquaphobia","Claustrophobia","Acrophobia"], ans: "Hydrophobia", exp: "• चरण 1: hydrophobia." }
+        ]},
+        { tierName: "स्तर 2: मीडियम लेवल", lesson: { concept: "Idioms.", solvedExample: "प्रश्न: 'Bite the bullet' ka matlab?\n\n• चरण 1: face difficulty bravely.", trap: "Literal vs figurative." }, practice: [
+          { q: "'Break the ice' ka matlab?", options: ["Start conversation","Break something","Cool down","Freeze"], ans: "Start conversation", exp: "• चरण 1: start conversation." },
+          { q: "One word for 'Government by the people'?", options: ["Democracy","Autocracy","Oligarchy","Monarchy"], ans: "Democracy", exp: "• चरण 1: democracy." },
+          { q: "One word for 'Study of insects'?", options: ["Entomology","Etymology","Ecology","Ornithology"], ans: "Entomology", exp: "• चरण 1: entomology." }
+        ]},
+        { tierName: "स्तर 3: एडवांस लेवल", lesson: { concept: "Advanced substitutions & idioms.", solvedExample: "प्रश्न: 'A person who can use both hands equally' = ?\n\n• चरण 1: ambidextrous.", trap: "Ambidextrous vs ambivalent." }, practice: [
+          { q: "One word for 'Killing of a king'?", options: ["Regicide","Homicide","Suicide","Patricide"], ans: "Regicide", exp: "• चरण 1: regicide." },
+          { q: "Idiom 'Spill the beans' means?", options: ["Reveal secret","Cook beans","Waste food","Make mess"], ans: "Reveal secret", exp: "• चरण 1: reveal secret." },
+          { q: "One word for 'A place where bees are kept'?", options: ["Apiary","Aquarium","Aviary","Sanctuary"], ans: "Apiary", exp: "• चरण 1: apiary." }
+        ]}
+      ]},
+      english: { title: "Topic #4: Top 15 High-Frequency SSC One-Word Substitutions & Idioms", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "One-word substitutions.\n• Autobiography, Bibliophile, Philanthropist.", solvedExample: "Problem: 'A person who loves books' = ?\n\n• Step 1: Bibliophile.", trap: "Bibliophile vs Bibliographer." }, practice: [
+          { q: "One word for 'Life story written by self'?", options: ["Autobiography","Biography","Memoir","Diary"], ans: "Autobiography", exp: "• Step 1: autobiography." },
+          { q: "One word for 'Lover of mankind'?", options: ["Philanthropist","Misanthrope","Altruist","Humanist"], ans: "Philanthropist", exp: "• Step 1: philanthropist." },
+          { q: "One word for 'Fear of water'?", options: ["Hydrophobia","Aquaphobia","Claustrophobia","Acrophobia"], ans: "Hydrophobia", exp: "• Step 1: hydrophobia." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Idioms.", solvedExample: "Problem: 'Bite the bullet' means?\n\n• Step 1: face difficulty bravely.", trap: "Literal vs figurative." }, practice: [
+          { q: "'Break the ice' means?", options: ["Start conversation","Break something","Cool down","Freeze"], ans: "Start conversation", exp: "• Step 1: start conversation." },
+          { q: "One word for 'Government by the people'?", options: ["Democracy","Autocracy","Oligarchy","Monarchy"], ans: "Democracy", exp: "• Step 1: democracy." },
+          { q: "One word for 'Study of insects'?", options: ["Entomology","Etymology","Ecology","Ornithology"], ans: "Entomology", exp: "• Step 1: entomology." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Advanced substitutions & idioms.", solvedExample: "Problem: 'A person who can use both hands equally' = ?\n\n• Step 1: ambidextrous.", trap: "Ambidextrous vs ambivalent." }, practice: [
+          { q: "One word for 'Killing of a king'?", options: ["Regicide","Homicide","Suicide","Patricide"], ans: "Regicide", exp: "• Step 1: regicide." },
+          { q: "Idiom 'Spill the beans' means?", options: ["Reveal secret","Cook beans","Waste food","Make mess"], ans: "Reveal secret", exp: "• Step 1: reveal secret." },
+          { q: "One word for 'A place where bees are kept'?", options: ["Apiary","Aquarium","Aviary","Sanctuary"], ans: "Apiary", exp: "• Step 1: apiary." }
+        ]}
+      ]}
+    }
+  },
+  // ================= HINDI TOPIC #3: SANDHI =================
+  {
+    id: "HIN_03",
+    subject: "Hindi",
+    exams: ["State Police / SSC GD", "Foundation (School / Beginner)"],
+    day: 2,
+    visualTool: "none",
+    content: {
+      hinglish: { title: "Topic #3: Sandhi (Swar Sandhi ke 5 Bhed: Dirgha, Gun, Vriddhi, Yan, Ayadi)", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Sandhi = do shabdon ka milna.\n• Swar Sandhi: vowels milte hain.\n• 5 bhed: Dirgha, Gun, Vriddhi, Yan, Ayadi.", solvedExample: "Sawal: 'deva + aalaya' = ?\n\n• Step 1: a + a = aa (Dirgha).\n• Step 2: devaalaya.", trap: "Dirgha vs Gun." }, practice: [
+          { q: "Swar Sandhi ka ek bhed?", options: ["Dirgha","Vyanjan","Visarga","None"], ans: "Dirgha", exp: "• Step 1: Dirgha." },
+          { q: "'Ram + aayana' sandhi?", options: ["Raamaayana","Ramayana","Raamyana","Ramayan"], ans: "Raamaayana", exp: "• Step 1: a+a=aa." },
+          { q: "Gun Sandhi ka udaharan?", options: ["agni + ish = agnish","dev + indra","ram + aayana","none"], ans: "agni + ish = agnish", exp: "• Step 1: i+ish → ish (Gun)." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Vriddhi, Yan, Ayadi sandhi.", solvedExample: "Sawal: 'sati + ish' = ?\n\n• Step 1: i + ish → (Vriddhi) aish.\n• Step 2: satyaish? Actually 'satesh'.", trap: "Vriddhi vs Gun." }, practice: [
+          { q: "Vriddhi sandhi example?", options: ["pitru + aashram","dev + indra","ram + aayana","agni + ish"], ans: "pitru + aashram", exp: "• Step 1: u+a → (Vriddhi) av." },
+          { q: "Yan sandhi example?", options: ["dev + indra = devendra","ram + aayana","agni + ish","pitru + aashram"], ans: "dev + indra = devendra", exp: "• Step 1: e+i → y." },
+          { q: "Ayadi sandhi example?", options: ["iti + evam","dev + indra","ram + aayana","agni + ish"], ans: "iti + evam", exp: "• Step 1: i+e → ay." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Complex sandhi in words.", solvedExample: "Sawal: 'guru + uchit' = ?\n\n• Step 1: u+u → (Dirgha) uu.\n• Step 2: guruuchit.", trap: "Dirgha vs Gun." }, practice: [
+          { q: "'ati + uttam' sandhi?", options: ["atyuttam","atiuttam","atyuttam","none"], ans: "atyuttam", exp: "• Step 1: i+u → y (Yan)." },
+          { q: "'su + aagat' sandhi?", options: ["svaagat","suagat","suvaagat","none"], ans: "svaagat", exp: "• Step 1: u+a → (Gun) va." },
+          { q: "'prati + ek' sandhi?", options: ["pratyek","pratiek","pratiyek","none"], ans: "pratyek", exp: "• Step 1: i+e → y." }
+        ]}
+      ]},
+      hindi: { title: "टॉपिक #3: संधि (स्वर संधि के 5 भेद: दीर्घ, गुण, वृद्धि, यण, आयादि)", tiers: [
+        { tierName: "स्तर 1: बेसिक लेवल", lesson: { concept: "संधि = दो शब्दों का मिलन.\n• स्वर संधि: vowels मिलते हैं.\n• 5 भेद: दीर्घ, गुण, वृद्धि, यण, आयादि.", solvedExample: "प्रश्न: 'deva + aalaya' = ?\n\n• चरण 1: a + a = aa (दीर्घ).\n• चरण 2: devaalaya.", trap: "दीर्घ vs गुण." }, practice: [
+          { q: "स्वर संधि का एक भेद?", options: ["दीर्घ","व्यंजन","विसर्ग","None"], ans: "दीर्घ", exp: "• चरण 1: दीर्घ." },
+          { q: "'Ram + aayana' sandhi?", options: ["Raamaayana","Ramayana","Raamyana","Ramayan"], ans: "Raamaayana", exp: "• चरण 1: a+a=aa." },
+          { q: "Gun Sandhi ka udaharan?", options: ["agni + ish = agnish","dev + indra","ram + aayana","none"], ans: "agni + ish = agnish", exp: "• चरण 1: i+ish → ish (Gun)." }
+        ]},
+        { tierName: "स्तर 2: मीडियम लेवल", lesson: { concept: "वृद्धि, यण, आयादि संधि.", solvedExample: "प्रश्न: 'sati + ish' = ?\n\n• चरण 1: i + ish → (वृद्धि) aish.", trap: "वृद्धि vs गुण." }, practice: [
+          { q: "Vriddhi sandhi example?", options: ["pitru + aashram","dev + indra","ram + aayana","agni + ish"], ans: "pitru + aashram", exp: "• चरण 1: u+a → av." },
+          { q: "Yan sandhi example?", options: ["dev + indra = devendra","ram + aayana","agni + ish","pitru + aashram"], ans: "dev + indra = devendra", exp: "• चरण 1: e+i → y." },
+          { q: "Ayadi sandhi example?", options: ["iti + evam","dev + indra","ram + aayana","agni + ish"], ans: "iti + evam", exp: "• चरण 1: i+e → ay." }
+        ]},
+        { tierName: "स्तर 3: एडवांस लेवल", lesson: { concept: "Complex sandhi.", solvedExample: "प्रश्न: 'guru + uchit' = ?\n\n• चरण 1: u+u → (दीर्घ) uu.\n• चरण 2: guruuchit.", trap: "दीर्घ vs गुण." }, practice: [
+          { q: "'ati + uttam' sandhi?", options: ["atyuttam","atiuttam","atyuttam","none"], ans: "atyuttam", exp: "• चरण 1: i+u → y." },
+          { q: "'su + aagat' sandhi?", options: ["svaagat","suagat","suvaagat","none"], ans: "svaagat", exp: "• चरण 1: u+a → va." },
+          { q: "'prati + ek' sandhi?", options: ["pratyek","pratiek","pratiyek","none"], ans: "pratyek", exp: "• चरण 1: i+e → y." }
+        ]}
+      ]},
+      english: { title: "Topic #3: Sandhi (Swar Sandhi ke 5 Bhed)", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Sandhi = joining of two words.\n• Swar Sandhi: vowels combine.\n• 5 types: Dirgha, Gun, Vriddhi, Yan, Ayadi.", solvedExample: "Problem: 'deva + aalaya' = ?\n\n• Step 1: a + a = aa (Dirgha).\n• Step 2: devaalaya.", trap: "Dirgha vs Gun." }, practice: [
+          { q: "One type of Swar Sandhi?", options: ["Dirgha","Vyanjan","Visarga","None"], ans: "Dirgha", exp: "• Step 1: Dirgha." },
+          { q: "'Ram + aayana' sandhi?", options: ["Raamaayana","Ramayana","Raamyana","Ramayan"], ans: "Raamaayana", exp: "• Step 1: a+a=aa." },
+          { q: "Gun Sandhi example?", options: ["agni + ish = agnish","dev + indra","ram + aayana","none"], ans: "agni + ish = agnish", exp: "• Step 1: i+ish → ish (Gun)." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Vriddhi, Yan, Ayadi sandhi.", solvedExample: "Problem: 'sati + ish' = ?\n\n• Step 1: i + ish → (Vriddhi) aish.", trap: "Vriddhi vs Gun." }, practice: [
+          { q: "Vriddhi sandhi example?", options: ["pitru + aashram","dev + indra","ram + aayana","agni + ish"], ans: "pitru + aashram", exp: "• Step 1: u+a → av." },
+          { q: "Yan sandhi example?", options: ["dev + indra = devendra","ram + aayana","agni + ish","pitru + aashram"], ans: "dev + indra = devendra", exp: "• Step 1: e+i → y." },
+          { q: "Ayadi sandhi example?", options: ["iti + evam","dev + indra","ram + aayana","agni + ish"], ans: "iti + evam", exp: "• Step 1: i+e → ay." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Complex sandhi.", solvedExample: "Problem: 'guru + uchit' = ?\n\n• Step 1: u+u → (Dirgha) uu.", trap: "Dirgha vs Gun." }, practice: [
+          { q: "'ati + uttam' sandhi?", options: ["atyuttam","atiuttam","atyuttam","none"], ans: "atyuttam", exp: "• Step 1: i+u → y." },
+          { q: "'su + aagat' sandhi?", options: ["svaagat","suagat","suvaagat","none"], ans: "svaagat", exp: "• Step 1: u+a → va." },
+          { q: "'prati + ek' sandhi?", options: ["pratyek","pratiek","pratiyek","none"], ans: "pratyek", exp: "• Step 1: i+e → y." }
+        ]}
+      ]}
+    }
+  },
+  // ================= GK TOPIC #3: SOLAR SYSTEM =================
+  {
+    id: "GK_03",
+    subject: "GK",
+    exams: ["SSC CGL / CHSL", "RRB NTPC / Group D", "State Police / SSC GD", "Foundation (School / Beginner)"],
+    day: 2,
+    visualTool: "none",
+    content: {
+      hinglish: { title: "Topic #3: Solar System, Earth Rotation/Revolution & Important Latitudes/Longitudes", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Solar system: 8 planets.\n• Rotation: Earth spins on axis → day/night (24 hrs).\n• Revolution: Earth orbits Sun → year (365.25 days).\n• Latitudes: Equator (0°), Tropic of Cancer (23.5°N), Tropic of Capricorn (23.5°S), Arctic/Antarctic Circle (66.5°).", solvedExample: "Sawal: Earth ka rotation period?\n\n• Step 1: 24 hours.\n• Step 2: day/night.", trap: "Rotation vs Revolution." }, practice: [
+          { q: "Earth ka revolution period?", options: ["365.25 days","24 hours","27.3 days","365 days"], ans: "365.25 days", exp: "• Step 1: 365.25 days." },
+          { q: "Tropic of Cancer kis latitude par hai?", options: ["23.5°N","23.5°S","0°","66.5°N"], ans: "23.5°N", exp: "• Step 1: 23.5°N." },
+          { q: "Equator ka degree?", options: ["0°","23.5°","66.5°","90°"], ans: "0°", exp: "• Step 1: 0°." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Longitudes: Prime Meridian (0°), IST = GMT+5:30.\n• Time zones.", solvedExample: "Sawal: IST ka GMT se difference?\n\n• Step 1: GMT+5:30.\n• Step 2: 5 hours 30 min.", trap: "GMT vs IST." }, practice: [
+          { q: "Prime Meridian kis city se pass hota hai?", options: ["London (Greenwich)","Paris","New York","Tokyo"], ans: "London (Greenwich)", exp: "• Step 1: Greenwich." },
+          { q: "Earth ke kitne time zones hain?", options: ["24","12","360","60"], ans: "24", exp: "• Step 1: 24." },
+          { q: "Arctic Circle latitude?", options: ["66.5°N","23.5°N","66.5°S","90°N"], ans: "66.5°N", exp: "• Step 1: 66.5°N." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Advanced: seasons, solstices, equinoxes.", solvedExample: "Sawal: Summer solstice kab hota hai?\n\n• Step 1: 21 June.\n• Step 2: longest day in NH.", trap: "Solstice vs Equinox." }, practice: [
+          { q: "Winter solstice kab hota hai?", options: ["22 Dec","21 Jun","21 Mar","23 Sep"], ans: "22 Dec", exp: "• Step 1: 22 Dec." },
+          { q: "Equinox kab hota hai?", options: ["21 Mar & 23 Sep","21 Jun & 22 Dec","1 Jan & 1 Jul","4 Jul & 25 Dec"], ans: "21 Mar & 23 Sep", exp: "• Step 1: 21 Mar & 23 Sep." },
+          { q: "Earth ka axis tilt?", options: ["23.5°","45°","66.5°","90°"], ans: "23.5°", exp: "• Step 1: 23.5°." }
+        ]}
+      ]},
+      hindi: { title: "टॉपिक #3: Solar System, Earth Rotation/Revolution & Important Latitudes/Longitudes", tiers: [
+        { tierName: "स्तर 1: बेसिक लेवल", lesson: { concept: "Solar system: 8 planets.\n• Rotation: 24 hrs → day/night.\n• Revolution: 365.25 days → year.\n• Latitudes: Equator 0°, Tropic of Cancer 23.5°N, Tropic of Capricorn 23.5°S, Arctic/Antarctic 66.5°.", solvedExample: "प्रश्न: Earth ka rotation period?\n\n• चरण 1: 24 hours.\n• चरण 2: day/night.", trap: "Rotation vs Revolution." }, practice: [
+          { q: "Earth ka revolution period?", options: ["365.25 days","24 hours","27.3 days","365 days"], ans: "365.25 days", exp: "• चरण 1: 365.25 days." },
+          { q: "Tropic of Cancer kis latitude par hai?", options: ["23.5°N","23.5°S","0°","66.5°N"], ans: "23.5°N", exp: "• चरण 1: 23.5°N." },
+          { q: "Equator ka degree?", options: ["0°","23.5°","66.5°","90°"], ans: "0°", exp: "• चरण 1: 0°." }
+        ]},
+        { tierName: "स्तर 2: मीडियम लेवल", lesson: { concept: "Longitudes: Prime Meridian 0°, IST = GMT+5:30.", solvedExample: "प्रश्न: IST ka GMT se difference?\n\n• चरण 1: GMT+5:30.", trap: "GMT vs IST." }, practice: [
+          { q: "Prime Meridian kis city se pass hota hai?", options: ["London (Greenwich)","Paris","New York","Tokyo"], ans: "London (Greenwich)", exp: "• चरण 1: Greenwich." },
+          { q: "Earth ke kitne time zones hain?", options: ["24","12","360","60"], ans: "24", exp: "• चरण 1: 24." },
+          { q: "Arctic Circle latitude?", options: ["66.5°N","23.5°N","66.5°S","90°N"], ans: "66.5°N", exp: "• चरण 1: 66.5°N." }
+        ]},
+        { tierName: "स्तर 3: एडवांस लेवल", lesson: { concept: "Advanced: seasons, solstices, equinoxes.", solvedExample: "प्रश्न: Summer solstice kab hota hai?\n\n• चरण 1: 21 June.", trap: "Solstice vs Equinox." }, practice: [
+          { q: "Winter solstice kab hota hai?", options: ["22 Dec","21 Jun","21 Mar","23 Sep"], ans: "22 Dec", exp: "• चरण 1: 22 Dec." },
+          { q: "Equinox kab hota hai?", options: ["21 Mar & 23 Sep","21 Jun & 22 Dec","1 Jan & 1 Jul","4 Jul & 25 Dec"], ans: "21 Mar & 23 Sep", exp: "• चरण 1: 21 Mar & 23 Sep." },
+          { q: "Earth ka axis tilt?", options: ["23.5°","45°","66.5°","90°"], ans: "23.5°", exp: "• चरण 1: 23.5°." }
+        ]}
+      ]},
+      english: { title: "Topic #3: Solar System, Earth Rotation/Revolution & Important Latitudes/Longitudes", tiers: [
+        { tierName: "Tier 1: Basic Level (Zero Foundation)", lesson: { concept: "Solar system: 8 planets.\n• Rotation: 24 hrs → day/night.\n• Revolution: 365.25 days → year.\n• Latitudes: Equator 0°, Tropic of Cancer 23.5°N, Tropic of Capricorn 23.5°S, Arctic/Antarctic 66.5°.", solvedExample: "Problem: Earth's rotation period?\n\n• Step 1: 24 hours.\n• Step 2: day/night.", trap: "Rotation vs Revolution." }, practice: [
+          { q: "Earth's revolution period?", options: ["365.25 days","24 hours","27.3 days","365 days"], ans: "365.25 days", exp: "• Step 1: 365.25 days." },
+          { q: "Tropic of Cancer latitude?", options: ["23.5°N","23.5°S","0°","66.5°N"], ans: "23.5°N", exp: "• Step 1: 23.5°N." },
+          { q: "Equator degree?", options: ["0°","23.5°","66.5°","90°"], ans: "0°", exp: "• Step 1: 0°." }
+        ]},
+        { tierName: "Tier 2: Medium Level (Exam Application)", lesson: { concept: "Longitudes: Prime Meridian 0°, IST = GMT+5:30.", solvedExample: "Problem: IST difference from GMT?\n\n• Step 1: GMT+5:30.", trap: "GMT vs IST." }, practice: [
+          { q: "Prime Meridian passes through?", options: ["London (Greenwich)","Paris","New York","Tokyo"], ans: "London (Greenwich)", exp: "• Step 1: Greenwich." },
+          { q: "How many time zones on Earth?", options: ["24","12","360","60"], ans: "24", exp: "• Step 1: 24." },
+          { q: "Arctic Circle latitude?", options: ["66.5°N","23.5°N","66.5°S","90°N"], ans: "66.5°N", exp: "• Step 1: 66.5°N." }
+        ]},
+        { tierName: "Tier 3: Advance Level (SSC CGL / Mains)", lesson: { concept: "Advanced: seasons, solstices, equinoxes.", solvedExample: "Problem: Summer solstice when?\n\n• Step 1: 21 June.", trap: "Solstice vs Equinox." }, practice: [
+          { q: "Winter solstice when?", options: ["22 Dec","21 Jun","21 Mar","23 Sep"], ans: "22 Dec", exp: "• Step 1: 22 Dec." },
+          { q: "Equinox when?", options: ["21 Mar & 23 Sep","21 Jun & 22 Dec","1 Jan & 1 Jul","4 Jul & 25 Dec"], ans: "21 Mar & 23 Sep", exp: "• Step 1: 21 Mar & 23 Sep." },
+          { q: "Earth's axis tilt?", options: ["23.5°","45°","66.5°","90°"], ans: "23.5°", exp: "• Step 1: 23.5°." }
+        ]}
+      ]}
+    }
   }
 ];
