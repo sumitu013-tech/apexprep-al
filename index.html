@@ -32,7 +32,7 @@
 
     <!-- Sub-Header: Profile Mini-Pill, Global Rank & Revision -->
     <div class="sub-bar">
-      <button class="rank-pill" onclick="openLeaderboard()" title="View Global Rank">
+      <button class="rank-pill" onclick="openLeaderboardModal()" title="View Global Rank">
         🏆 <span id="rank-label">Rank</span> <b id="global-rank-display">#--</b>
       </button>
       <div class="xp-pill">XP <b id="xp-count">0</b></div><div class="xp-pill" id="streakBadge">&#128293; Streak: 0 Days</div>
@@ -68,7 +68,7 @@
 
       <div class="drawer-links">
         <button class="drawer-item" onclick="closeMenu(); renderTopicList();">📚 <span id="m-roadmap">Syllabus Roadmap</span></button>
-        <button class="drawer-item" onclick="closeMenu(); openLeaderboard();">🏆 <span id="m-rank">Global Leaderboard</span></button>
+        <button class="drawer-item" onclick="closeMenu(); openLeaderboardModal();">🏆 <span id="m-rank">Global Leaderboard</span></button>
         <button class="drawer-item" onclick="closeMenu(); openRevision();">🔄 <span id="m-rev">Daily Revision</span></button>
         <button class="drawer-item" onclick="closeMenu(); openProfileModal();">👤 <span id="m-prof">My Profile & Stats</span></button>
         <button class="drawer-item share-highlight" onclick="closeMenu(); shareApp();">📤 <span id="m-share">Share App & Earn +100 XP</span></button>
@@ -128,6 +128,22 @@
       <div class="modal-actions">
         <button onclick="clearCanvas()" class="btn-secondary">Clear</button>
         <button onclick="closeScratchpad()" class="btn-primary" style="margin-top:0; width:auto; padding:8px 18px;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🏆 Top 10 Global Leaderboard Modal -->
+  <div id="leaderboardModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🏆 Top 10 Global Leaderboard</h3>
+        <button class="close-btn" onclick="closeLeaderboardModal()">✕</button>
+      </div>
+      <div id="leaderboardList" style="max-height:420px; overflow-y:auto; padding:4px 0;">
+        <div style="text-align:center; color:var(--text-muted); padding:14px;">Loading...</div>
+      </div>
+      <div class="modal-actions" style="justify-content:flex-end; padding-top:8px;">
+        <button onclick="closeLeaderboardModal()" class="btn-secondary">Close</button>
       </div>
     </div>
   </div>

@@ -14,16 +14,6 @@ let state = JSON.parse(localStorage.getItem("apexprep_state_v6")) || {
   }
 };
 
-const GLOBAL_BENCHMARKS = [
-  { name: "Aarav Sharma", city: "Patna, Bihar", exam: "SSC CGL / CHSL", xp: 2450 },
-  { name: "Priya Verma", city: "Prayagraj, UP", exam: "SSC CGL / CHSL", xp: 1820 },
-  { name: "Rohan Das", city: "Kolkata, WB", exam: "RRB NTPC / Group D", xp: 1340 },
-  { name: "Ananya Singh", city: "Ranchi, Jharkhand", exam: "Banking (IBPS / SBI)", xp: 890 },
-  { name: "Vikash Kumar", city: "Jaipur, Rajasthan", exam: "SSC CGL / CHSL", xp: 520 },
-  { name: "Neha Gupta", city: "Bhopal, MP", exam: "State Police / SSC GD", xp: 260 },
-  { name: "Aman Yadav", city: "Lucknow, UP", exam: "RRB NTPC / Group D", xp: 110 },
-  { name: "Pooja Kumari", city: "Gaya, Bihar", exam: "Foundation (School / Beginner)", xp: 40 }
-];
 
 function getActiveExamConfig() {
   return EXAM_CONFIG[state.profile.exam] || EXAM_CONFIG["SSC CGL / CHSL"];
@@ -44,11 +34,7 @@ function getEffectiveTiers(topic) {
   return loc.tiers.slice(0, maxTier);
 }
 
-function computeGlobalRank() {
-  if (state.xp >= 2450) return 1;
-  if (state.xp === 0) return 48920;
-  return Math.max(2, Math.round(48920 / (1 + state.xp / 18)));
-}
+
 
 const UI_TEXT = {
   hinglish: {
@@ -61,7 +47,7 @@ const UI_TEXT = {
     done: "Mastered",
     lockedDay: (d) => `Releases Day ${d}`,
     lockedPrev: (n) => `Complete Topic #${n} first`,
-    backMap: "← Back to Syllabus",
+    backMap: "↝ Back to Syllabus",
     conceptTitle: "1. Deep Concept & Rule",
     exampleTitle: "2. Step-by-Step Solved Example",
     trapTitle: "3. Exam Trap (Yahan Galti Hoti Hai)",
@@ -78,26 +64,26 @@ const UI_TEXT = {
   hindi: {
     dayBadge: (d) => `दिन ${d} रिलीज़ • 2 टॉपिक / विषय`,
     revLabel: "रिवीजन",
-    lockStatus: "परीक्षा-आधारित पाठ्यक्रम लॉक",
-    nextDayBtn: "+ अगला दिन (2 नए टॉपिक)",
-    pathTitle: (s) => `${s} — ${state.profile.exam} पाठ्यक्रम`,
-    ready: "शुरू करें",
-    done: "पूर्ण",
-    lockedDay: (d) => `दिन ${d} को उपलब्ध होगा`,
+    lockStatus: "परीकढ़षा-आधारित पाठढ़यकढ़रम लॉक",
+    nextDayBtn: "+ अगला दिन (2 नझ टॉपिक)",
+    pathTitle: (s) => `${s} — ${state.profile.exam} पाठढ़यकढ़रम`,
+    ready: "शढ़रू करें",
+    done: "पूरढ़ण",
+    lockedDay: (d) => `दिन ${d} को उपलबढ़ध होगा`,
     lockedPrev: (n) => `पहले टॉपिक #${n} पूरा करें`,
-    backMap: "← वापस जाएं",
-    conceptTitle: "1. विस्तृत अवधारणा और नियम",
+    backMap: "↝ वापस जाझं",
+    conceptTitle: "1. विसढ़तृत अवधारणा और नियम",
     exampleTitle: "2. चरण-दर-चरण हल उदाहरण",
-    trapTitle: "3. परीक्षा चेतावनी (जहाँ गलती होती है)",
-    startDrillBtn: (n) => `${n} अभ्यास प्रश्न शुरू करें →`,
-    drillProgress: (curr, total) => `अभ्यास प्रश्न ${curr} / ${total}`,
-    wrongHint: "गलत उत्तर! नियम और हल किया गया उदाहरण ध्यान से देखें और पुनः प्रयास करें।",
-    nextQBtn: "अगला अभ्यास प्रश्न →",
-    unlockNextTierBtn: "अगला स्तर (Level) खोलें →",
-    masterTopicBtn: "टॉपिक पूर्ण करें और अगला खोलें →",
+    trapTitle: "3. परीकढ़षा चेतावनी (जहाझ गलती होती है)",
+    startDrillBtn: (n) => `${n} अभढ़यास पढ़रशढ़न शढ़रू करें →`,
+    drillProgress: (curr, total) => `अभढ़यास पढ़रशढ़न ${curr} / ${total}`,
+    wrongHint: "गलत उतढ़तर! नियम और हल किया गया उदाहरण धढ़यान से देखें और पढ़नः पढ़रयास करें।",
+    nextQBtn: "अगला अभढ़यास पढ़रशढ़न →",
+    unlockNextTierBtn: "अगला सढ़तर (Level) खोलें →",
+    masterTopicBtn: "टॉपिक पूरढ़ण करें और अगला खोलें →",
     revTitle: (i, t) => `दैनिक रिवीजन (${i}/${t})`,
-    revNext: "अगला प्रश्न →",
-    revFinish: "रिवीजन समाप्त करें"
+    revNext: "अगला पढ़रशढ़न →",
+    revFinish: "रिवीजन समापढ़त करें"
   },
   english: {
     dayBadge: (d) => `Day ${d} Release • 2 Modules / Subject`,
@@ -109,7 +95,7 @@ const UI_TEXT = {
     done: "Mastered",
     lockedDay: (d) => `Unlocks on Day ${d}`,
     lockedPrev: (n) => `Complete Module #${n} first`,
-    backMap: "← Back to Syllabus",
+    backMap: "↝ Back to Syllabus",
     conceptTitle: "1. Core Concept & Rule",
     exampleTitle: "2. Step-by-Step Solved Example",
     trapTitle: "3. Exam Trap Warning",
@@ -127,7 +113,7 @@ const UI_TEXT = {
 
 const SUBJECT_LABELS = {
   hinglish: { Maths: "Maths", Reasoning: "Reasoning", English: "English", Hindi: "Hindi", GK: "GK & GS" },
-  hindi: { Maths: "गणित (Maths)", Reasoning: "तर्कशक्ति (Reasoning)", English: "अंग्रेज़ी (English)", Hindi: "सामान्य हिंदी", GK: "सामान्य ज्ञान (GK)" },
+  hindi: { Maths: "गणित (Maths)", Reasoning: "तरढ़कशकढ़ति (Reasoning)", English: "अंगढ़रेज़ी (English)", Hindi: "सामानढ़य हिंदी", GK: "सामानढ़य जढ़ञान (GK)" },
   english: { Maths: "Mathematics", Reasoning: "Reasoning", English: "English", Hindi: "Hindi", GK: "General Studies" }
 };
 
@@ -215,6 +201,9 @@ function init() {
   renderTopicList();
   if (!state.profile.name) {
     setTimeout(() => openProfileModal(), 350);
+  } else {
+    syncUserToCloud();
+    refreshLiveRank();
   }
 }
 
@@ -227,9 +216,8 @@ function ensureValidSubjectForExam() {
 }
 
 function renderHeader() {
-  const rank = computeGlobalRank();
   document.getElementById("day-badge").innerText = t("dayBadge", state.currentDay);
-  document.getElementById("global-rank-display").innerText = `#${rank.toLocaleString()}`;
+  document.getElementById("global-rank-display").innerText = "#--";
   document.getElementById("xp-count").innerText = state.xp;
   document.getElementById("rev-label").innerText = t("revLabel");
   document.getElementById("rev-count").innerText = state.completedIds.length;
@@ -243,6 +231,7 @@ function renderHeader() {
   document.getElementById("drawer-avatar").innerText = displayName.charAt(0).toUpperCase();
   document.getElementById("drawer-exam").innerText = `${state.profile.exam} • Change Exam`;
   document.getElementById("ref-code-display").innerText = state.profile.refCode;
+  refreshLiveRank();
 }
 
 // ================= MENU, PROFILE & SHARE ENGINE =================
@@ -262,8 +251,7 @@ function closeMenuOnOverlay(e) {
 
 function openProfileModal() {
   playSound("click");
-  const rank = computeGlobalRank();
-  document.getElementById("p-stat-rank").innerText = `#${rank.toLocaleString()}`;
+  document.getElementById("p-stat-rank").innerText = "#--";
   document.getElementById("p-stat-xp").innerText = state.xp;
   document.getElementById("p-stat-done").innerText = state.completedIds.length;
 
@@ -271,6 +259,7 @@ function openProfileModal() {
   document.getElementById("input-city").value = state.profile.city || "";
   document.getElementById("input-exam").value = state.profile.exam || "SSC CGL / CHSL";
   document.getElementById("profile-modal").classList.remove("hidden");
+  refreshLiveRank();
 }
 
 function closeProfileModal() {
@@ -294,6 +283,8 @@ function saveProfile() {
   state.profile.exam = examVal;
   ensureValidSubjectForExam();
   saveState();
+  syncUserToCloud();
+  refreshLiveRank();
   playSound("levelup");
   renderHeader();
   renderTabs();
@@ -301,16 +292,18 @@ function saveProfile() {
   closeProfileModal();
 }
 
-function shareApp() {
+async function shareApp() {
   playSound("click");
-  const rank = computeGlobalRank();
+  const rank = await getLiveRank();
   const userName = state.profile.name || "A friend";
-  const shareText = `🏆 ${userName} is ranked #${rank.toLocaleString()} globally on ApexPrep AI (${state.xp} XP) for ${state.profile.exam}!\n\nJoin using Referral Code: ${state.profile.refCode}`;
+  const shareText = `🝆 ${userName} is ranked #${rank || '--'} globally on ApexPrep AI (${state.xp} XP) for ${state.profile.exam}!\n\nJoin using Referral Code: ${state.profile.refCode}`;
 
   if (!state.profile.sharedBonusClaimed) {
     state.profile.sharedBonusClaimed = true;
     state.xp += 100;
     saveState();
+    syncUserToCloud();
+    refreshLiveRank();
     renderHeader();
   }
 
@@ -322,55 +315,6 @@ function shareApp() {
   } else {
     alert(shareText);
   }
-}
-
-function openLeaderboard() {
-  playSound("click");
-  activeTopic = null;
-  const main = document.getElementById("main-view");
-  const myRank = computeGlobalRank();
-  const myName = state.profile.name || "You (Create Profile)";
-  const myCity = state.profile.city || "India";
-
-  const allRows = [
-    ...GLOBAL_BENCHMARKS.map(b => ({ ...b, isMe: false })),
-    { name: myName, city: myCity, exam: state.profile.exam, xp: state.xp, isMe: true, rank: myRank }
-  ].sort((a, b) => b.xp - a.xp);
-
-  let html = `
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <button class="btn-secondary" onclick="playSound('click'); renderTopicList()">${t("backMap")}</button>
-      <button class="btn-secondary" style="color:#34d399; border-color:rgba(16,185,129,0.4);" onclick="shareApp()">📤 Share Rank</button>
-    </div>
-
-    <div class="capsule-box" style="border-left-color:#fbbf24; display:flex; justify-content:space-between; align-items:center;">
-      <div>
-        <h4 style="color:#fbbf24;">YOUR GLOBAL RANKING</h4>
-        <p style="font-size:18px; font-weight:800;">#${myRank.toLocaleString()} <span style="font-size:12px; font-weight:400; color:#94a3b8;">out of 48,920 aspirants</span></p>
-      </div>
-      <button class="btn-secondary" onclick="openProfileModal()">Edit Profile</button>
-    </div>
-
-    <div class="section-title" style="margin-top:14px;">TOP GLOBAL ASPIRANTS (LIVE XP)</div>
-  `;
-
-  allRows.forEach((row, idx) => {
-    const rankNum = row.isMe ? `#${myRank.toLocaleString()}` : `#${idx + 1}`;
-    html += `
-      <div class="lb-row ${row.isMe ? "me" : ""}">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span class="lb-rank">${rankNum}</span>
-          <div>
-            <div style="font-size:13px; font-weight:700;">${row.name} ${row.isMe ? "(You)" : ""}</div>
-            <div style="font-size:11px; color:#94a3b8;">${row.city} • ${row.exam}</div>
-          </div>
-        </div>
-        <div style="font-weight:700; font-size:13px; color:#10b981;">${row.xp} XP</div>
-      </div>
-    `;
-  });
-
-  main.innerHTML = html;
 }
 
 // ================= SUBJECTS & EXAM-ADAPTIVE 3-TIER ENGINE =================
@@ -545,7 +489,7 @@ function renderTierView() {
     const qObj = tier.practice[drillIndex];
     main.innerHTML = `
       <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
-        <button class="btn-secondary" onclick="playSound('click'); showingDrill=false; renderTierView();">← Lesson Dekhein</button>
+        <button class="btn-secondary" onclick="playSound('click'); showingDrill=false; renderTierView();">↝ Lesson Dekhein</button>
         <div>${tierPills}</div>
       </div>
 
@@ -573,6 +517,8 @@ function checkDrillAnswer(selected) {
   if (selected === qObj.ans) {
     state.xp += 10;
     saveState();
+    syncUserToCloud();
+    refreshLiveRank();
     renderHeader();
 
     let nextButtonHtml = "";
@@ -588,6 +534,8 @@ function checkDrillAnswer(selected) {
         state.completedIds.push(activeTopic.id);
         state.xp += 40;
         saveState();
+        syncUserToCloud();
+        refreshLiveRank();
         renderHeader();
       }
       nextButtonHtml = `<button class="btn-primary" style="background:#10b981;" onclick="playSound('click'); renderTopicList()">${t("masterTopicBtn")}</button>`;
@@ -595,7 +543,7 @@ function checkDrillAnswer(selected) {
 
     fb.innerHTML = `
       <div class="success-box">
-        <b>Correct! (+10 XP • Rank #${computeGlobalRank().toLocaleString()})</b><br>${qObj.exp.replace(/\n/g, "<br>")}
+        <b>Correct! (+10 XP)</b><br>${qObj.exp.replace(/\n/g, "<br>")}
         ${nextButtonHtml}
       </div>
     `;
@@ -628,7 +576,7 @@ function openRevision() {
   const examTopics = getExamFilteredTopics().filter(t => state.completedIds.includes(t.id));
   if (examTopics.length === 0) {
     playSound("error");
-    alert(state.lang === "hindi" ? "पहले अपने चुने हुए परीक्षा पाठ्यक्रम से कम से कम 1 टॉपिक पूरा करें।" : `Complete at least 1 ${state.profile.exam} topic first to unlock Daily Revision.`);
+    alert(state.lang === "hindi" ? "पहले अपने चढ़ने हढ़झ परीकढ़षा पाठढ़यकढ़रम से कम से कम 1 टॉपिक पूरा करें।" : `Complete at least 1 ${state.profile.exam} topic first to unlock Daily Revision.`);
     return;
   }
   playSound("click");
@@ -674,6 +622,8 @@ function checkRevAnswer(selected) {
     playSound("success");
     state.xp += 10;
     saveState();
+    syncUserToCloud();
+    refreshLiveRank();
     renderHeader();
     const nextBtn = revIndex + 1 < revPool.length
       ? `<button class="btn-primary" onclick="playSound('click'); revIndex++; renderRevisionCard();">${t("revNext")}</button>`
@@ -692,24 +642,6 @@ function clearCanvas() {
   canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
 }
 
-init();// === Growth & Retention Features ===
-(function initStreak() {
-  const today = new Date().toISOString().slice(0,10);
-  let streak = JSON.parse(localStorage.getItem('apex_streak') || '{""count"":0,""last"":""""}');
-  if (streak.last !== today) {
-    const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
-    streak.count = (streak.last === yesterday) ? streak.count + 1 : 1;
-    streak.last = today;
-    localStorage.setItem('apex_streak', JSON.stringify(streak));
-  }
-  const badge = document.getElementById('streakBadge');
-  if (badge) badge.textContent = '&#128293; Streak: ' + streak.count + ' Days';
-})();
-
-function shareWhatsApp(subject, score, accuracy) {
-  const msg = 'Maine ApexPrep AI par ' + subject + ' test mein ' + score + ' score aur ' + accuracy + '% accuracy layi hai! Kya tum mera record tod sakte ho? Free mein try karo: https://sumitu013-tech.github.io/apexprep-ai/';
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
-}
 // === Firebase Firestore Integration ===
 const firebaseConfig = {
   apiKey: "AIzaSyCUug7qpVtZb_VJ-GuR37KHhydMA44G_3A",
@@ -728,44 +660,108 @@ try {
   }
 } catch (e) { db = null; }
 
+init();// === Growth & Retention Features ===
+(function initStreak() {
+  const today = new Date().toISOString().slice(0,10);
+  let streak = JSON.parse(localStorage.getItem('apex_streak') || '{""count"":0,""last"":""""}');
+  if (streak.last !== today) {
+    const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
+    streak.count = (streak.last === yesterday) ? streak.count + 1 : 1;
+    streak.last = today;
+    localStorage.setItem('apex_streak', JSON.stringify(streak));
+    if (db && state.profile.refCode) {
+      db.collection('users').doc(state.profile.refCode).update({ streak: streak.count, streakDate: today }).catch(() => {});
+    }
+  }
+  const badge = document.getElementById('streakBadge');
+  if (badge) badge.textContent = '&#128293; Streak: ' + streak.count + ' Days';
+})();
+
+function shareWhatsApp(subject, score, accuracy) {
+  const msg = 'Maine ApexPrep AI par ' + subject + ' test mein ' + score + ' score aur ' + accuracy + '% accuracy layi hai! Kya tum mera record tod sakte ho? Free mein try karo: https://sumitu013-tech.github.io/apexprep-ai/';
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
 async function syncUserToCloud() {
-  if (!db) return;
+  if (!db || !state.profile.name) return;
   try {
+    const streak = JSON.parse(localStorage.getItem('apex_streak') || '{"count":0}');
     await db.collection('users').doc(state.profile.refCode).set({
       name: state.profile.name,
       city: state.profile.city,
       exam: state.profile.exam,
       xp: state.xp,
-      streak: JSON.parse(localStorage.getItem('apex_streak')||'{"count":0}').count,
+      streak: streak.count,
+      streakDate: new Date().toISOString().slice(0, 10),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
   } catch (e) { /* offline fallback: ignore */ }
 }
 
-async function showLiveLeaderboard() {
-  const modal = document.getElementById('leaderboardModal');
-  if (modal) modal.style.display = 'block';
-  const list = document.getElementById('leaderboardList');
-  if (!list) return;
-  if (!db) { list.innerHTML = '<div>Offline: leaderboard unavailable</div>'; return; }
+async function getLiveRank() {
+  if (!db || !state.profile.name) return null;
   try {
-    const snap = await db.collection('users').orderBy('xp','desc').limit(10).get();
+    const snap = await db.collection('users').get();
+    const users = [];
+    snap.forEach(doc => {
+      const d = doc.data();
+      users.push({ id: doc.id, xp: d.xp || 0 });
+    });
+    users.sort((a, b) => b.xp - a.xp);
+    const me = users.find(u => u.id === state.profile.refCode);
+    return me ? users.indexOf(me) + 1 : null;
+  } catch (e) { return null; }
+}
+
+async function refreshLiveRank() {
+  const rank = await getLiveRank();
+  const el = document.getElementById("global-rank-display");
+  if (el) el.innerText = rank ? `#${rank}` : "#--";
+  const pstat = document.getElementById("p-stat-rank");
+  if (pstat) pstat.innerText = rank ? `#${rank}` : "#--";
+}
+
+function closeLeaderboardModal() {
+  playSound("click");
+  document.getElementById("leaderboardModal").classList.add("hidden");
+}
+
+async function openLeaderboardModal() {
+  playSound("click");
+  const modal = document.getElementById("leaderboardModal");
+  const list = document.getElementById("leaderboardList");
+  if (modal) modal.classList.remove("hidden");
+  if (!list) return;
+  list.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:14px;">Loading...</div>';
+  if (!db) {
+    list.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:14px;">Offline: leaderboard unavailable</div>';
+    return;
+  }
+  try {
+    const snap = await db.collection('users').orderBy('xp', 'desc').limit(10).get();
     list.innerHTML = '';
+    if (snap.empty) {
+      list.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:14px;">No rankings yet</div>';
+      return;
+    }
     let i = 1;
     snap.forEach(doc => {
       const d = doc.data();
       const row = document.createElement('div');
-      row.textContent = i + '. ' + (d.name||'User') + ' � ' + (d.xp||0) + ' XP';
+      row.className = 'lb-row';
+      row.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="lb-rank">#${i}</span>
+          <div>
+            <div style="font-size:13px; font-weight:700;">${d.name || 'User'}</div>
+            <div style="font-size:11px; color:#94a3b8;">${d.city || 'India'} � ${d.exam || '�'}</div>
+          </div>
+        </div>
+        <div style="font-weight:700; font-size:13px; color:#10b981;">${d.xp || 0} XP</div>
+      `;
       list.appendChild(row);
       i++;
     });
-  } catch (e) { list.innerHTML = '<div>Could not load leaderboard</div>'; }
+  } catch (e) {
+    list.innerHTML = '<div style="text-align:center; color:var(--rose); padding:14px;">Could not load leaderboard</div>';
+  }
 }
-// Wire rank badge click to live leaderboard
-document.addEventListener('DOMContentLoaded', function() {
-  const rankBadge = document.getElementById('rankBadge') || document.querySelector('[id*="rank" i]');
-  if (rankBadge) rankBadge.addEventListener('click', showLiveLeaderboard);
-});
-
-
-refreshLiveRank();
