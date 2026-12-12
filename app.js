@@ -38,7 +38,7 @@ function getEffectiveTiers(topic) {
 
 const UI_TEXT = {
   hinglish: {
-    dayBadge: (d) => `Day ${d} Release • 2 Topics / Subject`,
+    dayBadge: (d) => `Day ${d} Release \u2022 2 Complete Chapters / Subject`,
     revLabel: "Revision",
     lockStatus: "Exam-Specific Syllabus Lock",
     nextDayBtn: "+ Next Day Drop",
@@ -46,17 +46,17 @@ const UI_TEXT = {
     ready: "Start",
     done: "Mastered",
     lockedDay: (d) => `Releases Day ${d}`,
-    lockedPrev: (n) => `Complete Topic #${n} first`,
+    lockedPrev: (n) => `Complete Chapter #${n} first`,
     backMap: "↝ Back to Syllabus",
-    conceptTitle: "1. Deep Concept & Rule",
-    exampleTitle: "2. Step-by-Step Solved Example",
-    trapTitle: "3. Exam Trap (Yahan Galti Hoti Hai)",
+    conceptTitle: "\u{1F4CC} Rules & Formulas",
+    exampleTitle: "\u270D\uFE0F Step-by-Step Solved Examples",
+    trapTitle: "\u26A0\uFE0F Exam Traps & Shortcuts",
     startDrillBtn: (n) => `Start ${n} Practice Questions →`,
     drillProgress: (curr, total) => `Practice Question ${curr} of ${total}`,
     wrongHint: "Galat answer! Upar 'Lesson Dekhein' par click karke rule aur solved example dubara dekhein.",
     nextQBtn: "Next Practice Question →",
     unlockNextTierBtn: "Unlock Next Level (Tier) →",
-    masterTopicBtn: "Complete Topic & Unlock Next →",
+    masterTopicBtn: "Complete Chapter & Unlock Next \u2192",
     revTitle: (i, t) => `DAILY REVISION (${i}/${t})`,
     revNext: "Agla Sawal →",
     revFinish: "Revision Complete"
@@ -86,7 +86,7 @@ const UI_TEXT = {
     revFinish: "रिवीजन समापढ़त करें"
   },
   english: {
-    dayBadge: (d) => `Day ${d} Release • 2 Modules / Subject`,
+    dayBadge: (d) => `Day ${d} Release \u2022 2 Complete Chapters / Subject`,
     revLabel: "Revision",
     lockStatus: "Exam-Adaptive Syllabus Lock",
     nextDayBtn: "+ Release Next Day",
@@ -94,22 +94,31 @@ const UI_TEXT = {
     ready: "Start",
     done: "Mastered",
     lockedDay: (d) => `Unlocks on Day ${d}`,
-    lockedPrev: (n) => `Complete Module #${n} first`,
+    lockedPrev: (n) => `Complete Chapter #${n} first`,
     backMap: "↝ Back to Syllabus",
-    conceptTitle: "1. Core Concept & Rule",
-    exampleTitle: "2. Step-by-Step Solved Example",
-    trapTitle: "3. Exam Trap Warning",
+    conceptTitle: "\u{1F4CC} Rules & Formulas",
+    exampleTitle: "\u270D\uFE0F Step-by-Step Solved Examples",
+    trapTitle: "\u26A0\uFE0F Exam Traps & Shortcuts",
     startDrillBtn: (n) => `Start ${n} Practice Drills →`,
     drillProgress: (curr, total) => `Practice Question ${curr} of ${total}`,
     wrongHint: "Incorrect choice. Review the concept and worked example above, then retry.",
     nextQBtn: "Next Practice Question →",
     unlockNextTierBtn: "Proceed to Next Tier →",
-    masterTopicBtn: "Master Module & Unlock Next →",
+    masterTopicBtn: "Complete Chapter & Unlock Next \u2192",
     revTitle: (i, t) => `CUMULATIVE REVISION (${i}/${t})`,
     revNext: "Next Question →",
     revFinish: "Complete Revision"
   }
 };
+
+// Complete Chapter Mastery: Hindi labels use \u escapes (file-safe) so
+// "Topic/Module" wording is fully replaced by Chapter/?????? at runtime.
+UI_TEXT.hindi.dayBadge = (d) => `\u0926\u093f\u0928 ${d} \u0930\u093f\u0932\u0940\u091c\u093c \u2022 2 \u0905\u0927\u094d\u092f\u093e\u092f / \u0935\u093f\u0937\u092f`;
+UI_TEXT.hindi.lockedPrev = (n) => `\u092a\u0939\u0932\u0947 \u0905\u0927\u094d\u092f\u093e\u092f #${n} \u092a\u0942\u0930\u093e \u0915\u0930\u0947\u0902`;
+UI_TEXT.hindi.masterTopicBtn = "\u0905\u0927\u094d\u092f\u093e\u092f \u092a\u0942\u0930\u093e \u0915\u0930\u0947\u0902 \u0914\u0930 \u0905\u0917\u0932\u093e \u0916\u094b\u0932\u0947\u0902 \u2192";
+UI_TEXT.hindi.conceptTitle = "\u{1F4CC} \u0928\u093f\u092f\u092e \u0914\u0930 \u092b\u0949\u0930\u094d\u092e\u0942\u0932\u0947";
+UI_TEXT.hindi.exampleTitle = "\u270D\uFE0F \u091a\u0930\u0923-\u0926\u0930-\u091a\u0930\u0923 \u0939\u0932 \u0909\u0926\u093e\u0939\u0930\u0923";
+UI_TEXT.hindi.trapTitle = "\u26A0\uFE0F \u092a\u0930\u0940\u0915\u094d\u0937\u093e \u091f\u094d\u0930\u0948\u092a \u0914\u0930 \u0936\u0949\u0930\u094d\u091f\u0915\u091f";
 
 const SUBJECT_LABELS = {
   hinglish: { Maths: "Maths", Reasoning: "Reasoning", English: "English", Hindi: "Hindi", GK: "GK & GS" },
@@ -122,8 +131,17 @@ function t(key, ...args) {
   return typeof val === "function" ? val(...args) : val;
 }
 
+function normalizeChapterTitle(title) {
+  if (!title) return title;
+  return title
+    .replace(/Topic\s*#/gi, "Chapter #")
+    .replace(/Module\s*#/gi, "Chapter #")
+    .replace(/\u091f\u0949\u092a\u093f\u0915\s*#/g, "\u0905\u0927\u094d\u092f\u093e\u092f #");
+}
+
 function getTopicContent(topic) {
-  return topic.content[state.lang] || topic.content.hinglish;
+  const loc = topic.content[state.lang] || topic.content.hinglish;
+  return { ...loc, title: normalizeChapterTitle(loc.title) };
 }
 
 function shuffleArray(arr) {
@@ -333,6 +351,7 @@ function renderTabs() {
 function selectSubject(subId) {
   playSound("click");
   activeTopic = null;
+  partIndex = 0;
   state.activeSubject = subId;
   saveState();
   renderTabs();
@@ -362,10 +381,11 @@ function renderTopicList() {
       <button class="btn-secondary" style="font-size:11px; padding:5px 9px;" onclick="openProfileModal()">Change Exam</button>
     </div>
     <div class="section-title">${t("pathTitle", SUBJECT_LABELS[state.lang][state.activeSubject])}</div>
+    <div class="chapters-progress">\u{1F4DA} Complete Chapters: ${state.completedIds.filter(id => list.some(x => x.id === id)).length} / ${list.length} mastered \u2022 4 Parts per chapter</div>
   `;
 
   if (list.length === 0) {
-    html += `<div class="capsule-box"><p>Is subject ke ${state.profile.exam} modules agle batch mein add ho rahe hain.</p></div>`;
+    html += `<div class="capsule-box"><p>Is subject ke ${state.profile.exam} complete chapters agle batch mein add ho rahe hain.</p></div>`;
     main.innerHTML = html;
     return;
   }
@@ -382,7 +402,7 @@ function renderTopicList() {
     let statusClass = "locked";
     let pillClass = "status-lock";
     let pillText = state.lang === "hindi" ? "लॉक" : "LOCKED";
-    let subText = !isReleased ? t("lockedDay", topic.day) : !prevDone ? t("lockedPrev", index) : `${effectiveTiers.length} Tiers • ${totalDrills} Drills (${state.profile.exam})`;
+    let subText = !isReleased ? t("lockedDay", topic.day) : !prevDone ? t("lockedPrev", index) : `4 Parts \u2022 ${totalDrills} Practice Qs (${state.profile.exam})`;
 
     if (isCompleted) {
       statusClass = "completed";
@@ -397,11 +417,12 @@ function renderTopicList() {
     const clickAttr = (isCompleted || (isReleased && prevDone)) ? `onclick="openTopic('${topic.id}')"` : `onclick="playSound('error')"`;
 
     html += `
-      <div class="topic-card ${statusClass}" ${clickAttr}>
+      <div class="topic-card chapter-card ${statusClass}" ${clickAttr}>
         <div style="padding-right:10px;">
           <div class="meta-row">
+            <span class="badge">Chapter #${index + 1}</span>
             <span class="badge">Day ${topic.day}</span>
-            <span class="badge">${effectiveTiers.length} Tiers • ${totalDrills} Qs</span>
+            <span class="badge">4 Parts \u2022 ${totalDrills} Qs</span>
           </div>
           <div class="topic-title">${loc.title}</div>
           <div class="topic-sub">${subText}</div>
@@ -416,6 +437,7 @@ function renderTopicList() {
 
 let activeTopic = null;
 let tierIndex = 0;
+let partIndex = 0;
 let showingDrill = false;
 let drillIndex = 0;
 let currentShuffledOptions = [];
@@ -424,6 +446,7 @@ function openTopic(topicId) {
   playSound("click");
   activeTopic = TOPICS_DATA.find(t => t.id === topicId);
   tierIndex = 0;
+  partIndex = 0;
   showingDrill = false;
   drillIndex = 0;
   renderTierView();
@@ -443,6 +466,61 @@ function prepareDrillOptions() {
   currentShuffledOptions = shuffleArray(qObj.options);
 }
 
+const CHAPTER_PARTS = [
+  { title: "Part 1: Zero Basics", desc: "Zero se shuruaat: basic meaning, pehchan aur sabse chhote fundamental rules." },
+  { title: "Part 2: Core Types & Rules", desc: "Exam mein aane wale saare types aur unke core rules, formulas ke saath ek jagah." },
+  { title: "Part 3: Exam Traps & Shortcuts", desc: "Wahan galti hoti hai jahan sabse zyada marks katte hain \u2014 saare traps aur fast shortcuts ek saath." },
+  { title: "Part 4: SSC/Railway Mains PYQs", desc: "SSC / Railway Mains level ke PYQ-pattern sawal \u2014 speed aur accuracy ki asli practice." }
+];
+
+function getChapterParts(topic) {
+  const tiers = getEffectiveTiers(topic);
+  const lastIdx = tiers.length - 1;
+  const t0 = tiers[0];
+  const t1 = tiers[1] || t0;
+  const t2 = tiers[2] || t1;
+  const tLast = tiers[lastIdx];
+  const allTraps = tiers.map(tr => (tr.lesson && tr.lesson.trap) || "").filter(Boolean).join("\n\n");
+  const mk = (i, tierIdx, src) => ({
+    index: i,
+    title: CHAPTER_PARTS[i].title,
+    desc: CHAPTER_PARTS[i].desc,
+    tierIndex: tierIdx,
+    tierName: src ? src.tierName : "",
+    concept: (src && src.lesson && src.lesson.concept) || "",
+    solvedExample: (src && src.lesson && src.lesson.solvedExample) || "",
+    formula: (src && src.lesson && src.lesson.formula) || "",
+    trap: (src && src.lesson && (src.lesson.trap || src.lesson.formula)) || "",
+    practice: src ? src.practice : []
+  });
+  const parts = [
+    mk(0, 0, t0),
+    mk(1, Math.min(1, lastIdx), t1),
+    mk(2, Math.min(2, lastIdx), t2),
+    mk(3, lastIdx, tLast)
+  ];
+  if (parts[2]) parts[2].trap = allTraps || parts[2].trap;
+  return parts;
+}
+
+function getChapterNumber(topic) {
+  const list = getExamFilteredTopics(topic.subject);
+  const idx = list.findIndex(x => x.id === topic.id);
+  if (idx >= 0) return idx + 1;
+  const m = ((topic.content.hinglish && topic.content.hinglish.title) || "").match(/#(\d+)/);
+  return m ? parseInt(m[1], 10) : 1;
+}
+
+function selectPart(idx) {
+  playSound("click");
+  partIndex = idx;
+  const parts = getChapterParts(activeTopic);
+  tierIndex = parts[idx].tierIndex;
+  showingDrill = false;
+  drillIndex = 0;
+  renderTierView();
+}
+
 function renderTierView() {
   const main = document.getElementById("main-view");
   const loc = getTopicContent(activeTopic);
@@ -459,42 +537,57 @@ function renderTierView() {
   }).join(" ");
 
   if (!showingDrill) {
+    const parts = getChapterParts(activeTopic);
+    const part = parts[partIndex] || parts[0];
+    const partPills = parts.map((p, idx) => `<button class="part-pill ${idx === partIndex ? "active" : ""}" onclick="selectPart(${idx})">${p.title}</button>`).join("");
+    const chapterNo = getChapterNumber(activeTopic);
     main.innerHTML = `
-      <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+      <div class="chapter-topbar">
         <button class="btn-secondary" onclick="playSound('click'); renderTopicList()">${t("backMap")}</button>
-        <div>${tierPills}</div>
+        <button class="save-pdf-btn" onclick="openChapterPDF()">\u{1F4C4} Save Chapter PDF</button>
       </div>
 
-      <h2 style="font-size:16px; color:#60a5fa; margin-bottom:4px;">${tier.tierName}</h2>
-      <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">${loc.title}</div>
+      <div class="part-pills">${partPills}</div>
 
-      <div class="capsule-box">
+      <div class="meta-row">
+        <span class="badge">Chapter #${chapterNo}</span>
+        <span class="badge">${activeTopic.subject}</span>
+        <span class="badge">${state.profile.exam}</span>
+      </div>
+      <h2 class="chapter-title">${loc.title}</h2>
+      <div class="chapter-sub">${part.title} \u2022 ${part.tierName}</div>
+
+      <div class="part-heading">${part.title}<span class="part-tier">${part.tierName}</span></div>
+      <div class="part-desc">${part.desc}</div>
+
+      <div class="capsule-box rules-box">
         <h4>${t("conceptTitle")}</h4>
-        <p>${tier.lesson.concept.replace(/\n/g, "<br>")}</p>
+        <p class="chapter-text">${part.concept}</p>
+        ${part.formula ? `<p class="chapter-text" style="margin-top:10px;">${part.formula}</p>` : ""}
       </div>
 
-      <div class="capsule-box" style="border-left-color:#10b981;">
-        <h4 style="color:#34d399;">${t("exampleTitle")}</h4>
-        <p>${tier.lesson.solvedExample.replace(/\n/g, "<br>")}</p>
-      </div>
-
-      <div class="capsule-box warning">
+      <div class="capsule-box traps-box warning">
         <h4>${t("trapTitle")}</h4>
-        <p>${tier.lesson.trap}</p>
+        <p class="chapter-text">${part.trap}</p>
       </div>
 
-      <button class="btn-primary" onclick="startTierDrills()">${t("startDrillBtn", tier.practice.length)}</button>
+      <div class="capsule-box examples-box">
+        <h4>${t("exampleTitle")}</h4>
+        <p class="chapter-text">${part.solvedExample}</p>
+      </div>
+
+      <button class="btn-primary" onclick="startTierDrills()">${partIndex === 3 ? `\u{1F4DD} Start SSC/Railway Mains PYQs (${part.practice.length}) \u2192` : t("startDrillBtn", part.practice.length)}</button>
     `;
   } else {
     const qObj = tier.practice[drillIndex];
     main.innerHTML = `
       <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
-        <button class="btn-secondary" onclick="playSound('click'); showingDrill=false; renderTierView();">↝ Lesson Dekhein</button>
+        <button class="btn-secondary" onclick="playSound('click'); showingDrill=false; renderTierView();">\u2190 Lesson Dekhein</button>
         <div>${tierPills}</div>
       </div>
 
       <span class="badge" style="color:#fbbf24; border-color:rgba(245,158,11,0.4);">
-        ${tier.tierName} • ${t("drillProgress", drillIndex + 1, tier.practice.length)}
+        ${CHAPTER_PARTS[partIndex].title} \u2022 ${tier.tierName} \u2022 ${t("drillProgress", drillIndex + 1, tier.practice.length)}
       </span>
 
       <h2 style="font-size:16px; margin:12px 0; line-height:1.5;">${qObj.q}</h2>
@@ -525,9 +618,9 @@ function checkDrillAnswer(selected) {
     if (drillIndex + 1 < tier.practice.length) {
       playSound("success");
       nextButtonHtml = `<button class="btn-primary" onclick="nextDrill()">${t("nextQBtn")}</button>`;
-    } else if (tierIndex + 1 < tiers.length) {
+    } else if (partIndex < 3) {
       playSound("levelup");
-      nextButtonHtml = `<button class="btn-primary" style="background:#10b981;" onclick="nextTier()">${t("unlockNextTierBtn")}</button>`;
+      nextButtonHtml = `<button class="btn-primary" style="background:#10b981;" onclick="selectPart(${partIndex + 1})">${CHAPTER_PARTS[partIndex + 1].title} \u2192</button>`;
     } else {
       playSound("levelup");
       if (!state.completedIds.includes(activeTopic.id)) {
@@ -563,10 +656,108 @@ function nextDrill() {
 function nextTier() {
   playSound("click");
   tierIndex++;
+  const parts = getChapterParts(activeTopic);
+  const foundPart = parts.findIndex(p => p.tierIndex === tierIndex);
+  if (foundPart >= 0) partIndex = foundPart;
   showingDrill = false;
   drillIndex = 0;
   renderTierView();
 }
+
+// ================= SAVE CHAPTER PDF (PRINTABLE NOTES) =================
+function escapeHtml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function buildChapterPDFHtml(topic) {
+  const loc = getTopicContent(topic);
+  const parts = getChapterParts(topic);
+  const chapterNo = getChapterNumber(topic);
+  const tiers = getEffectiveTiers(topic);
+  const lastTier = tiers[tiers.length - 1];
+  const pyqHtml = lastTier.practice.map((q, i) => `<li><b>Q${i + 1}. ${escapeHtml(q.q)}</b><br><span class="opts">${q.options.map(o => escapeHtml(o)).join(" &nbsp;|&nbsp; ")}</span><br><span class="ans">Ans: ${escapeHtml(q.ans)}</span><div class="exp">${escapeHtml(q.exp)}</div></li>`).join("");
+  const sectionsHtml = parts.map(part => `
+    <section class="part${part.index > 0 ? " part-break" : ""}">
+      <h2>${escapeHtml(part.title)}</h2>
+      <p class="tier-line">${escapeHtml(part.tierName)}</p>
+      <p class="desc">${escapeHtml(part.desc)}</p>
+      <div class="box rules"><h3>\u{1F4CC} Rules &amp; Formulas</h3><div class="chapter-text">${escapeHtml(part.concept)}${part.formula ? "\n\n" + escapeHtml(part.formula) : ""}</div></div>
+      <div class="box traps"><h3>\u26A0\uFE0F Exam Traps &amp; Shortcuts</h3><div class="chapter-text">${escapeHtml(part.trap)}</div></div>
+      <div class="box examples"><h3>\u270D\uFE0F Step-by-Step Solved Examples</h3><div class="chapter-text">${escapeHtml(part.solvedExample)}</div></div>
+      ${part.index === 3 ? `<div class="box pyq"><h3>\u{1F4DD} SSC/Railway Mains PYQs (Practice Set)</h3><ol class="pyq-list">${pyqHtml}</ol></div>` : ""}
+    </section>`).join("");
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>${escapeHtml(loc.title)} \u2014 ApexPrep AI Complete Chapter Notes</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; color: #111827; line-height: 1.6; margin: 0 auto; max-width: 820px; padding: 24px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover { border-bottom: 3px solid #2563eb; padding-bottom: 14px; margin-bottom: 8px; }
+  .brand { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #2563eb; text-transform: uppercase; }
+  h1 { font-size: 24px; line-height: 1.35; margin: 6px 0 8px; }
+  .meta { font-size: 13px; color: #475569; line-height: 1.7; }
+  .part-list { font-size: 13px; color: #334155; margin: 10px 0 0; padding-left: 18px; line-height: 1.7; }
+  h2 { font-size: 19px; color: #1d4ed8; margin: 0 0 2px; }
+  .tier-line { font-size: 12px; color: #64748b; margin: 0 0 4px; }
+  .desc { font-size: 13px; color: #475569; margin: 0 0 12px; }
+  .box { border: 1px solid #dbe4f0; border-left: 5px solid #2563eb; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; background: #f8fafc; }
+  .box h3 { font-size: 14px; margin: 0 0 8px; }
+  .box.rules { border-left-color: #2563eb; background: #eff6ff; } .box.rules h3 { color: #1d4ed8; }
+  .box.traps { border-left-color: #e11d48; background: #fff1f2; } .box.traps h3 { color: #be123c; }
+  .box.examples { border-left-color: #059669; background: #ecfdf5; } .box.examples h3 { color: #047857; }
+  .box.pyq { border-left-color: #d97706; background: #fffbeb; } .box.pyq h3 { color: #b45309; }
+  .chapter-text { white-space: pre-line; line-height: 1.75; font-size: 14px; }
+  .pyq-list li { margin-bottom: 12px; font-size: 14px; line-height: 1.65; }
+  .pyq-list .ans { color: #059669; font-weight: 700; }
+  .pyq-list .exp { color: #334155; white-space: pre-line; margin-top: 2px; }
+  .part-break { page-break-before: always; }
+  section.part { margin-top: 24px; }
+  .footer { margin-top: 28px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; }
+  @media print { body { padding: 0; } }
+</style></head>
+<body>
+  <div class="cover">
+    <div class="brand">ApexPrep AI \u2014 Complete Chapter Mastery</div>
+    <h1>Chapter #${chapterNo}: ${escapeHtml(loc.title)}</h1>
+    <div class="meta">Subject: ${escapeHtml(topic.subject)} &nbsp;\u2022&nbsp; Target Exam: ${escapeHtml(state.profile.exam)} &nbsp;\u2022&nbsp; Generated: ${escapeHtml(new Date().toLocaleDateString())}</div>
+    <ol class="part-list"><li>Part 1: Zero Basics</li><li>Part 2: Core Types &amp; Rules</li><li>Part 3: Exam Traps &amp; Shortcuts</li><li>Part 4: SSC/Railway Mains PYQs</li></ol>
+  </div>
+  ${sectionsHtml}
+  <div class="footer">ApexPrep AI \u2022 Complete Chapter Mastery \u2022 ${escapeHtml(loc.title)}</div>
+  <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 350); };<\/script>
+</body></html>`;
+}
+
+function openChapterPDF() {
+  if (!activeTopic) return;
+  playSound("click");
+  const chapterNo = getChapterNumber(activeTopic);
+  const html = buildChapterPDFHtml(activeTopic);
+  try {
+    const win = window.open("", "_blank");
+    if (win) {
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+      return;
+    }
+    throw new Error("popup blocked");
+  } catch (e) {
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Chapter-${chapterNo}-${activeTopic.subject}-Complete-Notes.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    alert("Browser ne popup block kiya, isliye complete notes file download ho gayi. File kholkar Print > Save as PDF karein.");
+  }
+}
+
+function saveChapterPDF() { openChapterPDF(); }
 
 // ================= DAILY REVISION ENGINE =================
 let revPool = [];
@@ -576,7 +767,7 @@ function openRevision() {
   const examTopics = getExamFilteredTopics().filter(t => state.completedIds.includes(t.id));
   if (examTopics.length === 0) {
     playSound("error");
-    alert(state.lang === "hindi" ? "पहले अपने चढ़ने हढ़झ परीकढ़षा पाठढ़यकढ़रम से कम से कम 1 टॉपिक पूरा करें।" : `Complete at least 1 ${state.profile.exam} topic first to unlock Daily Revision.`);
+    alert(state.lang === "hindi" ? "पहले अपने चढ़ने हढ़झ परीकढ़षा पाठढ़यकढ़रम से कम से कम 1 टॉपिक पूरा करें।" : `Complete at least 1 ${state.profile.exam} chapter first to unlock Daily Revision.`);
     return;
   }
   playSound("click");
@@ -663,7 +854,7 @@ try {
 init();// === Growth & Retention Features ===
 (function initStreak() {
   const today = new Date().toISOString().slice(0,10);
-  let streak = JSON.parse(localStorage.getItem('apex_streak') || '{""count"":0,""last"":""""}');
+  let streak = JSON.parse(localStorage.getItem('apex_streak') || '{"count":0,"last":""}');
   if (streak.last !== today) {
     const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
     streak.count = (streak.last === yesterday) ? streak.count + 1 : 1;
