@@ -37,827 +37,431 @@ const EXAM_CONFIG = {
 
 const TOPICS_DATA = [
   {
-    "id": "CHAP_MATH_01",
-    "subject": "Maths",
-    "exams": [
-      "SSC CGL / CHSL",
-      "RRB NTPC / Group D",
-      "Banking (IBPS / SBI)",
-      "State Police / SSC GD",
-      "Foundation (School / Beginner)"
-    ],
-    "day": 1,
-    "visualTool": "none",
-    "content": {
-      "hinglish": {
-        "title": "Chapter 1: Number System & VBODMAS Simplification (Complete Chapter)",
-        "tiers": [
-          {
-            "tierName": "Part 1: Zero Basics — Number Types (Natural, Whole, Integer, Prime, Rational) & Divisibility Rules (2 to 13)",
-            "lesson": {
-              "concept": "Number System matlab numbers ko pehchanne ki bhasha hai — har number kis family se hai, ye jaanna exam mein half sawal wahin solve kar deta hai.\nSocho jab tum ginti shuru karte ho: 1, 2, 3, 4... yehi sabse pehli family hai.\n\nNatural Numbers (N): 1, 2, 3, 4, ... ginne wale numbers. Inme 0 NAHI hota, kyunki ginti hamesha 1 se shuru hoti hai — Indian exams mein 0 ko natural number nahi mana gaya hai.\nWhole Numbers (W): 0, 1, 2, 3, ... matlab natural numbers mein 0 jod do. 0 sirf whole number hai, natural nahi — ye SSC ka classic trap hai.\nIntegers (Z): ..., -3, -2, -1, 0, 1, 2, 3, ... negative, zero aur positive teeno. Integer ka matlab hai \"poora number\" — aadha ya decimal number integer nahi hota.\nZero ek special number hai: ye na positive hai na negative, na prime hai na composite — bilkul neutral hai.\n\nRational Numbers (Q): har wo number jo p/q ki form mein likha ja sake, jahan p aur q integers hain aur q ≠ 0 hai.\nHar integer ek rational number bhi hai, kyunki 5 = 5/1 likh sakte hain. Lekin har rational integer nahi hota — 3/5 rational hai, integer nahi hai.\nRational numbers do type ke hote hain: jin ka decimal khatam ho jata hai (jaise 1/4 = 0.25) aur jin ka decimal repeat hota rehta hai (jaise 1/3 = 0.333...).\nIrrational Numbers: jo p/q mein NAHI likhe ja sakte. Unka decimal kabhi khatam nahi hota aur kabhi repeat bhi nahi hota — jaise √2, √3 aur π (pi).\nReal Numbers = saare Rational + saare Irrational. Exam mein jo bhi number dikhega, wo real number hi hoga.\n\nAb aate hain Prime Numbers par: wo number jo 1 se bada ho aur jiske sirf DO factors hon — 1 aur khud wo number. Jaise 2, 3, 5, 7, 11, 13, 17, 19, 23.\n1 prime NAHI hai, kyunki uska sirf ek hi factor hota hai (khud 1). Aur 1 composite bhi nahi hai — 1 dono se alag, apni class hai.\n2 sabse chhota prime number hai aur akela even prime hai, kyunki baaki saare primes odd hote hain.\nComposite Numbers: 1 se bade wo numbers jin ke 2 se zyada factors hon — jaise 4 (1, 2, 4), 6 (1, 2, 3, 6), 9 (1, 3, 9).\nCo-prime numbers: unka HCF = 1 hota hai. Dhyan do — 4 aur 9 dono composite hain, phir bhi co-prime hain kyunki 1 ke alawa koi common factor nahi hai.\nTwin Primes: do prime numbers jin ke beech ka antar sirf 2 ho, jaise (3, 5), (5, 7), (11, 13), (17, 19).\nEven number wo hai jo 2 se kat jata hai, odd wo jo 2 se nahi kat sakta. Ek even aur ek odd ka jod hamesha odd hota hai.\n\nEk sabse powerful exam idea: divisibility rule yaad karne ki asal wajah uska REASON hai. Jaise 10 ko 3 se bhaag dene par 1 bachta hai, isiliye 3 ka rule digits ke jod par chalta hai.\nDivisibility by 2: aakhiri digit (unit digit) 0, 2, 4, 6 ya 8 ho to pura number 2 se katega.\nDivisibility by 3: digits ka jod 3 se katega to pura number 3 se katega. Example 48240: jod = 4+8+2+4+0 = 18 aur 18 ÷ 3 = 6, matlab number 3 se katega.\nDivisibility by 5: aakhiri digit 0 ya 5. Divisibility by 10: aakhiri digit sirf 0.\nDivisibility by 4: last TWO digits se bana number 4 se katega, kyunki 100 khud 4 se kat jata hai. Divisibility by 8: last THREE digits se bana number 8 se katega, kyunki 1000 khud 8 se kat jata hai.\nDivisibility by 6: number 2 se bhi katna chahiye aur 3 se bhi. Divisibility by 12: 3 se bhi aur 4 se bhi — dono conditions ek saath chahiye.\nDivisibility by 9: digits ka jod 9 se katega to pura number 9 se katega.\nDivisibility by 11: right se start karke alternating (+, -, +, -) jod ka antar 0 ya 11 ka multiple hoga.\nDivisibility by 7: aakhiri digit ko double karke baaki bache hue number se ghatao. Agar result 7 se kat jaye to pura number 7 se katega.\nDivisibility by 13: aakhiri digit ko 4 guna karke baaki bache number mein jodo. Agar result 13 se kat jaye to pura number 13 se katega.",
-              "formula": "• Natural Numbers N = {1, 2, 3, ...} — 0 shamil nahi hai.\n• Whole Numbers W = {0, 1, 2, 3, ...} — 0 sirf whole hai, natural nahi.\n• Integers Z = {..., -2, -1, 0, 1, 2, ...} — har poora number, negative bhi.\n• Rational Q = p/q (q ≠ 0); har integer rational hai kyunki 5 = 5/1.\n• Irrational: p/q mein nahi likha ja sakta; decimal na khatam, na repeat (√2, π).\n• Prime: sirf 2 factors (1 aur khud); 1 na prime na composite; 2 akela even prime hai.\n• Composite: 1 se bada aur 2 se zyada factors. Co-prime: HCF = 1 (jaise 4, 9).\n• ⚠️ Exam Trap: 0 ko natural mat kehna; 1 ko prime mat kehna; 9, 25, 49 composite hain — perfect square hone se prime nahi ban jate.\n• Divisibility: 2→last digit even | 3→digit sum ÷3 | 4→last 2 digits ÷4 | 5→0/5 | 6→2+3 dono | 7→rest − 2×last | 8→last 3 digits ÷8 | 9→digit sum ÷9 | 10→last digit 0 | 11→alternating diff ÷11 | 12→3+4 dono | 13→rest + 4×last.\n• ⚠️ Exam Trap: 6 ke liye sirf 3 dekhna kaafi nahi — number even bhi hona chahiye; 12 ke liye 3 aur 4 dono zaroori hain.",
-              "solvedExample": "Example 1: Classification — numbers hain: -7, 0, 3/5, √2, 11. Har ek ki family pehchano.\n• -7: Integer aur Rational hai, Natural/Whole nahi. (Kaise aur Kyun: negative numbers sirf Integers aur usse badi families mein aate hain, aur -7 = -7/1 isliye rational hai.)\n• 0: Whole, Integer aur Rational hai; Natural nahi hai. (Kaise aur Kyun: ginti 1 se shuru hoti hai isliye 0 natural nahi, lekin 0 = 0/1 isliye rational hai.)\n• 3/5: Sirf Rational hai. (Kaise aur Kyun: ye p/q form mein hai isliye rational hai, lekin poora number nahi hai isliye integer nahi hai.)\n• √2: Sirf Irrational (Real) hai. (Kaise aur Kyun: iska decimal 1.41421356... kabhi khatam nahi hota aur repeat bhi nahi hota, isliye p/q mein likha hi nahi ja sakta.)\n• 11: Natural, Whole, Integer, Rational — sab hai, aur Prime bhi hai. (Kaise aur Kyun: 11 ke factors sirf 1 aur 11 hain, isliye prime hai.)\n\nExample 2: Kya 48236 number 3, 4, 6 aur 11 se kat sakta hai? Har rule lagao.\n• By 3: digit sum = 4+8+2+3+6 = 23; 23 ko 3 se bhaag nahi jata. (Kaise aur Kyun: 3 ka rule kehta hai digit sum 3 se katna chahiye; 23 nahi kat ta, isliye 48236 bhi 3 se nahi katega.)\n• By 4: last two digits = 36; 36 ÷ 4 = 9 pura kata. (Kaise aur Kyun: 100 khud 4 se kat jata hai, isliye sirf last 2 digits dekhna kaafi hai.)\n• By 6: Number 3 se hi nahi kata, isliye 6 se bhi nahi katega. (Kaise aur Kyun: 6 = 2 × 3, matlab 6 se katne ke liye 2 aur 3 dono se katna zaroori hai.)\n• By 11: right se alternating jod = 6 - 3 + 2 - 8 + 4 = 1; 1 na 0 hai na 11 ka multiple. (Kaise aur Kyun: 10 ≡ -1 (mod 11) hota hai, isliye 11 ka rule alternating jod par chalta hai.)\n\nExample 3: Kya 123456, 8 se aur 13 se kat sakta hai? 13 wala trick step by step lagao.\n• By 8: last three digits = 456; 456 ÷ 8 = 57 pura kata. (Kaise aur Kyun: 1000 khud 8 se kat jata hai, isliye sirf last 3 digits dekhna kaafi hai.)\n• By 13 (Step 1): aakhiri digit 6 ko 4 guna = 24; baaki number 12345 + 24 = 12369. (Kaise aur Kyun: 13 ke rule mein last digit × 4 baaki mein jodte hain kyunki 10 × 4 = 40, aur 40 ko 13 se bhaag dene par 1 bachta hai — ye 10 ki jagah kaam karta hai.)\n• By 13 (Step 2): 12369 par phir wahi trick: 1236 + (9 × 4) = 1236 + 36 = 1272. (Kaise aur Kyun: bada number chhota karne ke liye trick baar-baar lagate hain jab tak 2-digit number na ban jaye.)\n• By 13 (Step 3): 1272 → 127 + (2 × 4) = 135. (Kaise aur Kyun: har step mein number chhota hota gaya, lekin 13 se katne ki property nahi badli.)\n• By 13 (Step 4): 135 → 13 + (5 × 4) = 33; 33 ko 13 se bhaag nahi jata. (Kaise aur Kyun: aakhiri result 33, 13 se nahi kata, isliye original number 123456 bhi 13 se nahi katega.)",
-              "trap": "⚠️ 0 natural nahi, sirf whole hai. 1 na prime hai na composite — ye dono sabse zyada pooche jaane wale traps hain.\n⚠️ Perfect squares (9, 25, 49) prime NAHI hote, wo composite hote hain kyunki unke 2 se zyada factors hote hain.\n⚠️ 6 ke liye 2 aur 3 dono check karo; 12 ke liye 3 aur 4 dono. Sirf ek condition dekhkar tick mat lagao."
-            },
-            "practice": [
-              {
-                "q": "Inme se kaun-sa number na prime hai, na composite hai?",
-                "options": [
-                  "0",
-                  "1",
-                  "4",
-                  "9"
-                ],
-                "ans": "1",
-                "exp": "Sahi jawab: 1.\n• 1 ke factors sirf ek hain — khud 1. Prime ke liye exactly 2 factors chahiye (1 aur khud), isliye 1 prime nahi hai.\n• Composite ke liye bhi 2 se zyada factors chahiye, isliye 1 composite bhi nahi hai — 1 apni alag class hai.\nBaaki options kyun galat hain:\n• 0: 0 na prime hai na composite bhi hai, lekin exam mein 'neither' poochne par jawab hamesha 1 hota hai kyunki 0 prime/composite ki list mein — factors wali family mein ginna hi nahi jata; 0 ek whole/integer hai, iska factor test hi nahi hota.\n• 4: factors 1, 2, 4 — 2 se zyada, isliye composite hai.\n• 9: factors 1, 3, 9 — 2 se zyada, isliye composite hai (perfect square hone se prime nahi ban jata)."
-              },
-              {
-                "q": "Inme se kaun-sa number 11 se pura kat sakta hai (divisible by 11)?",
-                "options": [
-                  "48236",
-                  "13579",
-                  "2728",
-                  "4567"
-                ],
-                "ans": "2728",
-                "exp": "Sahi jawab: 2728.\n• Rule: right se alternating jod ka antar 0 ya 11 ka multiple hona chahiye. 2728 ke liye: 8 - 2 + 7 - 2 = 11. 11, 11 ka multiple hai, isliye 2728 ÷ 11 = 248 pura katega.\nBaaki options kyun galat hain:\n• 48236: 6 - 3 + 2 - 8 + 4 = 1 — na 0, na 11 ka multiple, isliye nahi katega.\n• 13579: 9 - 7 + 5 - 3 + 1 = 5 — 11 ka multiple nahi hai.\n• 4567: 7 - 6 + 5 - 4 = 2 — 11 se nahi katega.\nTrick yaad rakho: 11 ke liye hamesha right se + - + - lagao, answer 0 ya 11, 22, 33... aana chahiye."
-              },
-              {
-                "q": "Sabse chhota 4-digit number kaun-sa hai jo 12 se pura kat sakta hai?",
-                "options": [
-                  "1002",
-                  "1008",
-                  "1014",
-                  "1020"
-                ],
-                "ans": "1008",
-                "exp": "Sahi jawab: 1008.\n• 12 = 3 × 4, isliye number ko 3 se bhi aur 4 se bhi katna chahiye. 1008: digit sum = 1+0+0+8 = 9, 9 ÷ 3 kata; last two digits 08, 8 ÷ 4 kata. Dono conditions poori, isliye 1008 ÷ 12 = 84.\n• Ye sabse chhota kyun hai: 1000 se upar 12 ka pehla pura multiple 1008 hi hai (1000 = 12×83 + 4, isliye agla multiple 1000 + 8 = 1008).\nBaaki options kyun galat hain:\n• 1002: digit sum = 3 (3 se kata), lekin last two digits 02, 2 ÷ 4 nahi kata — 4 wali condition fail.\n• 1014: digit sum = 6 (3 se kata), lekin last two digits 14 ÷ 4 nahi kata — 4 wali condition fail.\n• 1020: ye 12 se kat sakta hai (1020 ÷ 12 = 85), lekin 1008 se bada hai, isliye 'sabse chhota' nahi hai."
-              },
-              {
-                "q": "Inme se kaun-sa number Irrational hai?",
-                "options": [
-                  "√9",
-                  "0.333...",
-                  "√2",
-                  "22/7"
-                ],
-                "ans": "√2",
-                "exp": "Sahi jawab: √2.\n• √2 ka decimal 1.41421356... kabhi khatam nahi hota aur kabhi kisi pattern mein repeat bhi nahi hota — isliye isko p/q ki form mein likha hi nahi ja sakta, isliye ye irrational hai.\nBaaki options kyun galat hain:\n• √9 = 3 — ek perfect square ki root poora integer deti hai, aur har integer rational hota hai (3 = 3/1).\n• 0.333... = 1/3 — decimal repeat ho raha hai, aur jo repeat ho use p/q mein likh sakte hain, isliye rational hai.\n• 22/7 — yekhud p/q form mein hai (22 aur 7 integers hain), isliye rational hai. Ye π ki approx value hai, asal π irrational hai."
-              },
-              {
-                "q": "13 wale trick se check karo — kaun-sa number 13 se pura kat sakta hai?",
-                "options": [
-                  "6552",
-                  "7845",
-                  "1234",
-                  "5678"
-                ],
-                "ans": "6552",
-                "exp": "Sahi jawab: 6552.\n• Trick: last digit × 4 jodo baaki mein, baar-baar lagao. 6552 → 655 + (2×4) = 663 → 66 + (3×4) = 78 → 78 ÷ 13 = 6 pura kata, isliye 6552 bhi 13 se katega (6552 ÷ 13 = 504).\nBaaki options kyun galat hain:\n• 7845 → 784 + 20 = 804 → 80 + 16 = 96 → 96 ÷ 13 nahi kata (13×7 = 91), isliye nahi katega.\n• 1234 → 123 + 16 = 139 → 13 + 36 = 49 → 49 ÷ 13 nahi kata.\n• 5678 → 567 + 32 = 599 → 59 + 36 = 95 → 95 ÷ 13 nahi kata (13×7 = 91)."
-              }
-            ]
+  "id": "CHAP_MATH_01",
+  "subject": "Maths",
+  "exams": [
+    "SSC CGL / CHSL",
+    "RRB NTPC / Group D",
+    "Banking (IBPS / SBI)",
+    "State Police / SSC GD",
+    "Foundation (School / Beginner)"
+  ],
+  "day": 1,
+  "visualTool": "none",
+  "content": {
+    "hinglish": {
+      "title": "Chapter 1: Number System & VBODMAS Simplification",
+      "tiers": [
+        {
+          "tierName": "Part 1: Zero Basics — Number Types & Divisibility Rules",
+          "lesson": {
+            "concept": "Number System matlab numbers ki duniya ko samajhne ki bhasha hai. Exam mein aksar sawal seedha calculation ka nahi hota, pehle ye pehchanna hota hai ki number kis type ka hai. Agar type pehchan liya, to aadha sawal wahin solve ho jata hai. Isi liye is Part mein hum bilkul zero se, har number family ko ek-ek karke samjhenge aur unke examples line by line dekhenge.\n\nPehle sabse basic farq samjho — Digit aur Number mein kya antar hai. Digit matlab 0 se 9 tak ke kul 10 symbols: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Ye building blocks hain, jaise varnamala ke akshar. Number matlab digits ko jodkar banayi gayi sankhya — ek number mein ek ya zyada digits ho sakte hain. Jaise 7 ek digit bhi hai aur ek number bhi hai, lekin 47 sirf ek number hai jismein do digits (4 aur 7) hain. 123 ek number hai jismein teen digits hain. Yaad rakho: digits hamesha kul 10 hi hote hain, lekin numbers anant (infinite) hote hain. Exam mein jab sawal kahe \"47 mein kitne digits hain\", jawab 2 hoga, aur jab kahe \"yeh kaun si sankhya hai\", to jawab 47 hoga.\n\nNatural Numbers — paribhasha: ginne wale numbers jo 1 se shuru hote hain. Pehchanne ka tareeka: kya tum ise ungliyon par gin sakte ho? Agar haan, toh woh natural number hai. Ismein 0 shamil nahi hota, kyunki ginti kabhi 0 se shuru nahi hoti.\nNatural Numbers ke examples:\n1 (sabse chhota natural number)\n2\n27\n\nWhole Numbers — paribhasha: natural numbers mein 0 jod dene se bane numbers. Pehchanne ka tareeka: natural number ya exactly zero. Whole numbers 0 se shuru hote hain isliye 0 sirf whole number hai, natural nahi — ye SSC ka classic trap hai.\nWhole Numbers ke examples:\n0 (sabse chhota whole number)\n1\n45\n\nIntegers — paribhasha: poori sankhyayen — positive, negative aur zero, sab ek saath. Pehchanne ka tareeka: kya number bina decimal ya fraction ke poora likha ja sakta hai? Agar haan, toh woh integer hai. Integers teen hisso mein bante hain — positive integers, negative integers, aur zero bana rehta hai.\nIntegers ke examples:\n-3\n0\n18\n\nPrime Numbers — paribhasha: woh sankhya jo sirf 1 se aur khud se poori tarah batt sakti ho, uske sirf do hi factors hote hain (1 aur woh sankhya khud). Pehchanne ka tareeka: use 2, 3, 5, 7 se bhaag karke dekho — agar kabhi poora bhaag nahi gaya, toh woh prime hai. Prime number hamesha 1 se bada hota hai.\nPrime Numbers ke examples:\n2 (sabse chhota prime number)\n3\n11\n\nAb ek bahut important baat — 1 prime kyun nahi hai? Prime ki paribhasha hai ki uske theek do factors hone chahiye: 1 aur woh number khud. Lekin 1 ke liye dono factors ek hi hain — 1 aur 1. Isliye 1 prime nahi hai. Aur 1 composite bhi nahi hai, kyunki composite ke liye kam se kam ek aur factor (1 aur khud ke alawa koi teesra factor) chahiye hota hai, jo 1 mein hai hi nahi. Isliye 1 akela number hai jo na prime hai na composite — ye baat exam mein baar-baar poochhi jati hai.\n\nPrimes ki list aur ginti: 1 se 100 tak kul 25 prime numbers hote hain. Ye hain — 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97. Inhe ginne par 25 aate hain, isliye SSC mein jab bhi poochha jaye \"1 se 100 ke beech kitne primes hain\", jawab hamesha 25 likho. Dhyan do: sabse chhota even prime number 2 hai. Even numbers matlab jo 2 se poori tarah batt jayen — 4, 6, 8 sab even hain, lekin woh prime nahi hote kyunki unke factors 1 aur khud ke alawa bhi hote hain. 2 akela even prime isliye hai kyunki woh even hote hue bhi sirf 1 aur 2 se batt sakta hai. Baaki saare primes odd hote hain.\n\nComposite Numbers — paribhasha: woh sankhya (1 se badi) jiske factors 1 aur khud ke alawa ek aur kam se kam ek ho — matlab teen ya zyada factors hon. Pehchanne ka tareeka: agar kisi chhote number (2, 3, 5...) se poora bhaag chala gaya, toh woh composite hai.\nComposite Numbers ke examples:\n4 (factors: 1, 2, 4)\n6 (factors: 1, 2, 3, 6)\n9 (factors: 1, 3, 9)\n\nCo-Prime Numbers — paribhasha: do numbers jin mein 1 ke alawa koi common factor na ho. Dono ke beech ka HCF hamesha 1 hota hai. Pehchanne ka tareeka: dono ka koi saajha bhaajak (2, 3, 5...) dhoondho — agar kuch na mile, toh woh co-prime hain. Zaroori nahi ki dono prime hi hon — jaise 8 aur 15 dono composite hain lekin co-prime hain.\nCo-Prime Pairs ke examples:\n8 aur 15 (HCF = 1)\n4 aur 9 (HCF = 1)\n6 aur 35 (HCF = 1)\n\nRational Numbers — paribhasha: woh sankhya jise p/q ke roop mein likha ja sake, jahan p aur q integers hon aur q kabhi zero na ho. Pehchanne ka tareeka: kya number ko fraction bana kar likh sakte ho? Agar haan, toh woh rational hai. Saare integers, saare fractions aur terminating decimals rational hote hain.\nRational Numbers ke examples:\n3/4\n-5 (yani -5/1)\n0.25 (yani 1/4)\n\nIrrational Numbers — paribhasha: woh sankhya jise p/q ke roop mein kabhi nahi likha ja sakta aur jiska decimal hamesha bina repeat hue chalta rehta hai. Pehchanne ka tareeka: kya number kisi poori sankhya ka perfect square ya perfect cube nahi hai? Agar uski decimal value kabhi khatm nahi hoti aur repeat bhi nahi hoti, toh woh irrational hai.\nIrrational Numbers ke examples:\n√2 (lagbhag 1.414...)\nπ (lagbhag 3.14159...)\n√5 (lagbhag 2.236...)\n\nEk line mein summary yaad kar lo: ginti wale numbers Natural hain, 0 jod do toh Whole ban jate hain, negative jod do toh Integer ban jate hain. Sirf do factors wale Prime hain, usse zyada factors wale Composite hain, aur 1 dono mein se koi nahi hai. Jinka HCF 1 ho woh Co-Prime hain. Fraction banane wale Rational hain aur kabhi khatm na hone wale decimal wale Irrational hain. Agle Part mein hum VBODMAS seekhenge, lekin pehle yeh pehchan pakki kar lo — exam mein type pehchanne wala student hi aage badhta hai.",
+            "formula": "• Rule of 2: jis number ka last digit 0, 2, 4, 6 ya 8 ho, woh 2 se divisible hai. Example: 246 ÷ 2 = 123.\n• Rule of 3: digits ka sum 3 se divisible ho to number 3 se divisible hai. Example: 123 ka sum = 1+2+3 = 6, 6 ÷ 3 = 2, isliye 123 divisible by 3.\n• Rule of 4: last 2 digits se bani sankhya 4 se divisible ho to poora number 4 se divisible hai. Example: 316 mein last 2 digits 16, 16 ÷ 4 = 4, isliye 316 divisible by 4.\n• Rule of 5: last digit 0 ya 5 ho to number 5 se divisible hai. Example: 475 ka last digit 5 hai, isliye divisible by 5.\n• Rule of 6: number 2 se aur 3 se dono se divisible ho to 6 se divisible hai. Example: 72 even hai aur digits sum 9 hai (3 se divisible), isliye 72 divisible by 6.\n• Rule of 7: last digit ko 2 se guna karke baaki number se ghatao; result 7 se divisible ho to original bhi hai. Example: 343 → 34 − (3×2) = 34 − 6 = 28, 28 ÷ 7 = 4, isliye 343 divisible by 7.\n• Rule of 8: last 3 digits se bani sankhya 8 se divisible ho to poora number 8 se divisible hai. Example: 1128 mein last 3 digits 128, 128 ÷ 8 = 16, isliye 1128 divisible by 8.\n• Rule of 9: digits ka sum 9 se divisible ho to number 9 se divisible hai. Example: 729 ka sum = 7+2+9 = 18, 18 ÷ 9 = 2, isliye 729 divisible by 9.\n• Rule of 10: last digit 0 ho to number 10 se divisible hai. Example: 120 ÷ 10 = 12.\n• ⚠️ EXAM TRAP — Rule of 11 (Alternate Sum): units se shuru karke alternate digits ka sum lo, dono sums ka difference lo — agar difference 0 ya 11 ka multiple hai to number 11 se divisible hai. Example: 2728 → (8+7) − (2+2) = 15 − 4 = 11, isliye 2728 divisible by 11. Ye rule sabse zyada bhoola jata hai, dhyaan se yaad karo.\n• Rule of 13: last digit ko 4 se guna karke baaki number mein jodo; result 13 se divisible ho to original bhi hai. Example: 169 → 16 + (9×4) = 16 + 36 = 52, 52 = 13×4, isliye 169 divisible by 13.\n• ⚠️ EXAM TRAP: 0 ek Even Integer hai — 0 ÷ 2 = 0 poora integer deta hai, isliye 0 even hai. Lekin 0 na Natural hai, na Prime, na Composite. Yeh teeno baatein ek saath yaad rakho.\n• ⚠️ EXAM TRAP: 2 akela Even Prime hai — baaki saare primes odd hote hain. Aur 1 na Prime hai na Composite, kyunki uska factor sirf 1 hi hota hai.\n• ⚠️ EXAM TRAP: 1 se 100 mein kul 25 primes hote hain, 24 ya 26 nahi. Aur 0 ko kabhi prime list mein mat gino.",
+            "solvedExample": "PYQ 1 (SSC CHSL): Kya 2728, 11 se divisible hai? Poori jaanch karo.\n• Step 1: Alternate digits ke do sum nikalo — units se shuru karke ek-ek chhodkar: (8 + 7) = 15 aur (2 + 2) = 4. (Kaise aur Kyun: 11 ke rule mein alternate positions ka sum liya jata hai, isliye pehle dono sums alag nikale.)\n• Step 2: Dono sums ka difference lo: 15 − 4 = 11. (Kaise aur Kyun: Rule of 11 kehta hai ki difference 0 ya 11 ka multiple ho to number divisible hai — yahan difference theek 11 hai.)\n• Step 3: Jaach confirm karo: 2728 ÷ 11 = 248, aur 248 × 11 = 2728. (Kaise aur Kyun: rule se mili jaankari ko asal bhaag se verify karna exam mein galti se bachata hai — 248 × 11 theek 2728 aata hai.)\n• Answer: Haan, 2728, 11 se poori tarah divisible hai.\n\nPYQ 2 (RRB NTPC): Sabse badi 4-digit sankhya jo 8 se divisible ho, woh kaunsi hai?\n• Step 1: Sabse badi 4-digit sankhya 9999 hai, iska last 3 digits wala hissa 999 hai; 999 ÷ 8 = 124.875, poora bhaag nahi gaya (8 × 124 = 992, 8 × 125 = 1000). (Kaise aur Kyun: 8 ke rule ke liye sirf last 3 digits matter karte hain, isliye pehle 999 ki jaanch ki.)\n• Step 2: 999 ke sabse kareeb, usse chhota 8 ka multiple dhoondho: 8 × 124 = 992. (Kaise aur Kyun: last 3 digits 999 ko 8 ke sabse kareeb wale chhote multiple 992 par lana hai, kyunki 8 × 125 = 1000, jo 999 se bada hai isliye use nahi le sakte.)\n• Step 3: 9999 mein se (999 − 992) = 7 ghatao: 9999 − 7 = 9992. (Kaise aur Kyun: poori sankhya ke last 3 digits ko neeche wale multiple 992 par lana hai, isliye jitna zyada hai (7) utna ghata dete hain.)\n• Answer: 9992 (jaanch: 9992 ÷ 8 = 1249, poora bhaag gaya).\n\nPYQ 3 (SSC CGL): 1 se 100 ke beech kul kitne prime numbers hain?\n• Step 1: Pehle saare numbers ko unke factors se jaancho — jo sirf 1 aur khud se batt jaye wahi prime hai. 2, 3, 5, 7 se shuru karke 100 tak jaanch badhao. (Kaise aur Kyun: prime ki paribhasha sirf do factors ki hai, isliye har number ko chhote primes se test karna padta hai.)\n• Step 2: Primes ki list banao: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97. (Kaise aur Kyun: list bana kar ginna sabse safe tareeka hai — beech mein koi prime chhoot nahi jata.)\n• Step 3: List gin lo: kul 25 numbers aate hain. (Kaise aur Kyun: ginne par 25 milte hain, isliye jawab 25 hai — 1 ko prime nahi gina gaya kyunki uske do alag factors hi nahi hote.)\n• Answer: 25 prime numbers.",
+            "trap": "⚠️ 0 ek Even Integer hai, lekin na Natural hai, na Prime, na Composite — teeno baatein ek saath yaad rakho.\n⚠️ 2 akela Even Prime hai; baaki saare primes odd hote hain. Aur 1 na Prime hai na Composite.\n⚠️ 11 ka rule alternate sum ka difference hai, aam sum ka nahi — yahan exam sabse zyada trap lagata hai."
           },
-          {
-            "tierName": "Part 2: VBODMAS Priority Order, Bracket Opening & 'Of' vs 'Multiply' Trap",
-            "lesson": {
-              "concept": "VBODMAS ka matlab sirf \"BODMAS yaad karna\" nahi hai — iska matlab hai pehle V, phir B, phir O, phir D/M, phir A/S. Isi order se har step solve hota hai, koi shortcut order nahi badal sakta.\nV = Vinculum, matlab number ke upar lagi hui seedhi line (bar). Example: 8 - 3̄ mein 3 ke upar line hai, ise bar kehte hain.\nBar sabse pehle solve hoti hai — bracket se bhi pehle, kyunki bar khud ek chhota bracket jaisa kaam karti hai.\nBar ke bahar wala minus sign bar ke andar NAHI ghusta. 18 - (8 - 3̄): pehle bar = 8 - 3 = 5, phir (18 - 5) = 13. Bahar ka minus andar jaakar +3 nahi banega.\n\nB = Brackets: ( ), { }, [ ]. Khulne ka order hamesha chhote se bade ki taraf hota hai — pehle ( ), phir { }, phir [ ]. Isse ulta kabhi nahi hota.\nEk bracket ke andar dusra bracket ho to sabse andar wala pehle khulta hai — bilkul pyaaz ki paraton ki tarah, andar se bahar ki taraf khulta hai.\nMinus sign bracket ke bahar ho to bracket kholne par andar ke saare signs palat jate hain: -(a - b) = -a + b. Plus sign ke bahar ho to koi change nahi hota.\nBina sign ke bracket ke aage number ho, jaise 3(2+1), to uska matlab hai 3 × (2+1) = 9. Bracket khud ek multiply chhupaye hota hai.\n\nO = Of, matlab Hindi mein \"ka\". Jaise \"4 ka 2\" matlab 4 × 2 = 8. Lekin Of sirf ek aam multiply nahi hai — Of, Divide (÷) se BHI pehle solve hota hai, aur ye VBODMAS ka sabse bada trap hai.\nExample trap: 36 ÷ 6 of 3. Agar tum pehle 36 ÷ 6 = 6 karoge to jawab 18 aayega — ye GALAT hai. Sahi tareeka: pehle 6 of 3 = 18, phir 36 ÷ 18 = 2.\nPercentage wale sawalon mein \"15% of 240\" mein bhi yahi Of lagta hai: 15/100 × 240 = 36.\n\nD = Divide (÷) aur M = Multiply (×): ye dono EK hi level par hain. Inka order left se right hota hai — jahan pehle operator dikhe, wahi pehle solve hoga.\nIska matlab ye nahi ki poore sawal mein saari divide pehle aur saari multiply baad mein hongi. 48 ÷ 8 × 3 mein left se chalo: 48 ÷ 8 = 6, phir 6 × 3 = 18.\nA = Add (+) aur S = Subtract (-): ye bhi ek hi level par hain, left se right chalte hain, lekin multiplication/division ke baad hi aate hain.\nPoora VBODMAS order ek line mein: V (bar) → B (bracket) → O (Of) → D/M (left-right) → A/S (left-right).\n\nFraction bar (upar-neeche wali line) bhi ek bracket ki tarah kaam karti hai: pehle numerator (upar wala hissa) aur denominator (neeche wala hissa) alag-alag solve karo, phir aakhiri mein divide karo.\nJaise (18 + 6) ÷ (4 - 1): upar 24, neeche 3, jawab 8. Fraction ho ya na ho, upar aur neeche wale hisse pehle khatam hote hain.\nNegative numbers ke signs yaad rakho: (+) × (+) = +, (-) × (-) = +, (+) × (-) = -, (-) × (+) = -. Do minus milkar plus ban jate hain.\nDecimal numbers par bhi VBODMAS bilkul waisa hi lagta hai — decimal hone se order bilkul nahi badalta.\nSabse safe exam strategy: pehle bar, phir sabse andar wala bracket, phir bahar ki taraf brackets, phir Of, phir ÷× left-right, aur aakhiri mein jod-ghatav left se right.\nHar step ke baad naya number likho aur purane par kata lagao — lambi calculation mein purana number dubara gin lena sabse aam galti hai.\nSpeed trick: sawal ko pehle scan karke dekho ki bar ya Of hai ya nahi — agar hai to wahi pehla step hoga, aur wahi step sabse zyada students miss karte hain.\nAakhiri golden rule: har bracket khulne par number chhota hona chahiye. Agar bracket kholne ke baad number badh raha hai, to kahin sign wali galti hui hai — wahi ruk kar check karo.",
-              "formula": "• VBODMAS order: V (Bar) > B (Bracket ()→{}→[]) > O (Of = ka) > D/M (÷, × left se right) > A/S (+, - left se right).\n• Bar rule: number ke upar wali line sabse pehle solve hoti hai; bahar ka minus andar nahi jata. 18-(8-3̄): bar = 5 → 18-5 = 13.\n• Bracket order: pehle ( ), phir { }, phir [ ]; sabse andar wala bracket hamesha pehle khulta hai.\n• Minus-bracket rule: -(a-b) = -a+b (andar ke signs palat jate hain); +(a-b) = a-b (koi change nahi).\n• ⚠️ Exam Trap (Of wala): 36÷6 of 3 = 36÷18 = 2. Pehle 36÷6 karna sabse bada trap hai — Of, Divide se pehle aata hai.\n• D/M same level: 48÷8×3 = 6×3 = 18 (left se right). \"Saari ÷ pehle, saari × baad mein\" wala myth galat hai.\n• A/S same level: jod-ghatav, ÷× ke baad aata hai aur left se right hota hai.\n• Fraction bar: pehle numerator solve karo, phir denominator, aakhiri mein divide karo.\n• Bina sign wala bracket chhupa multiply hai: 3(2+1) = 3×3 = 9.\n• ⚠️ Exam Trap: bracket kholte hi andar ke signs dobara check karo; minus ke baad bracket aate hi andar ke -, + palat jayenge.",
-              "solvedExample": "Example 1: 36 ÷ 6 of 3 + [15 - (8 - 3)] ka maan nikalo.\n• Step 1 (Bracket): pehle (8 - 3) = 5. (Kaise aur Kyun: sabse andar wala bracket sabse pehle khulta hai, isliye pehle chhota bracket solve hua.)\n• Step 2 (Bracket): [15 - 5] = 10. (Kaise aur Kyun: andar wala bracket khatam hote hi bahar wala bada bracket khulta hai.)\n• Step 3 (Of): 6 of 3 = 6 × 3 = 18. (Kaise aur Kyun: Of ka matlab multiply hai, aur Of Divide se pehle solve hota hai — isliye 36 ÷ 6 pehle nahi kiya.)\n• Step 4 (Divide): 36 ÷ 18 = 2. (Kaise aur Kyun: Of wala hissa 18 ban gaya, ab divide ki baari aayi.)\n• Step 5 (Add): 2 + 10 = 12. Jawab: 12. (Kaise aur Kyun: jod-ghatav VBODMAS mein sabse aakhiri mein aata hai.)\n\nExample 2: 25 - [16 - {14 - (18 - 8 - 3̄)}] ka maan nikalo. Bar wala sawal hai.\n• Step 1 (Bar): 8 - 3̄ pehle solve hoga, bar ke andar 8 - 3 = 5. (Kaise aur Kyun: VBODMAS mein V sabse pehle aata hai, bar bracket se bhi pehle solve hoti hai.)\n• Step 2 (Chhota Bracket): (18 - 5) = 13. (Kaise aur Kyun: bar khatam hote hi uske bahar wala ( ) bracket khulta hai; bahar ka minus andar nahi gaya.)\n• Step 3 (Maans Bracket): {14 - 13} = 1. (Kaise aur Kyun: ( ) ke baad {} khulne ki baari aati hai.)\n• Step 4 (Bada Bracket): [16 - 1] = 15. (Kaise aur Kyun: {} khatam hote hi sabse bahar wala [ ] bracket bachta hai.)\n• Step 5 (Subtract): 25 - 15 = 10. Jawab: 10. (Kaise aur Kyun: saare brackets khatam, ab aakhiri ghatav bacha hai.)\n\nExample 3: 72 ÷ [12 - {18 ÷ 3 of 2 + (7 - 4)}] ka maan nikalo.\n• Step 1 (Chhota Bracket): (7 - 4) = 3. (Kaise aur Kyun: sabse andar wala ( ) bracket sabse pehle khulta hai.)\n• Step 2 (Of): 3 of 2 = 3 × 2 = 6. (Kaise aur Kyun: Of, Divide se pehle solve hota hai, isliye 18 ÷ 3 pehle nahi kiya.)\n• Step 3 (Divide): 18 ÷ 6 = 3. (Kaise aur Kyun: Of wala hissa 6 ban gaya, ab divide lag sakta hai.)\n• Step 4 (Maans Bracket): {3 + 3} = 6. (Kaise aur Kyun: {} ke andar divide aur chhota bracket dono khatam ho chuke hain, ab unka jod hoga.)\n• Step 5 (Bada Bracket): [12 - 6] = 6. (Kaise aur Kyun: {} khatam hote hi [ ] khulta hai.)\n• Step 6 (Divide): 72 ÷ 6 = 12. Jawab: 12. (Kaise aur Kyun: saare brackets khatam, aakhiri mein divide bacha hai.)",
-              "trap": "⚠️ Of wala trap sabse bada hai: 36÷6 of 3 mein pehle 36÷6 mat karna, pehle 6 of 3 = 18 karo.\n⚠️ Bar ke bahar ka minus andar nahi jata — 18-(8-3̄) mein bahar ka minus +3 nahi banega.\n⚠️ ÷ aur × ek hi level par hain: left se right chalo, \"saari ÷ pehle\" wala myth exam mein galat jawab deta hai."
+          "practice": [
+            {
+              "q": "Sabse chhota even prime number kaun sa hai?",
+              "options": [
+                "1",
+                "2",
+                "4",
+                "0"
+              ],
+              "ans": "2",
+              "exp": "Sahi jawab: 2.\n• Step 1: Even matlab 2 se poora battne wala. 2 ÷ 2 = 1, poora bhaag gaya — 2 even hai.\n• Step 2: Prime matlab sirf 1 aur khud se battna. 2 ke factors sirf 1 aur 2 hain — isliye 2 prime bhi hai.\n• Step 3: Dono conditions ek saath poori karne wala sabse chhota number 2 hi hai.\nBaaki 3 options kyun galat hain:\n• 1: 1 na even hai na prime — uska factor sirf 1 hota hai, do alag factors nahi.\n• 4: 4 even hai lekin prime nahi, kyunki 4 ke factors 1, 2, 4 teen hain.\n• 0: 0 even integer hai, lekin prime nahi hota — prime hamesha 1 se bada hota hai."
             },
-            "practice": [
-              {
-                "q": "24 ÷ 4 of 2 + 7 ka maan kya hoga?",
-                "options": [
-                  "19",
-                  "10",
-                  "3",
-                  "12"
-                ],
-                "ans": "10",
-                "exp": "Sahi jawab: 10.\n• Step 1 (Of sabse pehle): 4 of 2 = 4 × 2 = 8.\n• Step 2 (Divide): 24 ÷ 8 = 3.\n• Step 3 (Add): 3 + 7 = 10.\nBaaki options kyun galat hain:\n• 19: ye tab aata hai jab pehle 24 ÷ 4 = 6 karke left-to-right 6 × 2 = 12, phir 12 + 7 = 19 karte hain — Of wala trap, exam isi ko rakhte hain.\n• 3: ye Step 2 tak ka jawab hai; aakhiri +7 bhool gaye to 3 aayega.\n• 12: 24 ÷ 4 = 6 × 2 = 12 — Of ko aam multiply samajhkar left-to-right chalne aur phir +7 bhoolne se aata hai."
-              },
-              {
-                "q": "40 - [20 - {12 - (6 - 2)}] ka maan nikalein:",
-                "options": [
-                  "28",
-                  "12",
-                  "32",
-                  "24"
-                ],
-                "ans": "28",
-                "exp": "Sahi jawab: 28.\n• Step 1: (6 - 2) = 4.\n• Step 2: {12 - 4} = 8.\n• Step 3: [20 - 8] = 12.\n• Step 4: 40 - 12 = 28.\nBaaki options kyun galat hain:\n• 12: ye Step 3 ka beech wala jawab hai — sabse bahar ka 40 - ... karna bhool gaye to 12 aayega.\n• 32: sabse bahar wala [ ] bracket skip karke seedha 40 - 8 karne se aata hai.\n• 24: agar (6 - 2) ki jagah 6 + 2 = 8 liya jaye to: {12 - 8} = 4, [20 - 4] = 16, 40 - 16 = 24 aata hai — andar wale ghatav ko jod padhne wali galti."
-              },
-              {
-                "q": "30 - [18 - {12 - (9 - 4 - 1̄)}] ka maan kya hoga?",
-                "options": [
-                  "18",
-                  "12",
-                  "24",
-                  "6"
-                ],
-                "ans": "18",
-                "exp": "Sahi jawab: 18.\n• Step 1 (Bar): 4 - 1̄ = 4 - 1 = 3.\n• Step 2 (Chhota Bracket): (9 - 3) = 6.\n• Step 3 (Maans Bracket): {12 - 6} = 6.\n• Step 4 (Bada Bracket): [18 - 6] = 12.\n• Step 5 (Subtract): 30 - 12 = 18.\nBaaki options kyun galat hain:\n• 12: ye Step 4 ka beech wala jawab hai — sabse bahar ka 30 - ... bhool gaye to 12 aayega.\n• 24: sabse bahar wala [18 - ...] bracket skip karke seedha 30 - 6 karne se aata hai.\n• 6: {12 - 6} = 6 par ruk gaye, ya [18 - 12] = 6 liya — dono hi adhoori calculation hain, aakhiri step baki reh gaya."
-              },
-              {
-                "q": "15 - (8 - 3) + 2 × 4 ka maan nikalein:",
-                "options": [
-                  "18",
-                  "12",
-                  "10",
-                  "28"
-                ],
-                "ans": "18",
-                "exp": "Sahi jawab: 18.\n• Step 1 (Bracket): (8 - 3) = 5.\n• Step 2 (Multiply): 2 × 4 = 8.\n• Step 3 (Left se right jod-ghatav): 15 - 5 = 10, phir 10 + 8 = 18.\nBaaki options kyun galat hain:\n• 12: agar bracket ke baad minus andar ghusa kar 15 - 8 - 3 + 8 = 12 karte hain to yahi aata hai — minus-bracket sign wali galti.\n• 10: sirf bracket solve karke ruk gaye (15 - 5 = 10), aakhiri + 2 × 4 bhool gaye.\n• 28: bahar wale minus ko plus padh liya to 15 + 5 + 8 = 28 aata hai."
-              },
-              {
-                "q": "(18 + 6) ÷ (4 - 1) × 2 + 9 ÷ 3 of 3 ka maan kya hoga?",
-                "options": [
-                  "17",
-                  "25",
-                  "19",
-                  "11"
-                ],
-                "ans": "17",
-                "exp": "Sahi jawab: 17.\n• Step 1 (Brackets): (18 + 6) = 24 aur (4 - 1) = 3.\n• Step 2 (Divide-Multiply left-right): 24 ÷ 3 = 8, phir 8 × 2 = 16.\n• Step 3 (Of sabse pehle): 3 of 3 = 9.\n• Step 4 (Divide): 9 ÷ 9 = 1.\n• Step 5 (Add): 16 + 1 = 17.\nBaaki options kyun galat hain:\n• 25: agar 9 ÷ 3 of 3 ko left-to-right kiya: 9 ÷ 3 = 3 × 3 = 9, phir 16 + 9 = 25 — Of wala classic trap.\n• 19: Of bhoolkar sirf 9 ÷ 3 = 3 liya, phir 16 + 3 = 19 aaya.\n• 11: agar beech mein 8 × 2 ki jagah 8 + 2 = 10 liya (multiply bhoola), phir 10 + 1 = 11 aata hai."
-              }
-            ]
+            {
+              "q": "Inmein se kaun si jodi co-prime hai?",
+              "options": [
+                "6 aur 9",
+                "8 aur 15",
+                "12 aur 16",
+                "14 aur 21"
+              ],
+              "ans": "8 aur 15",
+              "exp": "Sahi jawab: 8 aur 15.\n• Step 1: Co-prime matlab HCF = 1.\n• Step 2: 8 ke factors 1, 2, 4, 8 hain; 15 ke factors 1, 3, 5, 15 hain. Common factor sirf 1 hai, isliye HCF = 1.\n• Step 3: 8 aur 15 co-prime hain, chaahe dono composite hi kyun na hon.\nBaaki 3 options kyun galat hain:\n• 6 aur 9: dono 3 se batt jate hain, HCF = 3 — co-prime nahi.\n• 12 aur 16: dono 4 se batt jate hain, HCF = 4 — co-prime nahi.\n• 14 aur 21: dono 7 se batt jate hain, HCF = 7 — co-prime nahi."
+            },
+            {
+              "q": "Kaun si sankhya 11 se divisible hai?",
+              "options": [
+                "2739",
+                "2741",
+                "2751",
+                "2762"
+              ],
+              "ans": "2739",
+              "exp": "Sahi jawab: 2739.\n• Step 1: Alternate sum rule lagao: (9 + 7) − (3 + 2) = 16 − 5 = 11.\n• Step 2: Difference 11 hai, jo 11 ka multiple hai — isliye 2739, 11 se divisible hai.\n• Step 3: Jaach: 2739 ÷ 11 = 249, poora bhaag gaya.\nBaaki 3 options kyun galat hain:\n• 2741: alternate difference = (1+7)−(4+2) = 8−2 = 6, na 0 hai na 11 ka multiple.\n• 2751: alternate difference = (1+7)−(5+2) = 8−7 = 1, na 0 hai na 11 ka multiple.\n• 2762: alternate difference = (2+7)−(6+2) = 9−8 = 1, divisible nahi."
+            },
+            {
+              "q": "Sankhya 1 ke baare mein kaun sa statement sahi hai?",
+              "options": [
+                "1 ek prime number hai",
+                "1 ek composite number hai",
+                "1 na prime hai na composite",
+                "1 sabse chhota even prime hai"
+              ],
+              "ans": "1 na prime hai na composite",
+              "exp": "Sahi jawab: 1 na prime hai na composite.\n• Step 1: Prime ke liye theek do factors chahiye (1 aur khud). 1 ke liye dono ek hi hain — sirf factor 1.\n• Step 2: Composite ke liye 1 aur khud ke alawa ek aur factor chahiye. 1 mein aisa koi factor nahi hai.\n• Step 3: Isliye 1 dono categories se bahar hai.\nBaaki 3 options kyun galat hain:\n• 1 ek prime number hai: galat, kyunki prime ko do alag factors chahiye hote hain.\n• 1 ek composite number hai: galat, kyunki composite ke paas 1 aur khud ke alawa factor hona chahiye.\n• 1 sabse chhota even prime hai: galat, kyunki 1 even bhi nahi hai (even matlab 2 se poora battna, aur 1 ÷ 2 poora nahi jata) aur prime bhi nahi hai."
+            },
+            {
+              "q": "Inmein se kaun si sankhya irrational hai?",
+              "options": [
+                "\\u221a9",
+                "22/7",
+                "\\u221a5",
+                "0.5"
+              ],
+              "ans": "\\u221a5",
+              "exp": "Sahi jawab: √5.\n• Step 1: Irrational matlab jo p/q ke roop mein na likha ja sake aur jiska decimal kabhi khatm na ho.\n• Step 2: √5 = 2.2360679... decimal bina rukey chalta hai aur repeat nahi hota — isliye irrational hai.\n• Step 3: Baaki teeno ko fraction bana sakte hain, isliye woh rational hain.\nBaaki 3 options kyun galat hain:\n• √9: √9 = 3 ek poori sankhya hai, 3/1 likha ja sakta hai — rational hai.\n• 22/7: pehle se hi p/q ke roop mein hai, q = 7 ≠ 0 — rational hai (yeh pi ka approx hai, pi khud irrational hai lekin 22/7 sirf ek fraction hai).\n• 0.5: 0.5 = 1/2 likha ja sakta hai, terminating decimal hai — rational hai."
+            }
+          ]
+        },
+        {
+          "tierName": "Part 2: VBODMAS Priority Order, Bracket Opening & 'Of' vs 'Multiply' Trap",
+          "lesson": {
+            "concept": "Pichhle Part mein tumne numbers ki pehchan seekhi. Ab sawal hoga: un numbers par operations kis order mein lagayein? Agar order galat hua, to jawab bhi galat hoga — chaahe calculation kitni hi saaf kyun na ho. VBODMAS isi order ka naam hai. VBODMAS ka matlab hai: pehle Vinculum (rekha koshthak), phir Brackets, phir Of, phir Division, phir Multiplication, phir Addition, aur sabse aakhir mein Subtraction. Isi liye ise VBODMAS kehte hain — har akshar ek step hai, aur steps hamesha isi kram mein lene hain.\n\nV — Vinculum (Rekha Koshthak): ye ek line hoti hai jo kuch sankhyaon ke upar khinchi hoti hai, jaise 12 ÷ 3 + 6 ke upar rekha. Iska simple matlab hai — rekha ke neeche wala hissa ek bracket ki tarah hai, aur use sabse pehle solve karna hai. Agar rekha ke andar division aur addition dono hon, toh pehle rekha ke andar VBODMAS ka chhota order lagega, phir baaki expression hal hoga.\n\nB — Brackets: bracket ke teen prakar hote hain aur unhe ek fixed order mein kholna padta hai. Sabse pehle Chhota Bracket ( ) — gol bracket, uske baad Majhla Bracket { } — curly bracket, aur sabse aakhir mein Bada Bracket [ ] — square bracket. Matlab kram hai: ( ) → { } → [ ]. Agar kisi expression mein teeno brackets ek saath hon, toh sabse andar wala ( ) pehle khulega, phir { } wala hissa simple banega, aur aakhir mein [ ] ke andar ka pura hissa solve hoga. Isi liye bracket ko hamesha andar se bahar khola jata hai — bahar ka hissa tab tak solve nahi hota jab tak andar ka hissa ek number na ban jaye.\n\nBracket opening ka sabse important rule: agar bracket ke bahar Minus (-) sign ho, toh bracket kholne par andar ke saare signs badal jate hain. Dhyan se samjho kyun badalte hain. Minus ka matlab hai \"ghatao\" — bracket ke andar jo bhi hai, use poora ghata dena hai. Agar andar plus hai, toh ghata dene par woh minus ban jayega; agar andar minus hai, toh minus ghata dene par woh plus ban jayega. Yani minus bracket kholte hi har sign ulta ho jata hai. Ise 4 examples ek-ek karke dekho.\n\nExample 1: 30 − (12 − 4). Pehle seedha hal karo: andar 12 − 4 = 8, phir 30 − 8 = 22. Ab bracket kholkar dekho: minus bahar hai, isliye andar ke saare signs badlenge — 30 − 12 + 4 = 22. Dono tareeke ek hi jawab dete hain, 22.\n\nExample 2: 50 − (20 + 5 − 3). Seedha hal: andar 20 + 5 − 3 = 22, phir 50 − 22 = 28. Bracket kholo: 50 − 20 − 5 + 3 = 28. Dekho — plus (20) minus bana, minus (5) plus bana, aur aakhiri minus (3) bhi plus ban gaya kyunki bahar wala minus poori bracket par lagta hai.\n\nExample 3: 100 − [40 − (15 − 5)] — nested bracket ka example. Sabse andar (15 − 5) = 10, phir { } wala hissa: 40 − 10 = 30, phir 100 − 30 = 70. Ab sign badal kar dekho: 100 − 40 + 15 − 5 = 70. Yahan bhi wahi niyam chala — har minus bracket ke andar ke sign ulta karta gaya.\n\nExample 4: 45 − (10 − (3 + 2)). Pehle sabse andar: 3 + 2 = 5. Phir 10 − 5 = 5. Phir 45 − 5 = 40. Bracket kholkar jaanch karo: bahar wala minus pehle 10 ka sign badlega (− 10) aur andar wala minus (3 + 2) ka sign badlega (+ (3 + 2)) — yani 45 − 10 + (3 + 2) = 45 − 10 + 5 = 40. Lekin nested brackets mein signs badalne ki jaldi mat karo — hamesha andar se bahar aana sabse safe tareeka hai.\n\nO — Of (Ka / का): \"of\" ka matlab hota hai guna (multiplication), lekin VBODMAS mein iski priority Division se bhi zyada hai. Yehi wo point hai jahan sabse zyada student phas-te hain. Jab expression mein \"of\" aaye, toh use Division aur Multiplication dono se pehle solve karna hai.\n\nAb sabse bada Exam Trap samjho: 36 ÷ 6 of 2 aur 36 ÷ 6 × 2 — dekhne mein dono ek jaise lagte hain, lekin inke jawab zameen-aasmaan ka farq rakhte hain: pehle ka jawab 3 hai aur doosre ka 12.\n\nPehle wala hal karo: 36 ÷ 6 of 2. VBODMAS ke hisaab se \"of\" Division se pehle aata hai. Step 1: 6 of 2 = 6 × 2 = 12. Step 2: ab expression bacha 36 ÷ 12. Step 3: 36 ÷ 12 = 3. Jawab 3 aaya kyunki \"of\" ne pehle 6 aur 2 ko jod diya (guna kiya), aur phir 36 ko bade number 12 se bhaag diya gaya, isliye bhaagfal chhota aaya.\n\nDusra wala hal karo: 36 ÷ 6 × 2. Ismein \"of\" hai hi nahi, sirf Division aur Multiplication hain. Division aur Multiplication VBODMAS mein ek hi level par hain, aur ek hi level par hamesha baayein (left) se daayein (right) chalte hain. Step 1: baayein se shuru karo — 36 ÷ 6 = 6. Step 2: ab bacha 6 × 2 = 12. Jawab 12 aaya kyunki yahan pehle bhaag hua, phir guna hua — order ulta ho gaya pehle wale ke muqable.\n\nFark ki wajah ek line mein samajho: \"of\" ek khaas guna hai jise Division se pehle karna padta hai, isliye pehle wale mein 6 aur 2 pehle jude; jabki saada guna (×) Division ke saath left-to-right hota hai, isliye dusre wale mein 36 pehle 6 se bata, phir 2 se guna hua. Exam mein yahi farq sabse zyada bhoola jata hai — jahan \"of\" dikhe, wahan turant pehle \"of\" ka guna karo, chahe uske peeche division kyun na ho.\n\nD — Division (÷): bhaag ka matlab hota hai baantna ya hissa karna. VBODMAS mein Division, Multiplication se pehle nahi aata — dono ek hi level par hain. Rule ye hai: D aur M ek saath aayein toh baayein se daayein hal karo. Jaise 48 ÷ 6 × 2 mein pehle 48 ÷ 6 = 8, phir 8 × 2 = 16. Agar pehle guna karte toh jawab 48 ÷ 12 = 4 galat aata.\n\nM — Multiplication (×): guna ka matlab hai jod ka short roop — ek hi number ko baar-baar jodna. Division ke saath iska level barabar hai, isliye left-to-right rule lagta hai. Lekin dhyan rakho: \"of\" wala guna hamesha isse pehle hota hai, kyunki O, D aur M se oopar hai.\n\nA — Addition (+): jod sabse aasan operation hai, lekin VBODMAS mein iski priority bahut neeche hai — Division, Multiplication aur Of ke baad hi jod hota hai. Jaise 5 + 3 × 2 mein pehle 3 × 2 = 6, phir 5 + 6 = 11 — (5+3)×2 = 16 galat hoga.\n\nS — Subtraction (−): ghatao, jod ke saath ek hi level par hai. Addition aur Subtraction dono aakhir mein aate hain, aur ek saath aane par baayein se daayein hal hote hain. Jaise 20 − 5 + 3 mein pehle 20 − 5 = 15, phir 15 + 3 = 18.\n\nPoora order ek saath yaad kar lo: Vinculum (rekha) → Brackets ( ) phir { } phir [ ] → Of → Division aur Multiplication (left to right) → Addition aur Subtraction (left to right). Agar ye kram pakka ho gaya, toh koi bhi bada expression darawna nahi lagega — tum step by step chhota karte jaoge aur aakhir mein ek simple number bach jayega.",
+            "formula": "• VBODMAS order: Vinculum (rekha) > Brackets ( ) > { } > [ ] > Of > Division = Multiplication (left to right) > Addition = Subtraction (left to right).\n• Vinculum rule: upar khinchi rekha ke neeche wala hissa bracket ki tarah hota hai — use sabse pehle solve karo. Common mistake: rekha ko ignore karke seedha aage badh jana.\n• Bracket order: pehle ( ), phir { }, phir [ ]. Common mistake: [ ] pehle khol dena, jabki andar ( ) abhi baaki hai.\n• Minus bracket rule: bracket ke bahar minus ho to kholne par andar ke saare signs badal jate hain. Example: 50 − (20 + 5) = 50 − 20 − 5 = 25.\n• ⚠️ EXAM TRAP — 'Of' vs '×': 36 ÷ 6 of 2 = 3 (pehle 6 of 2 = 12, phir 36 ÷ 12 = 3) lekin 36 ÷ 6 × 2 = 12 (left to right: 36 ÷ 6 = 6, phir 6 × 2 = 12). 'Of' Division se bhi pehle hota hai.\n• ÷ aur × ek hi level par hain: hamesha baayein se daayein. Common mistake: hamesha pehle guna karna. Example: 48 ÷ 6 × 2 = 16, 4 nahi.\n• + aur − ek hi level par hain: hamesha baayein se daayein, aur D/M ke baad hi aate hain. Example: 20 − 5 + 3 = 18.\n• Bracket ke andar bhi VBODMAS pura lagta hai — andar 'of' ho toh pehle 'of', andar Division ho toh pehle Division. Common mistake: bracket kholte hi bahar se calculation shuru kar dena.\n• ⚠️ EXAM TRAP: 'of' sirf tabhi priority leta hai jab word \"of\" saaf likha ho; kahin-kahin aage-peeche number bina sign ke chipke hote hain (jaise 2(3+4)) — wahan bhi guna hi samjha jata hai, lekin order bracket ke baad aata hai.\n• Common mistake: bada expression dekhkar ghabra jana. Rule yaad rakho — hamesha sabse andar wala chhota hissa pehle solve karo, expression apne aap chhota hota jayega.",
+            "solvedExample": "PYQ 1 (SSC CGL): 75 − [24 − {36 ÷ (6 of 2)}] ka maan nikalo.\n• Step 1: Sabse andar ( ) wala hissa: 6 of 2 = 6 × 2 = 12. (Kaise aur Kyun: bracket hamesha andar se bahar khulta hai, aur uske andar 'of' Division se pehle solve hota hai.)\n• Step 2: Ab { } wala hissa: 36 ÷ 12 = 3, phir 24 − 3 = 21. (Kaise aur Kyun: andar ka ( ) ab ek number 12 ban gaya hai, isliye { } ke andar Division pehle hoga, phir ghatao.)\n• Step 3: Ab [ ] wala hissa: 75 − 21 = 54. (Kaise aur Kyun: bracket order ( ) → { } → [ ] ke baad bahar wala minus ab seedha 21 par lagega.)\n• Answer: 54.\n\nPYQ 2 (RRB NTPC): 90 ÷ (12 ÷ 3 + 6) × 2 ka maan nikalo, jahan (12 ÷ 3 + 6) ke upar vinculum (rekha) di gayi hai.\n• Step 1: Vinculum wala hissa sabse pehle: 12 ÷ 3 + 6 mein pehle Division 12 ÷ 3 = 4, phir 4 + 6 = 10. (Kaise aur Kyun: rekha ke neeche wala hissa bracket jaisa hai, aur uske andar bhi VBODMAS lagta hai — Division, Addition se pehle aata hai.)\n• Step 2: Ab expression bana: 90 ÷ 10 × 2. Division aur Multiplication ek level par hain, baayein se daayein: 90 ÷ 10 = 9. (Kaise aur Kyun: ÷ aur × ek hi level ke hain, isliye left-to-right rule lagega, pehle guna nahi hoga.)\n• Step 3: 9 × 2 = 18. (Kaise aur Kyun: vinculum solve hone ke baad poora expression ek simple ÷-× jodi ban gaya hai, jiska jawab 18 hai.)\n• Answer: 18.\n\nPYQ 3 (SSC CHSL): 27 ÷ 9 of 3 × 2 + 4 ka maan nikalo.\n• Step 1: Sabse pehle 'of': 9 of 3 = 9 × 3 = 27. (Kaise aur Kyun: 'of' Division se bhi pehle solve hota hai — yahi is PYQ ka core trap hai.)\n• Step 2: Ab expression bana 27 ÷ 27 × 2 + 4. Pehle Division-Multiplication left to right: 27 ÷ 27 = 1, phir 1 × 2 = 2. (Kaise aur Kyun: 'of' khatm hone ke baad ÷ aur × ek hi level par reh jate hain, isliye baayein se daayein chalte hain.)\n• Step 3: Aakhir mein jod: 2 + 4 = 6. (Kaise aur Kyun: Addition sabse aakhir mein aata hai, isliye yeh step sabse baad mein hoga.)\n• Answer: 6. (Dhyaan do: agar 'of' ko × samajh kar left-to-right karte, to 27 ÷ 9 = 3, 3 × 3 = 9, 9 × 2 = 18, +4 = 22 galat jawab aata.)",
+            "trap": "⚠️ 'Of' Division se bhi pehle hota hai: 36 ÷ 6 of 2 = 3, lekin 36 ÷ 6 × 2 = 12 — dono ko ek mat samjho.\n⚠️ Bracket ke bahar minus ho to andar ke saare signs badal jate hain — nested bracket mein hamesha andar se bahar aao.\n⚠️ ÷ aur × ek hi level par hain (left-to-right), aur +/− bhi ek hi level par hain — hamesha pehle guna karna sabse common galti hai."
           },
-          {
-            "tierName": "Part 3: Unit Digit, Remainder Theorem & Trailing Zeros Shortcuts",
-            "lesson": {
-              "concept": "Unit digit matlab kisi number ka aakhiri (sabse right wala) digit. Jod, ghatav aur guna mein sirf unit digit hi jawab ka unit digit tay karta hai.\nKyun? Kyunki 10, 20, 30, 100... sab 10 ke multiples hain. Unka hissa carry mein chala jata hai, unit digit ko nahi badalta.\nJod ka example: 128 + 457. Unit digits 8 + 7 = 15, isliye jawab ka unit digit 5 hoga (beech wala 1 carry hai, unit digit nahi).\nGuna ka example: 23 × 47. Sirf unit digits ka guna karo: 3 × 7 = 21, isliye jawab ka unit digit 1 hoga.\nGhatav mein dhyan: agar unit digit chhota ho to pichhle digit se 10 udhaar lena padta hai. 52 - 38: 12 - 8 = 4, isliye unit digit 4 aayega.\nEk sabse bada trap: DIVISION mein unit digit ka seedha rule nahi lagta. Bhaag ke sawalon ke liye hamesha Remainder Theorem lagao, unit digit nahi.\n\nPowers mein unit digit ek cycle (chakkar) banata hai. 2 ki powers dekho: 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16 (unit 6), 2⁵ = 32 (unit 2) — yahan se 2, 4, 8, 6 dobara repeat hoga.\nHar base ka apna cycle hota hai: 2, 3, 7, 8 ka cycle period 4 ka hota hai; 4 aur 9 ka period 2 ka; 0, 1, 5, 6 ka unit digit hamesha wahi rehta hai (fixed).\nCycle table yaad rakho: 2→2,4,8,6 | 3→3,9,7,1 | 7→7,9,3,1 | 8→8,4,2,6 | 4→4,6 | 9→9,1.\nFormula: exponent ko 4 se bhaag do. Remainder 0 matlab cycle ka 4th digit; remainder r matlab cycle ka r-th digit (1-indexed).\nExample logic: 3⁴⁷ mein 47 ÷ 4 ka remainder 3 hai, isliye cycle 3, 9, 7, 1 ka 3rd digit = 7, jawab ka unit digit 7 hoga.\nDo powers ke guna mein: pehle har power ka unit digit nikalo, phir un dono ka guna karke uska unit digit lo. Jaise 3⁴⁷ × 7⁴²: units 7 aur 9, guna 63, unit digit 3.\n\nRemainder Theorem (sheshfal wala rule): Dividend = Divisor × Quotient + Remainder, jahan 0 ≤ Remainder < Divisor hota hai.\nRemainder ka matlab hai bhaag dene ke baad bacha hua hissa. Jaise 47 ÷ 5: 47 = 5 × 9 + 2, isliye remainder = 2.\nBadi powers ka remainder cycle se nikalo: 2¹⁰⁰ ko 7 se bhaag dene par cycle 3 ka banta hai (2, 4, 1), kyunki 2³ = 8 ko 7 se bhaag dene par 1 bachta hai.\nNegative trick bhi kaam karta hai: 2 ko 3 se bhaag dene par 2 ≡ -1 (mod 3), isliye 2ʸ (even) mod 3 = 1 aur 2ⁿ (odd) mod 3 = 2 hota hai.\nJod ka remainder: pehle har number ka remainder (us divisor se) nikalo, unka jod karo, phir jod ko divisor se bhaag do.\nGuna ka remainder: pehle har number ka remainder nikalo, unka guna karo, phir guna ko divisor se bhaag do. Example: mod 11 mein 12345 ka remainder 3 aur 6789 ka remainder 2 hai, guna = 6, isliye poore guna ka remainder 6 hoga.\nAlgebraic Remainder Theorem: f(x) ko (x - a) se bhaag dene par remainder = f(a) hota hai. Yani divisor ka root x ki jagah daal do, wahi remainder milega.\n\nTrailing Zeros matlab kisi number ke aakhir mein peeche-peeche lage hue zeros ki ginti. Ye 10 = 2 × 5 ke jode (pairs) se bante hain.\nNumber ke andar 2 ke factors aksar bahut saare hote hain, lekin 5 ke factors kam hote hain — isliye zeros ki ginti hamesha 5 ke factors par rukti hai.\nFactorial ke liye Legendre Formula: n! mein trailing zeros = floor(n/5) + floor(n/25) + floor(n/125) + ... jab tak bhaag 1 se zyada aata rahe.\nExample: 100! ke zeros = 100/5 (20) + 100/25 (4) = 24. Sirf 20 likhna sabse aam trap hai, kyunki 25, 50, 75, 100 mein ek extra 5 chhupa hota hai.\nKisi product mein zeros ginne ke liye saare numbers ke 2 aur 5 ke factors gino; jitne poore (2,5) jode banenge, utne hi zeros honge — yani min(2s ki ginti, 5s ki ginti).\nCheck karke dekho: 5! = 120 (1 zero, kyunki floor(5/5)=1) aur 10! = 3628800 (2 zeros, kyunki floor(10/5)=2).\nExam mein iska use: chaar options mein se unit digit match na karne wale turant hata do, aur remainder wale sawalon mein cycle wala tareeka 10 second mein jawab de deta hai.\nEk aakhiri dhyan wali baat: remainder hamesha positive hota hai aur divisor se chhota hota hai. Beech ki calculation mein negative remainder use kar sakte ho, lekin final jawab 0 se divisor-1 ke beech mein hi aayega.",
-              "formula": "• Unit digit jod/guna: sirf last digits (unit digits) dekho; carry final unit digit nahi badalta.\n• Power cycles: 2, 3, 7, 8 → period 4 | 4, 9 → period 2 | 0, 1, 5, 6 → fixed unit digit.\n• Cycle rule: exponent ÷ 4 ka remainder lo; remainder 0 ho to cycle ka 4th digit, warna remainder-th digit.\n• ⚠️ Exam Trap: division mein unit digit ka rule NAHI lagta — bhaag ke liye remainder theorem lagao.\n• Remainder identity: Dividend = Divisor × Quotient + Remainder, jahan 0 ≤ Remainder < Divisor.\n• (a + b) mod m aur (a × b) mod m: pehle remainders nikalo, phir un par jod/guna lagakar mod m lo.\n• 2ⁿ mod 3: (-1)ⁿ trick — even exponent = 1, odd exponent = 2. 2ⁿ mod 7 cycle (period 3): 2, 4, 1.\n• Trailing zeros of n! = floor(n/5) + floor(n/25) + floor(n/125) + ... (jab tak bhaag ≥ 1 aaye).\n• Product ke trailing zeros = min(2 ke factors ki ginti, 5 ke factors ki ginti).\n• ⚠️ Exam Trap: 100! mein zeros 24 hote hain, 20 nahi — 25, 50, 75, 100 har ek mein doosra 5 chhupa hota hai.",
-              "solvedExample": "Example 1: 3⁴⁷ × 7⁴² ka unit digit nikalo.\n• Step 1: 3⁴⁷ ka unit digit: cycle 3, 9, 7, 1; 47 ÷ 4 remainder 3, isliye 3rd digit = 7. (Kaise aur Kyun: 3 ki powers ka unit digit har 4 steps mein repeat hota hai, isliye exponent mod 4 lete hain.)\n• Step 2: 7⁴² ka unit digit: cycle 7, 9, 3, 1; 42 ÷ 4 remainder 2, isliye 2nd digit = 9. (Kaise aur Kyun: 7 ka cycle bhi period 4 ka hai, remainder 2 matlab 2nd position.)\n• Step 3: Dono units ka guna: 7 × 9 = 63, iska unit digit 3. (Kaise aur Kyun: guna mein sirf unit digits ka guna final unit digit deta hai, beech ke digits matter nahi karte.)\n• Jawab: poore guna ka unit digit = 3. (Kaise aur Kyun: beech wala 6 carry hai — asal number 3 se khatam hoga.)\n\nExample 2: 2¹⁰⁰ ko 7 se bhaag dene par remainder kya aayega?\n• Step 1: 2 ki powers mod 7 ka cycle banao: 2¹=2, 2²=4, 2³=8→1 (mod 7), isliye cycle 2, 4, 1 (period 3). (Kaise aur Kyun: 8 ko 7 se bhaag dene par 1 bachta hai, isliye har 3rd power par wapas 1 aa jata hai.)\n• Step 2: Exponent 100 ko 3 se bhaag do: 100 = 3 × 33 + 1, remainder 1. (Kaise aur Kyun: cycle period 3 ka hai, isliye exponent mod 3 se position milti hai.)\n• Step 3: Remainder 1 matlab cycle ka 1st digit = 2. (Kaise aur Kyun: 2⁹⁹ = (2³)³³ ≡ 1 (mod 7), isliye 2¹⁰⁰ = 2⁹⁹ × 2 ≡ 2 (mod 7).)\n• Jawab: remainder = 2. (Kaise aur Kyun: 2, divisor 7 se chhota hai, isliye ye valid remainder hai.)\n\nExample 3: 75! ke aakhir mein kitne zeros honge?\n• Step 1: floor(75/5) = 15 — 1 se 75 tak kul 15 numbers 5 ke multiple hain. (Kaise aur Kyun: har multiple of 5 ek factor 5 deta hai, aur saath mein 2s ki koi kami nahi hoti.)\n• Step 2: floor(75/25) = 3 — 25, 50, 75 mein ek extra 5 chhupa hai. (Kaise aur Kyun: 25 = 5 × 5, matlab 25 mein DO 5s hote hain; pehla 15 mein gin chuke, doosra yahan ginna hai.)\n• Step 3: floor(75/125) = 0 — 125, 75 se bada hai, isliye yahan ruk jao. (Kaise aur Kyun: bhaag 1 se kam ho jaye to aage koi term nahi judta.)\n• Step 4: Kul zeros = 15 + 3 = 18. (Kaise aur Kyun: 75! mein 5 ke total factors 18 hain, aur 2 ke factors isse zyada hain, isliye 18 poore (2×5) jode banenge — har joda ek zero deta hai.)",
-              "trap": "⚠️ Division mein unit digit ka rule mat lagana — wahan remainder theorem lagega, unit digit nahi.\n⚠️ Exponent mod 4 mein remainder 0 aaye to 0 nahi, cycle ka 4th digit lena hai — ye sabse aam cycle galti hai.\n⚠️ 100! ke zeros 24 hain, 20 nahi. 25 ke multiples (25, 50, 75, 100) har ek ek extra 5 dete hain."
+          "practice": [
+            {
+              "q": "36 ÷ 6 of 2 ka maan kya hai?",
+              "options": [
+                "3",
+                "12",
+                "24",
+                "18"
+              ],
+              "ans": "3",
+              "exp": "Sahi jawab: 3.\n• Step 1: 'of' Division se pehle solve hota hai: 6 of 2 = 6 × 2 = 12.\n• Step 2: Ab expression bacha 36 ÷ 12 = 3.\n• Step 3: Isliye jawab 3 hai.\nBaaki 3 options kyun galat hain:\n• 12: yeh 'of' ko aam × samajhkar left-to-right karne ka jawab hai: 36 ÷ 6 = 6, phir 6 × 2 = 12.\n• 24: yeh tab aata hai jab 6 of 2 = 12 ke baad Division ki jagah ghatao kar diya jaye: 36 − 12 = 24.\n• 18: yeh tab aata hai jab 6 ko ignore karke sirf 36 ÷ 2 = 18 kar diya jaye."
             },
-            "practice": [
-              {
-                "q": "2³⁵ ka unit digit kya hoga?",
-                "options": [
-                  "2",
-                  "4",
-                  "6",
-                  "8"
-                ],
-                "ans": "8",
-                "exp": "Sahi jawab: 8.\n• 2 ka cycle: 2, 4, 8, 6 (period 4). 35 ÷ 4 = remainder 3, isliye cycle ka 3rd digit = 8.\nBaaki options kyun galat hain:\n• 2: ye cycle ka 1st digit hai — galat tab aata hai jab 35 ko 4 se bhaag dene mein remainder 1 le lein (35 ÷ 4 = 8 remainder 3 hota hai, 1 nahi).\n• 4: ye cycle ka 2nd digit hai — remainder 2 lene wali galti se aata hai.\n• 6: ye cycle ka 4th digit hai — remainder 0 lene wali galti; 35 odd hai, remainder 0 nahi aa sakta."
-              },
-              {
-                "q": "3¹⁰⁰ ko 5 se bhaag dene par remainder kya aayega?",
-                "options": [
-                  "3",
-                  "4",
-                  "2",
-                  "1"
-                ],
-                "ans": "1",
-                "exp": "Sahi jawab: 1.\n• 3 ko 5 se bhaag dene par cycle: 3¹=3, 3²=9→4, 3³→2, 3⁴→1, phir repeat (period 4). 100 ÷ 4 ka remainder 0, matlab cycle ka 4th digit = 1.\nBaaki options kyun galat hain:\n• 3: cycle ka 1st digit hai — remainder 1 lene wali galti.\n• 4: cycle ka 2nd digit hai — remainder 2 lene wali galti.\n• 2: cycle ka 3rd digit hai — remainder 3 lene wali galti.\nGolden rule: remainder 0 aaye to '0' mat likho, cycle ke aakhiri digit ko lo."
-              },
-              {
-                "q": "100! ke aakhir mein kitne trailing zeros honge?",
-                "options": [
-                  "20",
-                  "24",
-                  "25",
-                  "10"
-                ],
-                "ans": "24",
-                "exp": "Sahi jawab: 24.\n• Legendre formula: floor(100/5) + floor(100/25) + floor(100/125) = 20 + 4 + 0 = 24.\nBaaki options kyun galat hain:\n• 20: sirf pehla term (floor(100/5)) liya aur ruk gaye — 25, 50, 75, 100 mein chhupe extra 5s bhool gaye. Ye sabse bada trap option hai.\n• 25: dusre term ko galat (100/20 = 5) le lene se aata hai; sahi dusra term 100/25 = 4 hai.\n• 10: 100 ko 10 se bhaag dene wala galat formula hai — zeros 10s ginne se nahi, 5 ke factors ginne se milte hain."
-              },
-              {
-                "q": "9¹⁸ ka unit digit kya hoga?",
-                "options": [
-                  "9",
-                  "1",
-                  "7",
-                  "3"
-                ],
-                "ans": "1",
-                "exp": "Sahi jawab: 1.\n• 9 ka cycle: 9, 1 (period 2) — odd power par 9, even power par 1. 18 even hai, isliye unit digit = 1.\nBaaki options kyun galat hain:\n• 9: ye tab hota agar exponent odd hota (9¹, 9³, 9⁵... sab ka unit 9) — 18 even hai, isliye nahi.\n• 7: 7 ka cycle (7, 9, 3, 1) ka digit hai — base 9 hai, 7 nahi, isliye cycle hi galat liya gaya.\n• 3: 3 ke cycle ka digit hai — base galat padha gaya."
-              },
-              {
-                "q": "12345 × 6789 ko 11 se bhaag dene par remainder kya aayega?",
-                "options": [
-                  "6",
-                  "5",
-                  "7",
-                  "11"
-                ],
-                "ans": "6",
-                "exp": "Sahi jawab: 6.\n• Step 1: 12345 ÷ 11 = 1122 remainder 3 (kyunki 11×1122 = 12342).\n• Step 2: 6789 ÷ 11 = 617 remainder 2 (kyunki 11×617 = 6787).\n• Step 3 (Guna ka remainder): remainders ka guna = 3 × 2 = 6; 6 < 11 hai, isliye final remainder = 6.\nBaaki options kyun galat hain:\n• 5: ye remainders ko guna karne ke bajaye jod dene (3 + 2 = 5) wali galti hai — guna ke sawal mein guna ka hi remainder rule lagega.\n• 7: tab aata hai jab ek remainder 1 zyada gin liya jaye (jaise 3 × 2 ki jagah koi remainder galat liya).\n• 11: remainder kabhi divisor (11) ke barabar nahi ho sakta — remainder hamesha divisor se chhota hota hai (0 se 10 ke beech)."
-              }
-            ]
+            {
+              "q": "80 − [35 − (12 − 4)] ka maan kya hai?",
+              "options": [
+                "53",
+                "57",
+                "61",
+                "37"
+              ],
+              "ans": "53",
+              "exp": "Sahi jawab: 53.\n• Step 1: Sabse andar (12 − 4) = 8.\n• Step 2: Ab [ ] ke andar: 35 − 8 = 27. (Bracket order: ( ) pehle, phir { } / [ ].)\n• Step 3: Aakhir mein 80 − 27 = 53.\nBaaki 3 options kyun galat hain:\n• 57: yeh tab aata hai jab (12 − 4) mein se 4 bhool jayein: 80 − 35 + 12 = 57.\n• 61: yeh tab aata hai jab andar ghatao ki jagah jod kar dein: (12 + 4) = 16, 35 − 16 = 19, 80 − 19 = 61.\n• 37: yeh tab aata hai jab bahar wala minus bracket kholte waqt andar ke signs na badlein: 80 − 35 − 8 = 37."
+            },
+            {
+              "q": "50 ÷ 5 of 2 + 3 × 4 ka maan kya hai?",
+              "options": [
+                "17",
+                "32",
+                "22",
+                "12"
+              ],
+              "ans": "17",
+              "exp": "Sahi jawab: 17.\n• Step 1: 'of' pehle: 5 of 2 = 10.\n• Step 2: Ab 50 ÷ 10 = 5, aur 3 × 4 = 12 (Division aur Multiplication ek level par, left to right).\n• Step 3: Aakhir mein jod: 5 + 12 = 17.\nBaaki 3 options kyun galat hain:\n• 32: yeh tab aata hai jab 'of' ko aam × samajhkar left-to-right karein: 50 ÷ 5 = 10, 10 × 2 = 20, phir 20 + 12 = 32.\n• 22: yeh tab aata hai jab 'of' wala hissa hi bhool jayein: 50 ÷ 5 = 10, phir 10 + 12 = 22.\n• 12: yeh sirf 3 × 4 ka hissa hai — pehla hissa 50 ÷ 5 of 2 = 5 jodna bhool gaye."
+            },
+            {
+              "q": "36 ÷ (6 ÷ 2 + 3) × 3 ka maan kya hai, jahan (6 ÷ 2 + 3) par vinculum hai?",
+              "options": [
+                "18",
+                "2",
+                "6",
+                "54"
+              ],
+              "ans": "18",
+              "exp": "Sahi jawab: 18.\n• Step 1: Vinculum wala hissa pehle: 6 ÷ 2 + 3 mein pehle Division 6 ÷ 2 = 3, phir 3 + 3 = 6.\n• Step 2: Ab expression bana 36 ÷ 6 × 3. ÷ aur × ek level par, left to right: 36 ÷ 6 = 6.\n• Step 3: 6 × 3 = 18.\nBaaki 3 options kyun galat hain:\n• 6: yeh sirf Step 2 ka beech wala jawab hai (36 ÷ 6 = 6) — aakhiri × 3 lagana bhool gaye.\n• 2: yeh tab aata hai jab aakhiri × 3 ko galti se ÷ 3 samajh liya jaye: 36 ÷ 6 = 6, phir 6 ÷ 3 = 2.\n• 54: yeh tab aata hai jab vinculum ke andar sirf 2 ko liya jaye: 36 ÷ 2 × 3 = 18 × 3 = 54 — poora vinculum hissa (6÷2+3 = 6) nahi nikala."
+            },
+            {
+              "q": "100 − (40 − (15 − 5)) ka maan kya hai?",
+              "options": [
+                "70",
+                "75",
+                "60",
+                "85"
+              ],
+              "ans": "70",
+              "exp": "Sahi jawab: 70.\n• Step 1: Sabse andar (15 − 5) = 10.\n• Step 2: Ab (40 − 10) = 30.\n• Step 3: Aakhir mein 100 − 30 = 70. (Sign-flip jaanch: 100 − 40 + 15 − 5 = 70, dono tareeke ek jawab dete hain.)\nBaaki 3 options kyun galat hain:\n• 75: yeh tab aata hai jab sign badalte waqt aakhiri − 5 bhool jayein: 100 − 40 + 15 = 75.\n• 60: yeh tab aata hai jab andar wala poora bracket (15 − 5) hi ignore kar dein: 100 − 40 = 60.\n• 85: yeh tab aata hai jab dono andar wale brackets ignore karke sirf 15 ghata dein: 100 − 15 = 85."
+            }
+          ]
+        }
+      ]
+    },
+    "hindi": {
+      "title": "अध्याय 1: संख्या पद्धति और VBODMAS सरलीकरण",
+      "tiers": [
+        {
+          "tierName": "Part 1: Zero Basics — Number Types & Divisibility Rules",
+          "lesson": {
+            "concept": "संख्या पद्धति का मतलब है संख्याओं की दुनिया को समझने की भाषा। परीक्षा में अक्सर सवाल सीधी गणना का नहीं होता, पहले यह पहचानना होता है कि संख्या किस प्रकार की है। यदि प्रकार पहचान लिया, तो आधा सवाल वहीं हल हो जाता है। इसीलिए इस Part में हम बिल्कुल शून्य से, हर संख्या परिवार को एक-एक करके समझेंगे और उनके उदाहरण पंक्ति-दर-पंक्ति देखेंगे।\n\nपहले सबसे बुनियादी अंतर समझो — अंक (Digit) और संख्या (Number) में क्या फर्क है। अंक का मतलब है 0 से 9 तक के कुल 10 प्रतीक: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9। ये building blocks हैं, जैसे वर्णमाला के अक्षर। संख्या का मतलब है अंकों को जोड़कर बनाई गई राशि — एक संख्या में एक या अधिक अंक हो सकते हैं। जैसे 7 एक अंक भी है और एक संख्या भी है, लेकिन 47 सिर्फ एक संख्या है जिसमें दो अंक (4 और 7) हैं। 123 एक संख्या है जिसमें तीन अंक हैं। याद रखो: अंक हमेशा कुल 10 ही होते हैं, लेकिन संख्याएँ अनंत (infinite) होती हैं। परीक्षा में जब सवाल कहे \"47 में कितने अंक हैं\", उत्तर 2 होगा, और जब कहे \"यह कौन सी संख्या है\", तो उत्तर 47 होगा।\n\nप्राकृतिक संख्याएँ (Natural Numbers) — परिभाषा: गिनने वाली संख्याएँ जो 1 से शुरू होती हैं। पहचानने का तरीका: क्या तुम इसे उँगलियों पर गिन सकते हो? अगर हाँ, तो वह प्राकृतिक संख्या है। इसमें 0 शामिल नहीं होता, क्योंकि गिनती कभी 0 से शुरू नहीं होती।\nप्राकृतिक संख्याओं के उदाहरण:\n1 (सबसे छोटी प्राकृतिक संख्या)\n2\n27\n\nपूर्ण संख्याएँ (Whole Numbers) — परिभाषा: प्राकृतिक संख्याओं में 0 जोड़ देने से बनी संख्याएँ। पहचानने का तरीका: प्राकृतिक संख्या या ठीक शून्य। पूर्ण संख्याएँ 0 से शुरू होती हैं इसलिए 0 सिर्फ पूर्ण संख्या है, प्राकृतिक नहीं — यह SSC का classic trap है।\nपूर्ण संख्याओं के उदाहरण:\n0 (सबसे छोटी पूर्ण संख्या)\n1\n45\n\nपूर्णांक (Integers) — परिभाषा: पूरी संख्याएँ — धनात्मक, ऋणात्मक और शून्य, सब एक साथ। पहचानने का तरीका: क्या संख्या बिना दशमलव या भिन्न के पूरी लिखी जा सकती है? अगर हाँ, तो वह पूर्णांक है। पूर्णांक तीन हिस्सों में बनते हैं — धनात्मक पूर्णांक, ऋणात्मक पूर्णांक, और शून्य बीच में रहता है।\nपूर्णांकों के उदाहरण:\n-3\n0\n18\n\nअभाज्य संख्याएँ (Prime Numbers) — परिभाषा: वह संख्या जो सिर्फ 1 से और खुद से पूरी तरह बँट सकती हो, उसके ठीक दो ही गुणनखंड होते हैं (1 और वह संख्या खुद)। पहचानने का तरीका: उसे 2, 3, 5, 7 से भाग करके देखो — अगर कभी पूरा भाग नहीं गया, तो वह अभाज्य है। अभाज्य संख्या हमेशा 1 से बड़ी होती है।\nअभाज्य संख्याओं के उदाहरण:\n2 (सबसे छोटी अभाज्य संख्या)\n3\n11\n\nअब एक बहुत महत्वपूर्ण बात — 1 अभाज्य क्यों नहीं है? अभाज्य की परिभाषा है कि उसके ठीक दो गुणनखंड होने चाहिए: 1 और वह संख्या खुद। लेकिन 1 के लिए दोनों गुणनखंड एक ही हैं — 1 और 1। इसलिए 1 अभाज्य नहीं है। और 1 भाज्य (composite) भी नहीं है, क्योंकि भाज्य के लिए कम से कम एक और गुणनखंड (1 और खुद के अलावा कोई तीसरा गुणनखंड) चाहिए होता है, जो 1 में है ही नहीं। इसलिए 1 अकेली संख्या है जो न अभाज्य है न भाज्य — यह बात परीक्षा में बार-बार पूछी जाती है।\n\nअभाज्य संख्याओं की सूची और गिनती: 1 से 100 तक कुल 25 अभाज्य संख्याएँ होती हैं। ये हैं — 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97। इन्हें गिनने पर 25 आते हैं, इसलिए SSC में जब भी पूछा जाए \"1 से 100 के बीच कितनी अभाज्य संख्याएँ हैं\", उत्तर हमेशा 25 लिखो। ध्यान दो: सबसे छोटी सम अभाज्य संख्या 2 है। सम संख्याएँ मतलब जो 2 से पूरी तरह बँट जाएँ — 4, 6, 8 सब सम हैं, लेकिन वे अभाज्य नहीं होतीं क्योंकि उनके गुणनखंड 1 और खुद के अलावा भी होते हैं। 2 अकेली सम अभाज्य इसलिए है क्योंकि वह सम होते हुए भी सिर्फ 1 और 2 से बँट सकती है। बाकी सारी अभाज्य संख्याएँ विषम होती हैं।\n\nभाज्य संख्याएँ (Composite Numbers) — परिभाषा: वह संख्या (1 से बड़ी) जिसके गुणनखंड 1 और खुद के अलावा कम से कम एक और हो — मतलब तीन या अधिक गुणनखंड हों। पहचानने का तरीका: अगर किसी छोटी संख्या (2, 3, 5...) से पूरा भाग चला गया, तो वह भाज्य है।\nभाज्य संख्याओं के उदाहरण:\n4 (गुणनखंड: 1, 2, 4)\n6 (गुणनखंड: 1, 2, 3, 6)\n9 (गुणनखंड: 1, 3, 9)\n\nसह-अभाज्य संख्याएँ (Co-Prime Numbers) — परिभाषा: दो संख्याएँ जिनमें 1 के अलावा कोई common गुणनखंड न हो। दोनों के बीच का HCF हमेशा 1 होता है। पहचानने का तरीका: दोनों का कोई साझा भाजक (2, 3, 5...) ढूँढो — अगर कुछ न मिले, तो वे सह-अभाज्य हैं। ज़रूरी नहीं कि दोनों अभाज्य ही हों — जैसे 8 और 15 दोनों भाज्य हैं लेकिन सह-अभाज्य हैं।\nसह-अभाज्य जोड़ियों के उदाहरण:\n8 और 15 (HCF = 1)\n4 और 9 (HCF = 1)\n6 और 35 (HCF = 1)\n\nपरिमेय संख्याएँ (Rational Numbers) — परिभाषा: वह संख्या जिसे p/q के रूप में लिखा जा सके, जहाँ p और q पूर्णांक हों और q कभी शून्य न हो। पहचानने का तरीका: क्या संख्या को भिन्न बनाकर लिख सकते हो? अगर हाँ, तो वह परिमेय है। सारे पूर्णांक, सारे भिन्न और समाप्त होने वाले दशमलव (terminating decimals) परिमेय होते हैं।\nपरिमेय संख्याओं के उदाहरण:\n3/4\n-5 (यानी -5/1)\n0.25 (यानी 1/4)\n\nअपरिमेय संख्याएँ (Irrational Numbers) — परिभाषा: वह संख्या जिसे p/q के रूप में कभी नहीं लिखा जा सकता और जिसका दशमलव हमेशा बिना दोहराए चलता रहता है। पहचानने का तरीका: क्या संख्या किसी पूरी संख्या का perfect square या perfect cube नहीं है? अगर उसकी दशमलव value कभी खत्म नहीं होती और repeat भी नहीं होती, तो वह अपरिमेय है।\nअपरिमेय संख्याओं के उदाहरण:\n√2 (लगभग 1.414...)\nπ (लगभग 3.14159...)\n√5 (लगभग 2.236...)\n\nएक पंक्ति में सारांश याद कर लो: गिनती वाली संख्याएँ प्राकृतिक हैं, 0 जोड़ दो तो पूर्ण बन जाती हैं, ऋणात्मक जोड़ दो तो पूर्णांक बन जाते हैं। सिर्फ दो गुणनखंड वाली अभाज्य हैं, उससे ज़्यादा गुणनखंड वाली भाज्य हैं, और 1 दोनों में से कोई नहीं है। जिनका HCF 1 हो वे सह-अभाज्य हैं। भिन्न बनने वाली परिमेय हैं और कभी खत्म न होने वाले दशमलव वाली अपरिमेय हैं। अगले Part में हम VBODMAS सीखेंगे, लेकिन पहले यह पहचान पक्की कर लो — परीक्षा में प्रकार पहचानने वाला विद्यार्थी ही आगे बढ़ता है।",
+            "formula": "• Rule of 2: जिस संख्या का अंतिम अंक 0, 2, 4, 6 या 8 हो, वह 2 से विभाज्य है। उदाहरण: 246 ÷ 2 = 123।\n• Rule of 3: अंकों का योग 3 से विभाज्य हो तो संख्या 3 से विभाज्य है। उदाहरण: 123 का योग = 1+2+3 = 6, 6 ÷ 3 = 2, इसलिए 123, 3 से विभाज्य है।\n• Rule of 4: अंतिम 2 अंकों से बनी संख्या 4 से विभाज्य हो तो पूरी संख्या 4 से विभाज्य है। उदाहरण: 316 में अंतिम 2 अंक 16, 16 ÷ 4 = 4, इसलिए 316, 4 से विभाज्य है।\n• Rule of 5: अंतिम अंक 0 या 5 हो तो संख्या 5 से विभाज्य है। उदाहरण: 475 का अंतिम अंक 5 है, इसलिए 5 से विभाज्य है।\n• Rule of 6: संख्या 2 से और 3 से दोनों से विभाज्य हो तो 6 से विभाज्य है। उदाहरण: 72 सम है और अंकों का योग 9 है (3 से विभाज्य), इसलिए 72, 6 से विभाज्य है।\n• Rule of 7: अंतिम अंक को 2 से गुणा करके बाकी संख्या से घटाओ; परिणाम 7 से विभाज्य हो तो मूल संख्या भी है। उदाहरण: 343 → 34 − (3×2) = 34 − 6 = 28, 28 ÷ 7 = 4, इसलिए 343, 7 से विभाज्य है।\n• Rule of 8: अंतिम 3 अंकों से बनी संख्या 8 से विभाज्य हो तो पूरी संख्या 8 से विभाज्य है। उदाहरण: 1128 में अंतिम 3 अंक 128, 128 ÷ 8 = 16, इसलिए 1128, 8 से विभाज्य है।\n• Rule of 9: अंकों का योग 9 से विभाज्य हो तो संख्या 9 से विभाज्य है। उदाहरण: 729 का योग = 7+2+9 = 18, 18 ÷ 9 = 2, इसलिए 729, 9 से विभाज्य है।\n• Rule of 10: अंतिम अंक 0 हो तो संख्या 10 से विभाज्य है। उदाहरण: 120 ÷ 10 = 12।\n• ⚠️ EXAM TRAP — Rule of 11 (Alternate Sum): इकाई से शुरू करके alternate अंकों का योग लो, दोनों योगों का अंतर लो — अगर अंतर 0 या 11 का गुणज है तो संख्या 11 से विभाज्य है। उदाहरण: 2728 → (8+7) − (2+2) = 15 − 4 = 11, इसलिए 2728, 11 से विभाज्य है। यह नियम सबसे ज़्यादा भूलता है, ध्यान से याद करो।\n• Rule of 13: अंतिम अंक को 4 से गुणा करके बाकी संख्या में जोड़ो; परिणाम 13 से विभाज्य हो तो मूल संख्या भी है। उदाहरण: 169 → 16 + (9×4) = 16 + 36 = 52, 52 = 13×4, इसलिए 169, 13 से विभाज्य है।\n• ⚠️ EXAM TRAP: 0 एक Even Integer है — 0 ÷ 2 = 0 पूरा पूर्णांक देता है, इसलिए 0 सम है। लेकिन 0 न प्राकृतिक है, न अभाज्य, न भाज्य। यह तीनों बातें एक साथ याद रखो।\n• ⚠️ EXAM TRAP: 2 अकेली Even Prime है — बाकी सारी अभाज्य संख्याएँ विषम होती हैं। और 1 न अभाज्य है न भाज्य, क्योंकि उसका गुणनखंड सिर्फ 1 ही होता है।\n• ⚠️ EXAM TRAP: 1 से 100 में कुल 25 अभाज्य संख्याएँ होती हैं, 24 या 26 नहीं। और 0 को कभी अभाज्य सूची में मत गिनो।",
+            "solvedExample": "PYQ 1 (SSC CHSL): क्या 2728, 11 से विभाज्य है? पूरी जाँच करो।\n• Step 1: Alternate अंकों के दो योग निकालो — इकाई से शुरू करके एक-एक छोड़कर: (8 + 7) = 15 और (2 + 2) = 4। (कैसे और क्यों: 11 के नियम में alternate positions का योग लिया जाता है, इसलिए पहले दोनों योग अलग निकाले।)\n• Step 2: दोनों योगों का अंतर लो: 15 − 4 = 11। (कैसे और क्यों: Rule of 11 कहता है कि अंतर 0 या 11 का गुणज हो तो संख्या विभाज्य है — यहाँ अंतर ठीक 11 है।)\n• Step 3: जाँच confirm करो: 2728 ÷ 11 = 248, और 248 × 11 = 2728। (कैसे और क्यों: नियम से मिली जानकारी को असली भाग से verify करना परीक्षा में गलती से बचाता है — 248 × 11 ठीक 2728 आता है।)\n• उत्तर: हाँ, 2728, 11 से पूरी तरह विभाज्य है।\n\nPYQ 2 (RRB NTPC): सबसे बड़ी 4-अंकों की संख्या जो 8 से विभाज्य हो, वह कौन सी है?\n• Step 1: सबसे बड़ी 4-अंकों की संख्या 9999 है, इसका अंतिम 3 अंकों वाला हिस्सा 999 है; 999 ÷ 8 = 124.875, पूरा भाग नहीं गया (8 × 124 = 992, 8 × 125 = 1000)। (कैसे और क्यों: 8 के नियम के लिए सिर्फ अंतिम 3 अंक मायने रखते हैं, इसलिए पहले 999 की जाँच की।)\n• Step 2: 999 के सबसे करीब, उससे छोटा 8 का गुणज ढूँढो: 8 × 124 = 992। (कैसे और क्यों: अंतिम 3 अंकों को 8 के सबसे करीब वाले छोटे गुणज 992 पर लाना है, क्योंकि 8 × 125 = 1000, जो 999 से बड़ा है इसलिए उसे नहीं ले सकते।)\n• Step 3: 9999 में से (999 − 992) = 7 घटाओ: 9999 − 7 = 9992। (कैसे और क्यों: पूरी संख्या के अंतिम 3 अंकों को नीचे वाले गुणज 992 पर लाना है, इसलिए जितना ज़्यादा है (7) उतना घटा देते हैं।)\n• उत्तर: 9992 (जाँच: 9992 ÷ 8 = 1249, पूरा भाग गया)।\n\nPYQ 3 (SSC CGL): 1 से 100 के बीच कुल कितनी अभाज्य संख्याएँ हैं?\n• Step 1: पहले सारी संख्याओं को उनके गुणनखंडों से जाँचो — जो सिर्फ 1 और खुद से बँट जाए वही अभाज्य है। 2, 3, 5, 7 से शुरू करके 100 तक जाँच बढ़ाओ। (कैसे और क्यों: अभाज्य की परिभाषा सिर्फ दो गुणनखंडों की है, इसलिए हर संख्या को छोटे अभाज्यों से test करना पड़ता है।)\n• Step 2: अभाज्यों की सूची बनाओ: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97। (कैसे और क्यों: सूची बनाकर गिनना सबसे सुरक्षित तरीका है — बीच में कोई अभाज्य छूट नहीं जाता।)\n• Step 3: सूची गिन लो: कुल 25 संख्याएँ आती हैं। (कैसे और क्यों: गिनने पर 25 मिलते हैं, इसलिए उत्तर 25 है — 1 को अभाज्य नहीं गिना गया क्योंकि उसके दो अलग गुणनखंड ही नहीं होते।)\n• उत्तर: 25 अभाज्य संख्याएँ।",
+            "trap": "⚠️ 0 एक Even Integer है, लेकिन न प्राकृतिक है, न अभाज्य, न भाज्य — तीनों बातें एक साथ याद रखो।\n⚠️ 2 अकेली Even Prime है; बाकी सारी अभाज्य संख्याएँ विषम होती हैं। और 1 न अभाज्य है न भाज्य।\n⚠️ 11 का नियम alternate sum का अंतर है, आम योग का नहीं — यहाँ परीक्षा सबसे ज़्यादा trap लगाती है।"
           },
-          {
-            "tierName": "Part 4: SSC CGL / CHSL & RRB NTPC High-Level Simplification PYQs",
-            "lesson": {
-              "concept": "SSC CGL/CHSL aur RRB NTPC ke Mains-level simplification sawal koi naya math nahi hote — ye Parts 1, 2 aur 3 ke rules ko ek hi sawal mein mila kar poochte hain.\nSawal bada dikhta hai, lekin andar sirf teen cheezein chhupi hoti hain: VBODMAS order, bracket/bar ki gahrai, aur ek chhupa hua trap (Of, minus-bracket, ya decimal point).\nIsiliye Mains ki taiyari ka matlab hai zyada sawal ratna nahi — matlab hai har sawal ko 5 second mein scan karke sahi pehla step pehchanna.\n\nPehle 5 second ka scan (exam strategy): (1) Bar hai lekin? (2) Of hai lekin? (3) Brackets kitne deep nest hue hain? (4) Fraction bar hai ya decimal hai? Is scan ke baad pehla step khud tay ho jata hai.\nHamesha sabse andar se shuruaat karo: bar → sabse chhota bracket ( ) → { } → [ ] → Of → ÷× left-right → jod-ghatav left-right. Ye order kabhi mat todo.\nOptions elimination sabse tez hathiyaar hai: chaar options mein se jiska unit digit tumhare unit digit se match nahi karta, use turant kaato. Aksar 2 options wahin mar jate hain.\nDivisibility elimination bhi kaam karta hai: agar jawab ko 3 se katna chahiye aur kisi option ka digit sum 3 se nahi kat ta, to wo option out hai.\nBade numbers ka guna karne se pehle hamesha cancel karo: 210 ÷ 150 mein seedha bhaag ki jagah dono ko 30 se kaato → 7/5 = 1.4. Cancel karne se calculation aadhi ho jati hai.\nFraction mein numerator aur denominator alag-alag solve karo, aur beech mein aane wale fraction ko HMM (HCF) se kaat-te raho taaki numbers chhote rahein.\n\nPercentage + Of wale PYQs bohot aam hain: \"15% of 240\" ka matlab hai 240 × 15/100. Pehle 240 ko 100 se kaatne ki jagah 15 se guna karke 240 ke saath cancel socho — 24 × 15 = 360, phir ÷ 10 = 36.\nDecimal wale sawalon mein sabse zyada galti decimal point ki jagah hoti hai: 56 ÷ 20 = 2.8 hai, 28 nahi. Har divide ke baad ek baar size check karo — jawab sawal ke size jaisa hona chahiye.\nNegative intermediate values se daro mat: bracket ke andar -4 aana normal hai. Sign ko dhyaan se aage badhao, minus × minus = plus ka rule lagao.\n\nBar + nested bracket wale PYQs (jaise 100 - [60 - {30 - (20 - 10 - 5̄)}]) mein sabse aam galti bar ko ordinary minus samajhna hai.\nYaad rakho: bar wala hissa pehle solve hoga aur uske baad hi uske aas-paas ke numbers juenge/ghatenge. (20 - 10 - 5̄) mein pehle bar = 5, phir 20 - 5 = 15 — seedha left-to-right 20 - 10 - 5 = 5 galat jawab dega.\nChhota square shortcut PYQs mein kaam aata hai: jiska unit digit 5 ho (jaise 35, 75), uska square = last mein 25, aur pehle digits (3) ke saath 3 × 4 = 12 → 1225. Ye simplification mein seedha fit hota hai.\nUnit digit + VBODMAS combo sawal bhi aate hain: pehle power ka unit digit cycle se nikalo, phir baaki simplification normal karo.\n\nTime management ka sach: ek simplification sawal par 30-40 second se zyada mat ruko. Agar brackets 3 se zyada deep hain aur samajh na aaye, to us sawal ko chhodkar aage badho — wahi 40 second doosre asaan sawal mein ek number pakka karenge.\nHar step ke baad intermediate value ek chhoti line mein likho aur purane number par kata lagao. Mains mein galti calculation ki nahi, \"purana number dobara gin lene\" ki hoti hai.\nAgar beech calculation mein koi option match hota dikhe, tab bhi aakhiri step tak jao — exam banane wale beech wale values ko hi galat options banate hain (intermediate traps).\nExample pattern pehchano: SSC mein \"72 ÷ [12 - {18 ÷ 3 of 2 + (7 - 4)}]\" jaisa sawal baar-baar aata hai — andar se bahar kholo aur Of ko pehle rakho, jawab 12 aayega.\nRRB NTPC mein decimal aur percentage mix zyada aata hai: \"15% of 240 + 25% of 180 - 48 ÷ 4 × 2\" → 36 + 45 - 24 = 57. Pehle Of (percentage) wale hisse, phir ÷×, aakhiri mein jod-ghatav.\nAakhiri golden rule: scan → andar se bahar → cancel → unit digit check. Ye chaar steps follow karoge to Mains ka koi bhi simplification sawal 40 second mein hoga, chahe kitna bhi bada dikhe.",
-              "formula": "• Exam order hamesha wahi: scan (bar/Of/bracket?) → andar se bahar → Of → ÷× left-right → jod-ghatav left-right.\n• Unit-digit elimination: jiska unit digit match nahi, wo option turant kaato — aksar 2 options wahin khatm.\n• Cancel pehle, guna baad mein: 210 ÷ 150 = 7/5 = 1.4 (dono ko 30 se kaato).\n• Percentage Of: x% of N = (x/100) × N. Pehle chhota cancel socho, phir guna karo.\n• Ending-5 square trick: (10a + 5)² = 100 × a(a+1) + 25. Jaise 35² = 1225 (3×4 = 12, aakhir mein 25).\n• Bar + bracket nested: pehle bar, phir sabse andar ( ), phir { }, phir [ ] — andar se bahar, hamesha.\n• Har bracket kholne par sign check: minus ke baad bracket = andar ke signs palat jayenge.\n• ⚠️ Exam Trap: Of ko ÷ se pehle rakho; left-to-right karne par 1.4 ki jagah galat bada jawab aata hai.\n• ⚠️ Exam Trap: decimal point ki jagah — 56÷20 = 2.8 hai, 28 nahi. Har divide par size check karo.\n• Time rule: ek sawal par 30-40 second se zyada nahi; beech wala intermediate value aksar galat option hota hai, aakhiri step tak jao.",
-              "solvedExample": "Example 1: 56 ÷ [12 + {18 - (15 - 9 - 4̄)}] ka maan nikalo. (SSC pattern: bar + nested bracket + decimal jawab)\n• Step 1 (Bar): 9 - 4̄ = 9 - 4 = 5. (Kaise aur Kyun: VBODMAS mein V sabse pehle hai, bar bracket se bhi pehle solve hota hai.)\n• Step 2 (Chhota Bracket): (15 - 5) = 10. (Kaise aur Kyun: bar khatam hote hi sabse andar wala ( ) bracket khulta hai.)\n• Step 3 (Maans Bracket): {18 - 10} = 8. (Kaise aur Kyun: ( ) ke baad { } khulne ki baari aati hai.)\n• Step 4 (Bada Bracket): [12 + 8] = 20. (Kaise aur Kyun: {} khatam hote hi sabse bahar wala [ ] bracket bachta hai.)\n• Step 5 (Divide): 56 ÷ 20 = 2.8. (Kaise aur Kyun: saare brackets khatam; 56 ko 20 se kaatne par 2.8 aata hai — decimal point ka dhyan rakho, 28 nahi aayega.)\n\nExample 2: {(36 ÷ 9 × 5) + (24 ÷ 8 of 3)} ÷ {(20 - 8) ÷ 4} + 3 ka maan nikalo.\n• Step 1 (Pehle Numerator ka pehla hissa): 36 ÷ 9 = 4, phir 4 × 5 = 20. (Kaise aur Kyun: ÷ aur × ek hi level par hain, isliye left se right chale.)\n• Step 2 (Numerator ka Of wala hissa): 8 of 3 = 24, phir 24 ÷ 24 = 1. (Kaise aur Kyun: Of Divide se pehle solve hota hai, isliye pehle 8 of 3 = 24 kiya, phir 24 ÷ 24 = 1.)\n• Step 3 (Numerator ka Jod): 20 + 1 = 21. (Kaise aur Kyun: fraction ke upar wala hissa poora solve kiye bina neeche nahi ja sakte.)\n• Step 4 (Denominator): (20 - 8) = 12, phir 12 ÷ 4 = 3. (Kaise aur Kyun: fraction bar bracket ki tarah kaam karti hai — neeche wala hissa alag se solve hota hai.)\n• Step 5 (Fraction Divide): 21 ÷ 3 = 7. (Kaise aur Kyun: upar 21 aur neeche 3 tayyar hain, ab aakhiri divide lagega.)\n• Step 6 (Aakhiri Jod): 7 + 3 = 10. Jawab: 10. (Kaise aur Kyun: jod-ghatav sabse aakhiri step hai.)\n\nExample 3: 15% of 240 + 25% of 180 - 48 ÷ 4 × 2 ka maan nikalo. (RRB pattern: percentage Of + ÷× mix)\n• Step 1 (Pehla Percentage): 15% of 240 = 240 × 15/100 = 36. (Kaise aur Kyun: \"of\" ka matlab guna hai, aur 240 ÷ 100 × 15 shortcut se 36 aata hai.)\n• Step 2 (Doosra Percentage): 25% of 180 = 180 × 25/100 = 45. (Kaise aur Kyun: 25% ka matlab hai ek chauthai hissa, 180 ka chauthai = 45.)\n• Step 3 (Divide-Multiply): 48 ÷ 4 = 12, phir 12 × 2 = 24. (Kaise aur Kyun: ÷ aur × ek hi level par hain, left se right chalenge.)\n• Step 4 (Jod): 36 + 45 = 81. (Kaise aur Kyun: dono percentage hisse tayyar hain, ab unka jod hoga.)\n• Step 5 (Ghatav): 81 - 24 = 57. Jawab: 57. (Kaise aur Kyun: jod-ghatav aakhiri steps hain, pehle guna-bhaag ke hisse tayyar karne zaroori the.)",
-              "trap": "⚠️ Beech wala intermediate value aksar galat option hota hai — kisi beech ke step par rukkar tick mat lagao, aakhiri step tak jao.\n⚠️ Decimal point ki galti: 56÷20 = 2.8 hai, 28 nahi. Har divide ke baad jawab ka size check karo.\n⚠️ Bar ko ordinary minus samajhna sabse bada nested-bracket trap hai — bar hamesha pehle, phir bracket."
+          "practice": [
+            {
+              "q": "सबसे छोटी सम अभाज्य संख्या कौन सी है?",
+              "options": [
+                "1",
+                "2",
+                "4",
+                "0"
+              ],
+              "ans": "2",
+              "exp": "सही उत्तर: 2.\n• Step 1: सम मतलब 2 से पूरा बँटने वाला। 2 ÷ 2 = 1, पूरा भाग गया — 2 सम है।\n• Step 2: अभाज्य मतलब सिर्फ 1 और खुद से बँटना। 2 के गुणनखंड सिर्फ 1 और 2 हैं — इसलिए 2 अभाज्य भी है।\n• Step 3: दोनों शर्तें एक साथ पूरी करने वाली सबसे छोटी संख्या 2 ही है।\nबाकी 3 विकल्प क्यों गलत हैं:\n• 1: 1 न सम है न अभाज्य — उसका गुणनखंड सिर्फ 1 होता है, दो अलग गुणनखंड नहीं।\n• 4: 4 सम है लेकिन अभाज्य नहीं, क्योंकि 4 के गुणनखंड 1, 2, 4 तीन हैं।\n• 0: 0 सम पूर्णांक है, लेकिन अभाज्य नहीं होता — अभाज्य हमेशा 1 से बड़ी होती है।"
             },
-            "practice": [
-              {
-                "q": "100 - [60 - {30 - (20 - 10 - 5̄)}] ka maan kya hoga?",
-                "options": [
-                  "55",
-                  "45",
-                  "35",
-                  "65"
-                ],
-                "ans": "55",
-                "exp": "Sahi jawab: 55.\n• Step 1 (Bar): 10 - 5̄ = 10 - 5 = 5.\n• Step 2 (Chhota Bracket): (20 - 5) = 15.\n• Step 3 (Maans Bracket): {30 - 15} = 15.\n• Step 4 (Bada Bracket): [60 - 15] = 45.\n• Step 5 (Subtract): 100 - 45 = 55.\nBaaki options kyun galat hain:\n• 45: ye Step 4 ka beech wala jawab hai — sabse bahar ka 100 - ... bhool gaye to 45 aayega.\n• 65: agar bar ko bina solve kiye seedha left-to-right (20 - 10 - 5) = 5 liya, to: {30 - 5} = 25, [60 - 25] = 35, 100 - 35 = 65 aata hai — bar priority wali galti.\n• 35: upar wali galti ke baad beech mein [60 - 25] = 35 par ruk gaye to ye aayega."
-              },
-              {
-                "q": "(7/8 of 240) ÷ (5/6 of 180) + 15 ka maan kya hoga?",
-                "options": [
-                  "16.4",
-                  "15.4",
-                  "1.4",
-                  "17.4"
-                ],
-                "ans": "16.4",
-                "exp": "Sahi jawab: 16.4.\n• Step 1: 7/8 of 240 = 240 ÷ 8 × 7 = 30 × 7 = 210.\n• Step 2: 5/6 of 180 = 180 ÷ 6 × 5 = 30 × 5 = 150.\n• Step 3: 210 ÷ 150 = 21/15 = 1.4 (dono ko 10 se kaata).\n• Step 4: 1.4 + 15 = 16.4.\nBaaki options kyun galat hain:\n• 1.4: ye Step 3 ka beech wala jawab hai — aakhiri +15 bhool gaye to ye aayega.\n• 15.4: agar 210 ÷ 150 ko galat 0.4 padha (decimal point ki galti), to 15 + 0.4 = 15.4 aata hai.\n• 17.4: agar ek fraction ka guna galat hua (jaise 7/8 of 240 ko 230 liya), to divide ke baad ~2.4 banega aur +15 = 17.4 aayega — fraction cancel na karne wali galti."
-              },
-              {
-                "q": "45 ÷ [9 + {12 - (8 - 6 - 1̄)}] × 2 ka maan kya hoga?",
-                "options": [
-                  "5",
-                  "2.5",
-                  "10",
-                  "4"
-                ],
-                "ans": "5",
-                "exp": "Sahi jawab: 5.\n• Step 1 (Bar): 6 - 1̄ = 5.\n• Step 2 (Chhota Bracket): (8 - 5) = 3.\n• Step 3 (Maans Bracket): {12 - 3} = 9.\n• Step 4 (Bada Bracket): [9 + 9] = 18.\n• Step 5 (÷× left-right): 45 ÷ 18 = 2.5, phir 2.5 × 2 = 5.\nBaaki options kyun galat hain:\n• 2.5: ye Step 5 ka beech wala jawab hai — aakhiri × 2 bhool gaye to 2.5 aayega.\n• 10: agar bracket ko [9] hi liya (andar ke brackets skip kiye), to 45 ÷ 9 = 5 × 2 = 10 aata hai.\n• 4: agar 45 ÷ 18 ko 2.5 ki jagah 2 liya (decimal kaat diya), to 2 × 2 = 4 aayega."
-              },
-              {
-                "q": "3²⁰ × 2¹⁵ ke ek saath guna ka unit digit kya hoga?",
-                "options": [
-                  "8",
-                  "2",
-                  "6",
-                  "4"
-                ],
-                "ans": "8",
-                "exp": "Sahi jawab: 8.\n• Step 1: 3²⁰ ka unit digit — 3 ka cycle 3, 9, 7, 1; 20 ÷ 4 remainder 0, matlab 4th digit = 1.\n• Step 2: 2¹⁵ ka unit digit — 2 ka cycle 2, 4, 8, 6; 15 ÷ 4 remainder 3, matlab 3rd digit = 8.\n• Step 3: Dono units ka guna: 1 × 8 = 8, isliye poore guna ka unit digit = 8.\nBaaki options kyun galat hain:\n• 2: agar 3²⁰ ka unit galat 9 liya (even exponent par 9 padha), to 9 × 8 = 72, unit 2 aata hai.\n• 6: agar 2¹⁵ ka unit galat 6 liya (remainder 0 wala 4th digit, jabki remainder 3 hai), to 1 × 6 = 6 aata hai.\n• 4: dono cycles mein ek-ek position galat lene se aata hai — exponent mod 4 dhyaan se lo."
-              },
-              {
-                "q": "{(144 ÷ 12 of 2) × 15} - [24 ÷ 8 × 3] ka maan kya hoga?",
-                "options": [
-                  "81",
-                  "90",
-                  "89",
-                  "99"
-                ],
-                "ans": "81",
-                "exp": "Sahi jawab: 81.\n• Step 1 (Of): 12 of 2 = 24.\n• Step 2 (Divide): 144 ÷ 24 = 6.\n• Step 3 (Multiply): 6 × 15 = 90.\n• Step 4 (Doosra hissa, left-right): 24 ÷ 8 = 3, phir 3 × 3 = 9.\n• Step 5 (Subtract): 90 - 9 = 81.\nBaaki options kyun galat hain:\n• 90: ye Step 3 ka beech wala jawab hai — dusra hissa [24 ÷ 8 × 3] ghatana bhool gaye to 90 aayega.\n• 99: beech wale minus ko plus padh liya to 90 + 9 = 99 aata hai.\n• 89: agar dusre hisse ko 24 ÷ (8 × 3) = 1 padha (left-to-right ÷× ka rule bhoola), to 90 - 1 = 89 aata hai."
-              }
-            ]
-          }
-        ]
-      },
-      "hindi": {
-        "title": "अध्याय 1: संख्या पद्धति और VBODMAS सरलीकरण (Complete Chapter)",
-        "tiers": [
-          {
-            "tierName": "Part 1: Zero Basics — Number Types (Natural, Whole, Integer, Prime, Rational) & Divisibility Rules (2 to 13)",
-            "lesson": {
-              "concept": "संख्या पद्धति का मतलब है संख्याओं को पहचानने की भाषा — हर संख्या किस परिवार से है, यह जानना परीक्षा में आधा सवाल वहीं हल कर देता है।\nसोचो जब तुम गिनती शुरू करते हो: 1, 2, 3, 4... यही सबसे पहला परिवार है।\n\nप्राकृतिक संख्याएँ (N): 1, 2, 3, 4, ... गिनने वाली संख्याएँ। इनमें 0 नहीं होता, क्योंकि गिनती हमेशा 1 से शुरू होती है — भारतीय परीक्षाओं में 0 को प्राकृतिक संख्या नहीं माना गया है।\nपूर्ण संख्याएँ (W): 0, 1, 2, 3, ... मतलब प्राकृतिक संख्याओं में 0 जोड़ दो। 0 केवल पूर्ण संख्या है, प्राकृतिक नहीं — यह SSC का क्लासिक ट्रैप है।\nपूर्णांक (Z): ..., -3, -2, -1, 0, 1, 2, 3, ... ऋणात्मक, शून्य और धनात्मक तीनों। पूर्णांक का मतलब है \"पूरी संख्या\" — आधी या दशमलव संख्या पूर्णांक नहीं होती।\nशून्य एक विशेष संख्या है: यह न धनात्मक है न ऋणात्मक, न अभाज्य है न भाज्य — बिल्कुल तटस्थ है।\n\nपरिमेय संख्याएँ (Q): हर वह संख्या जो p/q रूप में लिखी जा सके, जहाँ p और q पूर्णांक हैं और q ≠ 0 है।\nहर पूर्णांक एक परिमेय संख्या भी है, क्योंकि 5 = 5/1 लिख सकते हैं। लेकिन हर परिमेय पूर्णांक नहीं होता — 3/5 परिमेय है, पूर्णांक नहीं है।\nपरिमेय संख्याएँ दो प्रकार की होती हैं: जिनका दशमलव खत्म हो जाता है (जैसे 1/4 = 0.25) और जिनका दशमलव बार-बार दोहराता है (जैसे 1/3 = 0.333...)।\nअपरिमेय संख्याएँ: जो p/q में नहीं लिखी जा सकतीं। उनका दशमलव कभी खत्म नहीं होता और कभी दोहराता भी नहीं — जैसे √2, √3 और π (pi)।\nवास्तविक संख्याएँ = सारी परिमेय + सारी अपरिमेय। परीक्षा में जो भी संख्या दिखेगी, वह वास्तविक संख्या ही होगी।\n\nअब अभाज्य संख्याओं पर आते हैं: वह संख्या जो 1 से बड़ी हो और जिसके केवल दो गुणनखंड हों — 1 और स्वयं वह संख्या। जैसे 2, 3, 5, 7, 11, 13, 17, 19, 23।\n1 अभाज्य नहीं है, क्योंकि उसका केवल एक ही गुणनखंड होता है (स्वयं 1)। और 1 भाज्य भी नहीं है — 1 दोनों से अलग, अपनी कक्षा है।\n2 सबसे छोटी अभाज्य संख्या है और अकेली सम अभाज्य है, क्योंकि बाकी सारी अभाज्य विषम होती हैं।\nभाज्य संख्याएँ: 1 से बड़ी वे संख्याएँ जिनके 2 से अधिक गुणनखंड हों — जैसे 4 (1, 2, 4), 6 (1, 2, 3, 6), 9 (1, 3, 9)।\nसह-अभाज्य संख्याएँ: उनका HCF = 1 होता है। ध्यान दो — 4 और 9 दोनों भाज्य हैं, फिर भी सह-अभाज्य हैं क्योंकि 1 के अलावा कोई सार्व गुणनखंड नहीं है।\nजुड़वाँ अभाज्य (Twin Primes): दो अभाज्य संख्याएँ जिनके बीच का अंतर केवल 2 हो, जैसे (3, 5), (5, 7), (11, 13), (17, 19)।\nसम संख्या वह है जो 2 से कट जाती है, विषम वह जो 2 से नहीं कटती। एक सम और एक विषम का योग हमेशा विषम होता है।\n\nएक सबसे शक्तिशाली परीक्षा-विचार: विभाज्यता नियम याद करने की असली वजह उसका कारण है। जैसे 10 को 3 से भाग देने पर 1 बचता है, इसलिए 3 का नियम अंकों के योग पर चलता है।\nविभाज्यता by 2: अंतिम अंक (इकाई अंक) 0, 2, 4, 6, 8 हो तो पूरी संख्या 2 से कटेगी।\nविभाज्यता by 3: अंकों का योग 3 से कटेगा तो पूरी संख्या 3 से कटेगी। उदाहरण 48240: योग = 4+8+2+4+0 = 18 और 18 ÷ 3 = 6, मतलब संख्या 3 से कटेगी।\nविभाज्यता by 5: अंतिम अंक 0 या 5। विभाज्यता by 10: अंतिम अंक केवल 0।\nविभाज्यता by 4: अंतिम दो अंकों से बनी संख्या 4 से कटेगी, क्योंकि 100 स्वयं 4 से कट जाता है। विभाज्यता by 8: अंतिम तीन अंकों से बनी संख्या 8 से कटेगी, क्योंकि 1000 स्वयं 8 से कट जाता है।\nविभाज्यता by 6: संख्या 2 से भी कटनी चाहिए और 3 से भी। विभाज्यता by 12: 3 से भी और 4 से भी — दोनों शर्तें एक साथ चाहिए।\nविभाज्यता by 9: अंकों का योग 9 से कटेगा तो पूरी संख्या 9 से कटेगी।\nविभाज्यता by 11: दाएँ से शुरू करके alternating (+, -, +, -) योग का अंतर 0 या 11 का गुणज होगा।\nविभाज्यता by 7: अंतिम अंक को दोगुना करके शेष संख्या से घटाओ। यदि परिणाम 7 से कट जाए तो पूरी संख्या 7 से कटेगी।\nविभाज्यता by 13: अंतिम अंक को 4 गुना करके शेष संख्या में जोड़ो। यदि परिणाम 13 से कट जाए तो पूरी संख्या 13 से कटेगी।",
-              "formula": "• प्राकृतिक संख्याएँ N = {1, 2, 3, ...} — 0 शामिल नहीं है।\n• पूर्ण संख्याएँ W = {0, 1, 2, 3, ...} — 0 केवल पूर्ण है, प्राकृतिक नहीं।\n• पूर्णांक Z = {..., -2, -1, 0, 1, 2, ...} — हर पूरी संख्या, ऋणात्मक भी।\n• परिमेय Q = p/q (q ≠ 0); हर पूर्णांक परिमेय है क्योंकि 5 = 5/1।\n• अपरिमेय: p/q में नहीं लिखा जा सकता; दशमलव न खत्म, न दोहराता (√2, π)।\n• अभाज्य: केवल 2 गुणनखंड (1 और स्वयं); 1 न अभाज्य न भाज्य; 2 अकेली सम अभाज्य है।\n• भाज्य: 1 से बड़ी और 2 से अधिक गुणनखंड। सह-अभाज्य: HCF = 1 (जैसे 4, 9)।\n• ⚠️ परीक्षा ट्रैप: 0 को प्राकृतिक मत कहना; 1 को अभाज्य मत कहना; 9, 25, 49 भाज्य हैं — पूर्ण वर्ग होने से अभाज्य नहीं बन जाते।\n• विभाज्यता: 2→अंतिम अंक सम | 3→अंक योग ÷3 | 4→अंतिम 2 अंक ÷4 | 5→0/5 | 6→2+3 दोनों | 7→शेष − 2×अंतिम | 8→अंतिम 3 अंक ÷8 | 9→अंक योग ÷9 | 10→अंतिम अंक 0 | 11→alternating अंतर ÷11 | 12→3+4 दोनों | 13→शेष + 4×अंतिम।\n• ⚠️ परीक्षा ट्रैप: 6 के लिए केवल 3 देखना काफी नहीं — संख्या सम भी होनी चाहिए; 12 के लिए 3 और 4 दोनों जरूरी हैं।",
-              "solvedExample": "उदाहरण 1: वर्गीकरण — संख्याएँ हैं: -7, 0, 3/5, √2, 11। हर एक का परिवार पहचानो।\n• -7: पूर्णांक और परिमेय है, प्राकृतिक/पूर्ण नहीं। (कैसे और क्यों: ऋणात्मक संख्याएँ केवल पूर्णांकों और उससे बड़े परिवारों में आती हैं, और -7 = -7/1 इसलिए परिमेय है।)\n• 0: पूर्ण, पूर्णांक और परिमेय है; प्राकृतिक नहीं है। (कैसे और क्यों: गिनती 1 से शुरू होती है इसलिए 0 प्राकृतिक नहीं, लेकिन 0 = 0/1 इसलिए परिमेय है।)\n• 3/5: केवल परिमेय है। (कैसे और क्यों: यह p/q रूप में है इसलिए परिमेय है, लेकिन पूरी संख्या नहीं है इसलिए पूर्णांक नहीं है।)\n• √2: केवल अपरिमेय (वास्तविक) है। (कैसे और क्यों: इसका दशमलव 1.41421356... कभी खत्म नहीं होता और दोहराता भी नहीं, इसलिए p/q में लिखा ही नहीं जा सकता।)\n• 11: प्राकृतिक, पूर्ण, पूर्णांक, परिमेय — सब है, और अभाज्य भी है। (कैसे और क्यों: 11 के गुणनखंड केवल 1 और 11 हैं, इसलिए अभाज्य है।)\n\nउदाहरण 2: क्या 48236 संख्या 3, 4, 6 और 11 से कट सकती है? हर नियम लगाओ।\n• By 3: अंक योग = 4+8+2+3+6 = 23; 23 को 3 से भाग नहीं जाता। (कैसे और क्यों: 3 का नियम कहता है अंक योग 3 से कटना चाहिए; 23 नहीं कटता, इसलिए 48236 भी 3 से नहीं कटेगा।)\n• By 4: अंतिम दो अंक = 36; 36 ÷ 4 = 9 पूरा कटा। (कैसे और क्यों: 100 स्वयं 4 से कट जाता है, इसलिए केवल अंतिम 2 अंक देखना काफी है।)\n• By 6: संख्या 3 से ही नहीं कटी, इसलिए 6 से भी नहीं कटेगी। (कैसे और क्यों: 6 = 2 × 3, मतलब 6 से कटने के लिए 2 और 3 दोनों से कटना जरूरी है।)\n• By 11: दाएँ से alternating योग = 6 - 3 + 2 - 8 + 4 = 1; 1 न 0 है न 11 का गुणज। (कैसे और क्यों: 10 ≡ -1 (mod 11) होता है, इसलिए 11 का नियम alternating योग पर चलता है।)\n\nउदाहरण 3: क्या 123456, 8 से और 13 से कट सकती है? 13 वाली ट्रिक चरण-दर-चरण लगाओ।\n• By 8: अंतिम तीन अंक = 456; 456 ÷ 8 = 57 पूरा कटा। (कैसे और क्यों: 1000 स्वयं 8 से कट जाता है, इसलिए केवल अंतिम 3 अंक देखना काफी है।)\n• By 13 (चरण 1): अंतिम अंक 6 को 4 गुना = 24; शेष संख्या 12345 + 24 = 12369। (कैसे और क्यों: 13 के नियम में अंतिम अंक × 4 शेष में जोड़ते हैं क्योंकि 10 × 4 = 40, और 40 को 13 से भाग देने पर 1 बचता है — यह 10 की जगह काम करता है।)\n• By 13 (चरण 2): 12369 पर फिर वही ट्रिक: 1236 + (9 × 4) = 1236 + 36 = 1272। (कैसे और क्यों: बड़ी संख्या छोटी करने के लिए ट्रिक बार-बार लगाते हैं जब तक 2-अंकीय संख्या न बन जाए।)\n• By 13 (चरण 3): 1272 → 127 + (2 × 4) = 135। (कैसे और क्यों: हर चरण में संख्या छोटी होती गई, लेकिन 13 से कटने का गुण नहीं बदला।)\n• By 13 (चरण 4): 135 → 13 + (5 × 4) = 33; 33 को 13 से भाग नहीं जाता। (कैसे और क्यों: अंतिम परिणाम 33, 13 से नहीं कटा, इसलिए मूल संख्या 123456 भी 13 से नहीं कटेगी।)",
-              "trap": "⚠️ 0 प्राकृतिक नहीं, केवल पूर्ण है। 1 न अभाज्य है न भाज्य — यह दोनों सबसे अधिक पूछे जाने वाले ट्रैप हैं।\n⚠️ पूर्ण वर्ग (9, 25, 49) अभाज्य नहीं होते, वे भाज्य होते हैं क्योंकि उनके 2 से अधिक गुणनखंड होते हैं।\n⚠️ 6 के लिए 2 और 3 दोनों जांचो; 12 के लिए 3 और 4 दोनों। केवल एक शर्त देखकर टिक मत लगाओ।"
+            {
+              "q": "इनमें से कौन सी जोड़ी सह-अभाज्य है?",
+              "options": [
+                "6 और 9",
+                "8 और 15",
+                "12 और 16",
+                "14 और 21"
+              ],
+              "ans": "8 और 15",
+              "exp": "सही उत्तर: 8 और 15.\n• Step 1: सह-अभाज्य मतलब HCF = 1।\n• Step 2: 8 के गुणनखंड 1, 2, 4, 8 हैं; 15 के गुणनखंड 1, 3, 5, 15 हैं। Common गुणनखंड सिर्फ 1 है, इसलिए HCF = 1।\n• Step 3: 8 और 15 सह-अभाज्य हैं, चाहे दोनों भाज्य ही क्यों न हों।\nबाकी 3 विकल्प क्यों गलत हैं:\n• 6 और 9: दोनों 3 से बँट जाते हैं, HCF = 3 — सह-अभाज्य नहीं।\n• 12 और 16: दोनों 4 से बँट जाते हैं, HCF = 4 — सह-अभाज्य नहीं।\n• 14 और 21: दोनों 7 से बँट जाते हैं, HCF = 7 — सह-अभाज्य नहीं।"
             },
-            "practice": [
-              {
-                "q": "इनमें से कौन-सी संख्या न अभाज्य है, न भाज्य है?",
-                "options": [
-                  "0",
-                  "1",
-                  "4",
-                  "9"
-                ],
-                "ans": "1",
-                "exp": "सही उत्तर: 1.\n• 1 के गुणनखंड केवल एक हैं — स्वयं 1। अभाज्य के लिए ठीक 2 गुणनखंड चाहिए (1 और स्वयं), इसलिए 1 अभाज्य नहीं है।\n• भाज्य के लिए भी 2 से अधिक गुणनखंड चाहिए, इसलिए 1 भाज्य भी नहीं है — 1 अपनी अलग कक्षा है।\nबाकी विकल्प क्यों गलत हैं:\n• 0: 0 न अभाज्य है न भाज्य, लेकिन परीक्षा में 'न अभाज्य न भाज्य' पूछे जाने पर उत्तर हमेशा 1 होता है क्योंकि 0 गुणनखंड वाले परिवार में गिना ही नहीं जाता; 0 एक पूर्ण/पूर्णांक है, उसका गुणनखंड परीक्षण ही नहीं होता।\n• 4: गुणनखंड 1, 2, 4 — 2 से अधिक, इसलिए भाज्य है।\n• 9: गुणनखंड 1, 3, 9 — 2 से अधिक, इसलिए भाज्य है (पूर्ण वर्ग होने से अभाज्य नहीं बन जाता)।"
-              },
-              {
-                "q": "इनमें से कौन-सी संख्या 11 से पूरी कट सकती है (divisible by 11)?",
-                "options": [
-                  "48236",
-                  "13579",
-                  "2728",
-                  "4567"
-                ],
-                "ans": "2728",
-                "exp": "सही उत्तर: 2728.\n• नियम: दाएँ से alternating योग का अंतर 0 या 11 का गुणज होना चाहिए। 2728 के लिए: 8 - 2 + 7 - 2 = 11। 11, 11 का गुणज है, इसलिए 2728 ÷ 11 = 248 पूरा कटेगा।\nबाकी विकल्प क्यों गलत हैं:\n• 48236: 6 - 3 + 2 - 8 + 4 = 1 — न 0, न 11 का गुणज, इसलिए नहीं कटेगा।\n• 13579: 9 - 7 + 5 - 3 + 1 = 5 — 11 का गुणज नहीं है।\n• 4567: 7 - 6 + 5 - 4 = 2 — 11 से नहीं कटेगा।\nट्रिक याद रखो: 11 के लिए हमेशा दाएँ से + - + - लगाओ, उत्तर 0 या 11, 22, 33... आना चाहिए।"
-              },
-              {
-                "q": "सबसे छोटी 4-अंकीय संख्या कौन-सी है जो 12 से पूरी कट सकती है?",
-                "options": [
-                  "1002",
-                  "1008",
-                  "1014",
-                  "1020"
-                ],
-                "ans": "1008",
-                "exp": "सही उत्तर: 1008.\n• 12 = 3 × 4, इसलिए संख्या को 3 से भी और 4 से भी कटना चाहिए। 1008: अंक योग = 1+0+0+8 = 9, 9 ÷ 3 कटा; अंतिम दो अंक 08, 8 ÷ 4 कटा। दोनों शर्तें पूरी, इसलिए 1008 ÷ 12 = 84।\n• यह सबसे छोटी क्यों है: 1000 से ऊपर 12 का पहला पूरा गुणज 1008 ही है (1000 = 12×83 + 4, इसलिए अगला गुणज 1000 + 8 = 1008)।\nबाकी विकल्प क्यों गलत हैं:\n• 1002: अंक योग = 3 (3 से कटा), लेकिन अंतिम दो अंक 02, 2 ÷ 4 नहीं कटा — 4 वाली शर्त असफल।\n• 1014: अंक योग = 6 (3 से कटा), लेकिन अंतिम दो अंक 14 ÷ 4 नहीं कटा — 4 वाली शर्त असफल।\n• 1020: यह 12 से कट सकती है (1020 ÷ 12 = 85), लेकिन 1008 से बड़ी है, इसलिए 'सबसे छोटी' नहीं है।"
-              },
-              {
-                "q": "इनमें से कौन-सी संख्या अपरिमेय है?",
-                "options": [
-                  "√9",
-                  "0.333...",
-                  "√2",
-                  "22/7"
-                ],
-                "ans": "√2",
-                "exp": "सही उत्तर: √2.\n• √2 का दशमलव 1.41421356... कभी खत्म नहीं होता और कभी किसी पैटर्न में दोहराता भी नहीं — इसलिए इसको p/q रूप में लिखा ही नहीं जा सकता, इसलिए यह अपरिमेय है।\nबाकी विकल्प क्यों गलत हैं:\n• √9 = 3 — एक पूर्ण वर्ग की मूल पूरी पूर्णांक देती है, और हर पूर्णांक परिमेय होता है (3 = 3/1)।\n• 0.333... = 1/3 — दशमलव दोहरा रहा है, और जो दोहराए उसे p/q में लिख सकते हैं, इसलिए परिमेय है।\n• 22/7 — यह स्वयं p/q रूप में है (22 और 7 पूर्णांक हैं), इसलिए परिमेय है। यह π का सन्निकट मान है, असली π अपरिमेय है।"
-              },
-              {
-                "q": "13 वाली ट्रिक से जांचो — कौन-सी संख्या 13 से पूरी कट सकती है?",
-                "options": [
-                  "6552",
-                  "7845",
-                  "1234",
-                  "5678"
-                ],
-                "ans": "6552",
-                "exp": "सही उत्तर: 6552.\n• ट्रिक: अंतिम अंक × 4 शेष में जोड़ो, बार-बार लगाओ। 6552 → 655 + (2×4) = 663 → 66 + (3×4) = 78 → 78 ÷ 13 = 6 पूरा कटा, इसलिए 6552 भी 13 से कटेगा (6552 ÷ 13 = 504)।\nबाकी विकल्प क्यों गलत हैं:\n• 7845 → 784 + 20 = 804 → 80 + 16 = 96 → 96 ÷ 13 नहीं कटा (13×7 = 91), इसलिए नहीं कटेगा।\n• 1234 → 123 + 16 = 139 → 13 + 36 = 49 → 49 ÷ 13 नहीं कटा।\n• 5678 → 567 + 32 = 599 → 59 + 36 = 95 → 95 ÷ 13 नहीं कटा (13×7 = 91)।"
-              }
-            ]
+            {
+              "q": "कौन सी संख्या 11 से विभाज्य है?",
+              "options": [
+                "2739",
+                "2741",
+                "2751",
+                "2762"
+              ],
+              "ans": "2739",
+              "exp": "सही उत्तर: 2739.\n• Step 1: Alternate sum नियम लगाओ: (9 + 7) − (3 + 2) = 16 − 5 = 11।\n• Step 2: अंतर 11 है, जो 11 का गुणज है — इसलिए 2739, 11 से विभाज्य है।\n• Step 3: जाँच: 2739 ÷ 11 = 249, पूरा भाग गया।\nबाकी 3 विकल्प क्यों गलत हैं:\n• 2741: alternate अंतर = (1+7)−(4+2) = 8−2 = 6, न 0 है न 11 का गुणज।\n• 2751: alternate अंतर = (1+7)−(5+2) = 8−7 = 1, विभाज्य नहीं।\n• 2762: alternate अंतर = (2+7)−(6+2) = 9−8 = 1, विभाज्य नहीं।"
+            },
+            {
+              "q": "संख्या 1 के बारे में कौन सा कथन सही है?",
+              "options": [
+                "1 एक अभाज्य संख्या है",
+                "1 एक भाज्य संख्या है",
+                "1 न अभाज्य है न भाज्य",
+                "1 सबसे छोटी सम अभाज्य संख्या है"
+              ],
+              "ans": "1 न अभाज्य है न भाज्य",
+              "exp": "सही उत्तर: 1 न अभाज्य है न भाज्य.\n• Step 1: अभाज्य के लिए ठीक दो गुणनखंड चाहिए (1 और खुद)। 1 के लिए दोनों एक ही हैं — सिर्फ गुणनखंड 1।\n• Step 2: भाज्य के लिए 1 और खुद के अलावा एक और गुणनखंड चाहिए। 1 में ऐसा कोई गुणनखंड नहीं है।\n• Step 3: इसलिए 1 दोनों श्रेणियों से बाहर है।\nबाकी 3 विकल्प क्यों गलत हैं:\n• 1 एक अभाज्य संख्या है: गलत, क्योंकि अभाज्य को दो अलग गुणनखंड चाहिए होते हैं।\n• 1 एक भाज्य संख्या है: गलत, क्योंकि भाज्य के पास 1 और खुद के अलावा गुणनखंड होना चाहिए।\n• 1 सबसे छोटी सम अभाज्य संख्या है: गलत, क्योंकि 1 सम भी नहीं है (सम मतलब 2 से पूरा बँटना, और 1 ÷ 2 पूरा नहीं जाता) और अभाज्य भी नहीं है।"
+            },
+            {
+              "q": "इनमें से कौन सी संख्या अपरिमेय है?",
+              "options": [
+                "√9",
+                "22/7",
+                "√5",
+                "0.5"
+              ],
+              "ans": "√5",
+              "exp": "सही उत्तर: √5.\n• Step 1: अपरिमेय मतलब जो p/q के रूप में न लिखा जा सके और जिसका दशमलव कभी खत्म न हो।\n• Step 2: √5 = 2.2360679... दशमलव बिना रुके चलता है और दोहराता नहीं — इसलिए अपरिमेय है।\n• Step 3: बाकी तीनों को भिन्न बना सकते हैं, इसलिए वे परिमेय हैं।\nबाकी 3 विकल्प क्यों गलत हैं:\n• √9: √9 = 3 एक पूरी संख्या है, 3/1 लिखा जा सकता है — परिमेय है।\n• 22/7: पहले से ही p/q के रूप में है, q = 7 ≠ 0 — परिमेय है (यह pi का approx है, pi खुद अपरिमेय है लेकिन 22/7 सिर्फ एक भिन्न है)।\n• 0.5: 0.5 = 1/2 लिखा जा सकता है, समाप्त होने वाला दशमलव है — परिमेय है।"
+            }
+          ]
+        },
+        {
+          "tierName": "Part 2: VBODMAS Priority Order, Bracket Opening & 'Of' vs 'Multiply' Trap",
+          "lesson": {
+            "concept": "पिछले Part में तुमने संख्याओं की पहचान सीखी। अब सवाल होगा: उन संख्याओं पर operations किस क्रम में लगाएँ? यदि क्रम गलत हुआ, तो उत्तर भी गलत होगा — चाहे गणना कितनी ही साफ क्यों न हो। VBODMAS इसी क्रम का नाम है। VBODMAS का मतलब है: पहले Vinculum (रेखा कोष्ठक), फिर Brackets, फिर Of, फिर Division, फिर Multiplication, फिर Addition, और सबसे अंत में Subtraction। इसीलिए इसे VBODMAS कहते हैं — हर अक्षर एक step है, और steps हमेशा इसी क्रम में लेने हैं।\n\nV — Vinculum (रेखा कोष्ठक): यह एक रेखा होती है जो कुछ संख्याओं के ऊपर खींची होती है, जैसे 12 ÷ 3 + 6 के ऊपर रेखा। इसका सरल मतलब है — रेखा के नीचे वाला हिस्सा एक bracket की तरह है, और उसे सबसे पहले solve करना है। यदि रेखा के अंदर division और addition दोनों हों, तो पहले रेखा के अंदर VBODMAS का छोटा क्रम लगेगा, फिर बाकी expression हल होगा।\n\nB — Brackets: bracket के तीन प्रकार होते हैं और उन्हें एक निश्चित क्रम में खोलना पड़ता है। सबसे पहले छोटा Bracket ( ) — गोल bracket, उसके बाद मझला Bracket { } — curly bracket, और सबसे अंत में बड़ा Bracket [ ] — square bracket। मतलब क्रम है: ( ) → { } → [ ]। यदि किसी expression में तीनों brackets एक साथ हों, तो सबसे अंदर वाला ( ) पहले खुलेगा, फिर { } वाला हिस्सा सरल बनेगा, और अंत में [ ] के अंदर का पूरा हिस्सा solve होगा। इसीलिए bracket को हमेशा अंदर से बाहर खोला जाता है — बाहर का हिस्सा तब तक solve नहीं होता जब तक अंदर का हिस्सा एक संख्या न बन जाए।\n\nBracket खोलने का सबसे महत्वपूर्ण नियम: यदि bracket के बाहर Minus (-) चिह्न हो, तो bracket खोलने पर अंदर के सारे चिह्न बदल जाते हैं। ध्यान से समझो क्यों बदलते हैं। Minus का मतलब है \"घटाओ\" — bracket के अंदर जो भी है, उसे पूरा घटा देना है। यदि अंदर plus है, तो घटा देने पर वह minus बन जाएगा; यदि अंदर minus है, तो minus घटा देने पर वह plus बन जाएगा। यानी minus bracket खोलते ही हर चिह्न उल्टा हो जाता है। इसे 4 उदाहरण एक-एक करके देखो।\n\nउदाहरण 1: 30 − (12 − 4)। पहले सीधा हल करो: अंदर 12 − 4 = 8, फिर 30 − 8 = 22। अब bracket खोलकर देखो: बाहर minus है, इसलिए अंदर के सारे चिह्न बदलेंगे — 30 − 12 + 4 = 22। दोनों तरीके एक ही उत्तर देते हैं, 22।\n\nउदाहरण 2: 50 − (20 + 5 − 3)। सीधा हल: अंदर 20 + 5 − 3 = 22, फिर 50 − 22 = 28। Bracket खोलो: 50 − 20 − 5 + 3 = 28। देखो — plus (20) minus बना, minus (5) plus बना, और अंतिम minus (3) भी plus बन गया क्योंकि बाहर वाला minus पूरी bracket पर लगता है।\n\nउदाहरण 3: 100 − [40 − (15 − 5)] — nested bracket का उदाहरण। सबसे अंदर (15 − 5) = 10, फिर { } वाला हिस्सा: 40 − 10 = 30, फिर 100 − 30 = 70। अब चिह्न बदलकर देखो: 100 − 40 + 15 − 5 = 70। यहाँ भी वही नियम चला — हर minus bracket के अंदर के चिह्न उल्टा करता गया।\n\nउदाहरण 4: 45 − (10 − (3 + 2))। पहले सबसे अंदर: 3 + 2 = 5। फिर 10 − 5 = 5। फिर 45 − 5 = 40। Bracket खोलकर जाँच करो: बाहर वाला minus पहले 10 का चिह्न बदलेगा (− 10) और अंदर वाला minus (3 + 2) का चिह्न बदलेगा (+ (3 + 2)) — यानी 45 − 10 + (3 + 2) = 45 − 10 + 5 = 40। लेकिन nested brackets में चिह्न बदलने की जल्दी मत करो — हमेशा अंदर से बाहर आना सबसे सुरक्षित तरीका है।\n\nO — Of (का): \"of\" का मतलब होता है गुणा (multiplication), लेकिन VBODMAS में इसकी priority Division से भी ज़्यादा है। यही वह बिंदु है जहाँ सबसे ज़्यादा विद्यार्थी फँसते हैं। जब expression में \"of\" आए, तो उसे Division और Multiplication दोनों से पहले solve करना है।\n\nअब सबसे बड़ा Exam Trap समझो: 36 ÷ 6 of 2 और 36 ÷ 6 × 2 — देखने में दोनों एक जैसे लगते हैं, लेकिन इनके उत्तर ज़मीन-आसमान का फर्क रखते हैं: पहले का उत्तर 3 है और दूसरे का 12।\n\nपहले वाला हल करो: 36 ÷ 6 of 2। VBODMAS के हिसाब से \"of\" Division से पहले आता है। Step 1: 6 of 2 = 6 × 2 = 12। Step 2: अब expression बचा 36 ÷ 12। Step 3: 36 ÷ 12 = 3। उत्तर 3 आया क्योंकि \"of\" ने पहले 6 और 2 को जोड़ दिया (गुणा किया), और फिर 36 को बड़े संख्या 12 से भाग दिया गया, इसलिए भागफल छोटा आया।\n\nदूसरा वाला हल करो: 36 ÷ 6 × 2। इसमें \"of\" है ही नहीं, सिर्फ Division और Multiplication हैं। Division और Multiplication VBODMAS में एक ही स्तर पर हैं, और एक ही स्तर पर हमेशा बाएँ (left) से दाएँ (right) चलते हैं। Step 1: बाएँ से शुरू करो — 36 ÷ 6 = 6। Step 2: अब बचा 6 × 2 = 12। उत्तर 12 आया क्योंकि यहाँ पहले भाग हुआ, फिर गुणा हुआ — क्रम पहले वाले के मुकाबले उल्टा हो गया।\n\nफर्क की वजह एक पंक्ति में समझो: \"of\" एक खास गुणा है जिसे Division से पहले करना पड़ता है, इसलिए पहले वाले में 6 और 2 पहले जुड़े; जबकि साधारण गुणा (×) Division के साथ left-to-right होता है, इसलिए दूसरे वाले में 36 पहले 6 से बँटा, फिर 2 से गुणा हुआ। परीक्षा में यही फर्क सबसे ज़्यादा भूलता है — जहाँ \"of\" दिखे, वहाँ तुरंत पहले \"of\" का गुणा करो, चाहे उसके पीछे division क्यों न हो।\n\nD — Division (÷): भाग का मतलब होता है बाँटना या हिस्सा करना। VBODMAS में Division, Multiplication से पहले नहीं आता — दोनों एक ही स्तर पर हैं। नियम यह है: D और M एक साथ आएँ तो बाएँ से दाएँ हल करो। जैसे 48 ÷ 6 × 2 में पहले 48 ÷ 6 = 8, फिर 8 × 2 = 16। यदि पहले गुणा करते तो उत्तर 48 ÷ 12 = 4 गलत आता।\n\nM — Multiplication (×): गुणा का मतलब है जोड़ का छोटा रूप — एक ही संख्या को बार-बार जोड़ना। Division के साथ इसका स्तर बराबर है, इसलिए left-to-right नियम लगता है। लेकिन ध्यान रखो: \"of\" वाला गुणा हमेशा इससे पहले होता है, क्योंकि O, D और M से ऊपर है।\n\nA — Addition (+): जोड़ सबसे आसान operation है, लेकिन VBODMAS में इसकी priority बहुत नीचे है — Division, Multiplication और Of के बाद ही जोड़ होता है। जैसे 5 + 3 × 2 में पहले 3 × 2 = 6, फिर 5 + 6 = 11 — (5+3)×2 = 16 गलत होगा।\n\nS — Subtraction (−): घटाओ, जोड़ के साथ एक ही स्तर पर है। Addition और Subtraction दोनों अंत में आते हैं, और एक साथ आने पर बाएँ से दाएँ हल होते हैं। जैसे 20 − 5 + 3 में पहले 20 − 5 = 15, फिर 15 + 3 = 18।\n\nपूरा क्रम एक साथ याद कर लो: Vinculum (रेखा) → Brackets ( ) फिर { } फिर [ ] → Of → Division और Multiplication (left to right) → Addition और Subtraction (left to right)। यदि यह क्रम पक्का हो गया, तो कोई भी बड़ा expression डरावना नहीं लगेगा — तुम step by step छोटा करते जाओगे और अंत में एक सरल संख्या बच जाएगी।",
+            "formula": "• VBODMAS क्रम: Vinculum (रेखा) > Brackets ( ) > { } > [ ] > Of > Division = Multiplication (left to right) > Addition = Subtraction (left to right)।\n• Vinculum नियम: ऊपर खींची रेखा के नीचे वाला हिस्सा bracket की तरह होता है — उसे सबसे पहले solve करो। आम गलती: रेखा को ignore करके सीधे आगे बढ़ जाना।\n• Bracket क्रम: पहले ( ), फिर { }, फिर [ ]। आम गलती: [ ] पहले खोल देना, जबकि अंदर ( ) अभी बाकी है।\n• Minus bracket नियम: bracket के बाहर minus हो तो खोलने पर अंदर के सारे चिह्न बदल जाते हैं। उदाहरण: 50 − (20 + 5) = 50 − 20 − 5 = 25।\n• ⚠️ EXAM TRAP — 'Of' vs '×': 36 ÷ 6 of 2 = 3 (पहले 6 of 2 = 12, फिर 36 ÷ 12 = 3) लेकिन 36 ÷ 6 × 2 = 12 (left to right: 36 ÷ 6 = 6, फिर 6 × 2 = 12)। 'Of' Division से भी पहले होता है।\n• ÷ और × एक ही स्तर पर हैं: हमेशा बाएँ से दाएँ। आम गलती: हमेशा पहले गुणा करना। उदाहरण: 48 ÷ 6 × 2 = 16, 4 नहीं।\n• + और − एक ही स्तर पर हैं: हमेशा बाएँ से दाएँ, और D/M के बाद ही आते हैं। उदाहरण: 20 − 5 + 3 = 18।\n• Bracket के अंदर भी VBODMAS पूरा लगता है — अंदर 'of' हो तो पहले 'of', अंदर Division हो तो पहले Division। आम गलती: bracket खोलते ही बाहर से गणना शुरू कर देना।\n• ⚠️ EXAM TRAP: 'of' सिर्फ तभी priority लेता है जब word \"of\" साफ लिखा हो; कहीं-कहीं आगे-पीछे संख्याएँ बिना चिह्न के चिपकी होती हैं (जैसे 2(3+4)) — वहाँ भी गुणा ही समझा जाता है, लेकिन क्रम bracket के बाद आता है।\n• आम गलती: बड़ा expression देखकर घबरा जाना। नियम याद रखो — हमेशा सबसे अंदर वाला छोटा हिस्सा पहले solve करो, expression अपने आप छोटा होता जाएगा।",
+            "solvedExample": "PYQ 1 (SSC CGL): 75 − [24 − {36 ÷ (6 of 2)}] का मान निकालो।\n• Step 1: सबसे अंदर ( ) वाला हिस्सा: 6 of 2 = 6 × 2 = 12। (कैसे और क्यों: bracket हमेशा अंदर से बाहर खुलता है, और उसके अंदर 'of' Division से पहले solve होता है।)\n• Step 2: अब { } वाला हिस्सा: 36 ÷ 12 = 3, फिर 24 − 3 = 21। (कैसे और क्यों: अंदर का ( ) अब एक संख्या 12 बन गया है, इसलिए { } के अंदर Division पहले होगा, फिर घटाओ।)\n• Step 3: अब [ ] वाला हिस्सा: 75 − 21 = 54। (कैसे और क्यों: bracket क्रम ( ) → { } → [ ] के बाद बाहर वाला minus अब सीधे 21 पर लगेगा।)\n• उत्तर: 54।\n\nPYQ 2 (RRB NTPC): 90 ÷ (12 ÷ 3 + 6) × 2 का मान निकालो, जहाँ (12 ÷ 3 + 6) के ऊपर vinculum (रेखा) दी गई है।\n• Step 1: Vinculum वाला हिस्सा सबसे पहले: 12 ÷ 3 + 6 में पहले Division 12 ÷ 3 = 4, फिर 4 + 6 = 10। (कैसे और क्यों: रेखा के नीचे वाला हिस्सा bracket जैसा है, और उसके अंदर भी VBODMAS लगता है — Division, Addition से पहले आता है।)\n• Step 2: अब expression बना: 90 ÷ 10 × 2। Division और Multiplication एक स्तर पर हैं, बाएँ से दाएँ: 90 ÷ 10 = 9। (कैसे और क्यों: ÷ और × एक ही स्तर के हैं, इसलिए left-to-right नियम लगेगा, पहले गुणा नहीं होगा।)\n• Step 3: 9 × 2 = 18। (कैसे और क्यों: vinculum solve होने के बाद पूरा expression एक सरल ÷-× जोड़ी बन गया है, जिसका उत्तर 18 है।)\n• उत्तर: 18।\n\nPYQ 3 (SSC CHSL): 27 ÷ 9 of 3 × 2 + 4 का मान निकालो।\n• Step 1: सबसे पहले 'of': 9 of 3 = 9 × 3 = 27। (कैसे और क्यों: 'of' Division से भी पहले solve होता है — यही इस PYQ का core trap है।)\n• Step 2: अब expression बना 27 ÷ 27 × 2 + 4। पहले Division-Multiplication left to right: 27 ÷ 27 = 1, फिर 1 × 2 = 2। (कैसे और क्यों: 'of' खत्म होने के बाद ÷ और × एक ही स्तर पर रह जाते हैं, इसलिए बाएँ से दाएँ चलते हैं।)\n• Step 3: अंत में जोड़: 2 + 4 = 6। (कैसे और क्यों: Addition सबसे अंत में आता है, इसलिए यह step सबसे बाद में होगा।)\n• उत्तर: 6। (ध्यान दो: यदि 'of' को × समझकर left-to-right करते, तो 27 ÷ 9 = 3, 3 × 3 = 9, 9 × 2 = 18, +4 = 22 गलत उत्तर आता।)",
+            "trap": "⚠️ 'Of' Division से भी पहले होता है: 36 ÷ 6 of 2 = 3, लेकिन 36 ÷ 6 × 2 = 12 — दोनों को एक मत समझो।\n⚠️ Bracket के बाहर minus हो तो अंदर के सारे चिह्न बदल जाते हैं — nested bracket में हमेशा अंदर से बाहर आओ।\n⚠️ ÷ और × एक ही स्तर पर हैं (left-to-right), और +/− भी एक ही स्तर पर हैं — हमेशा पहले गुणा करना सबसे आम गलती है।"
           },
-          {
-            "tierName": "Part 2: VBODMAS Priority Order, Bracket Opening & 'Of' vs 'Multiply' Trap",
-            "lesson": {
-              "concept": "VBODMAS का मतलब केवल \"BODMAS याद करना\" नहीं है — इसका मतलब है पहले V, फिर B, फिर O, फिर D/M, फिर A/S। इसी क्रम से हर चरण हल होता है, कोई शॉर्टकट क्रम नहीं बदल सकता।\nV = Vinculum, मतलब संख्या के ऊपर लगी हुई सीधी रेखा (bar)। उदाहरण: 8 - 3̄ में 3 के ऊपर रेखा है, इसे bar कहते हैं।\nBar सबसे पहले हल होती है — bracket से भी पहले, क्योंकि bar स्वयं एक छोटा bracket जैसा काम करती है।\nBar के बाहर वाला ऋण चिह्न bar के अंदर नहीं घुसता। 18 - (8 - 3̄): पहले bar = 8 - 3 = 5, फिर (18 - 5) = 13। बाहर का ऋण अंदर जाकर +3 नहीं बनेगा।\n\nB = Brackets: ( ), { }, [ ]। खुलने का क्रम हमेशा छोटे से बड़े की ओर होता है — पहले ( ), फिर { }, फिर [ ]। इससे उल्टा कभी नहीं होता।\nएक bracket के अंदर दूसरा bracket हो तो सबसे अंदर वाला पहले खुलता है — बिल्कुल प्याज की परतों की तरह, अंदर से बाहर की ओर खुलता है।\nऋण चिह्न bracket के बाहर हो तो bracket खोलने पर अंदर के सारे चिह्न पलट जाते हैं: -(a - b) = -a + b। धन चिह्न के बाहर हो तो कोई परिवर्तन नहीं होता।\nबिना चिह्न के bracket के आगे संख्या हो, जैसे 3(2+1), तो उसका मतलब है 3 × (2+1) = 9। Bracket स्वयं एक गुणा छिपाए होता है।\n\nO = Of, मतलब हिंदी में \"का\"। जैसे \"4 का 2\" मतलब 4 × 2 = 8। लेकिन Of केवल एक साधारण गुणा नहीं है — Of, भाग (÷) से भी पहले हल होता है, और यह VBODMAS का सबसे बड़ा ट्रैप है।\nउदाहरण ट्रैप: 36 ÷ 6 of 3। यदि तुम पहले 36 ÷ 6 = 6 करोगे तो उत्तर 18 आएगा — यह गलत है। सही तरीका: पहले 6 of 3 = 18, फिर 36 ÷ 18 = 2।\nप्रतिशत वाले सवालों में \"15% of 240\" में भी यही Of लगता है: 15/100 × 240 = 36।\n\nD = भाग (÷) और M = गुणा (×): ये दोनों एक ही स्तर पर हैं। इनका क्रम बाएँ से दाएँ होता है — जहाँ पहले operator दिखे, वही पहले हल होगा।\nइसका मतलब यह नहीं कि पूरे सवाल में सारी भाग पहले और सारी गुणा बाद में होंगी। 48 ÷ 8 × 3 में बाएँ से चलो: 48 ÷ 8 = 6, फिर 6 × 3 = 18।\nA = जोड़ (+) और S = घटाव (-): ये भी एक ही स्तर पर हैं, बाएँ से दाएँ चलते हैं, लेकिन गुणा/भाग के बाद ही आते हैं।\nपूरा VBODMAS क्रम एक पंक्ति में: V (bar) → B (bracket) → O (Of) → D/M (left-right) → A/S (left-right)।\n\nभिन्न रेखा (ऊपर-नीचे वाली रेखा) भी एक bracket की तरह काम करती है: पहले अंश (ऊपर वाला हिस्सा) और हर (नीचे वाला हिस्सा) अलग-अलग हल करो, फिर अंत में भाग करो।\nजैसे (18 + 6) ÷ (4 - 1): ऊपर 24, नीचे 3, उत्तर 8। भिन्न हो या न हो, ऊपर और नीचे वाले हिस्से पहले खत्म होते हैं।\nऋणात्मक संख्याओं के चिह्न याद रखो: (+) × (+) = +, (-) × (-) = +, (+) × (-) = -, (-) × (+) = -। दो ऋण मिलकर धन बन जाते हैं।\nदशमलव संख्याओं पर भी VBODMAS बिल्कुल वैसा ही लगता है — दशमलव होने से क्रम बिल्कुल नहीं बदलता।\nसबसे सुरक्षित परीक्षा रणनीति: पहले bar, फिर सबसे अंदर वाला bracket, फिर बाहर की ओर brackets, फिर Of, फिर ÷× left-right, और अंत में जोड़-घटाव बाएँ से दाएँ।\nहर चरण के बाद नई संख्या लिखो और पुरानी पर काट लगाओ — लंबी गणना में पुरानी संख्या दोबारा गिन लेना सबसे आम गलती है।\nगति की ट्रिक: सवाल को पहले स्कैन करके देखो कि bar या Of है या नहीं — यदि है तो वही पहला चरण होगा, और वही चरण सबसे अधिक विद्यार्थी चूकते हैं।\nअंतिम स्वर्ण नियम: हर bracket खुलने पर संख्या छोटी होनी चाहिए। यदि bracket खोलने के बाद संख्या बढ़ रही है, तो कहीं चिह्न वाली गलती हुई है — वहीं रुककर जांचो।",
-              "formula": "• VBODMAS क्रम: V (Bar) > B (Bracket ()→{}→[]) > O (Of = का) > D/M (÷, × बाएँ से दाएँ) > A/S (+, - बाएँ से दाएँ)।\n• Bar नियम: संख्या के ऊपर वाली रेखा सबसे पहले हल होती है; बाहर का ऋण अंदर नहीं जाता। 18-(8-3̄): bar = 5 → 18-5 = 13।\n• Bracket क्रम: पहले ( ), फिर { }, फिर [ ]; सबसे अंदर वाला bracket हमेशा पहले खुलता है।\n• ऋण-bracket नियम: -(a-b) = -a+b (अंदर के चिह्न पलट जाते हैं); +(a-b) = a-b (कोई परिवर्तन नहीं)।\n• ⚠️ परीक्षा ट्रैप (Of वाला): 36÷6 of 3 = 36÷18 = 2। पहले 36÷6 करना सबसे बड़ा ट्रैप है — Of, भाग से पहले आता है।\n• D/M समान स्तर: 48÷8×3 = 6×3 = 18 (बाएँ से दाएँ)। \"सारी ÷ पहले, सारी × बाद में\" वाला मिथ्या गलत है।\n• A/S समान स्तर: जोड़-घटाव, ÷× के बाद आता है और बाएँ से दाएँ होता है।\n• भिन्न रेखा: पहले अंश हल करो, फिर हर, अंत में भाग करो।\n• बिना चिह्न वाला bracket छिपा गुणा है: 3(2+1) = 3×3 = 9।\n• ⚠️ परीक्षा ट्रैप: bracket खोलते ही अंदर के चिह्न दोबारा जांचो; ऋण के बाद bracket आते ही अंदर के -, + पलट जाएंगे।",
-              "solvedExample": "उदाहरण 1: 36 ÷ 6 of 3 + [15 - (8 - 3)] का मान निकालो।\n• चरण 1 (Bracket): पहले (8 - 3) = 5। (कैसे और क्यों: सबसे अंदर वाला bracket सबसे पहले खुलता है, इसलिए पहले छोटा bracket हल हुआ।)\n• चरण 2 (Bracket): [15 - 5] = 10। (कैसे और क्यों: अंदर वाला bracket खत्म होते ही बाहर वाला बड़ा bracket खुलता है।)\n• चरण 3 (Of): 6 of 3 = 6 × 3 = 18। (कैसे और क्यों: Of का मतलब गुणा है, और Of भाग से पहले हल होता है — इसलिए 36 ÷ 6 पहले नहीं किया।)\n• चरण 4 (भाग): 36 ÷ 18 = 2। (कैसे और क्यों: Of वाला हिस्सा 18 बन गया, अब भाग की बारी आई।)\n• चरण 5 (जोड़): 2 + 10 = 12। उत्तर: 12। (कैसे और क्यों: जोड़-घटाव VBODMAS में सबसे अंत में आता है।)\n\nउदाहरण 2: 25 - [16 - {14 - (18 - 8 - 3̄)}] का मान निकालो। Bar वाला सवाल है।\n• चरण 1 (Bar): 8 - 3̄ पहले हल होगा, bar के अंदर 8 - 3 = 5। (कैसे और क्यों: VBODMAS में V सबसे पहले आता है, bar bracket से भी पहले हल होती है।)\n• चरण 2 (छोटा Bracket): (18 - 5) = 13। (कैसे और क्यों: bar खत्म होते ही उसके बाहर वाला ( ) bracket खुलता है; बाहर का ऋण अंदर नहीं गया।)\n• चरण 3 (मँझला Bracket): {14 - 13} = 1। (कैसे और क्यों: ( ) के बाद {} खुलने की बारी आती है।)\n• चरण 4 (बड़ा Bracket): [16 - 1] = 15। (कैसे और क्यों: {} खत्म होते ही सबसे बाहर वाला [ ] bracket बचता है।)\n• चरण 5 (घटाव): 25 - 15 = 10। उत्तर: 10। (कैसे और क्यों: सारे brackets खत्म, अब अंतिम घटाव बचा है।)\n\nउदाहरण 3: 72 ÷ [12 - {18 ÷ 3 of 2 + (7 - 4)}] का मान निकालो।\n• चरण 1 (छोटा Bracket): (7 - 4) = 3। (कैसे और क्यों: सबसे अंदर वाला ( ) bracket सबसे पहले खुलता है।)\n• चरण 2 (Of): 3 of 2 = 3 × 2 = 6। (कैसे और क्यों: Of, भाग से पहले हल होता है, इसलिए 18 ÷ 3 पहले नहीं किया।)\n• चरण 3 (भाग): 18 ÷ 6 = 3। (कैसे और क्यों: Of वाला हिस्सा 6 बन गया, अब भाग लग सकता है।)\n• चरण 4 (मँझला Bracket): {3 + 3} = 6। (कैसे और क्यों: {} के अंदर भाग और छोटा bracket दोनों खत्म हो चुके हैं, अब उनका योग होगा।)\n• चरण 5 (बड़ा Bracket): [12 - 6] = 6। (कैसे और क्यों: {} खत्म होते ही [ ] खुलता है।)\n• चरण 6 (भाग): 72 ÷ 6 = 12। उत्तर: 12। (कैसे और क्यों: सारे brackets खत्म, अंत में भाग बचा है।)",
-              "trap": "⚠️ Of वाला ट्रैप सबसे बड़ा है: 36÷6 of 3 में पहले 36÷6 मत करना, पहले 6 of 3 = 18 करो।\n⚠️ Bar के बाहर का ऋण अंदर नहीं जाता — 18-(8-3̄) में बाहर का ऋण +3 नहीं बनेगा।\n⚠️ ÷ और × एक ही स्तर पर हैं: बाएँ से दाएँ चलो, \"सारी ÷ पहले\" वाला मिथ्या परीक्षा में गलत उत्तर देता है।"
+          "practice": [
+            {
+              "q": "36 ÷ 6 of 2 का मान क्या है?",
+              "options": [
+                "3",
+                "12",
+                "24",
+                "18"
+              ],
+              "ans": "3",
+              "exp": "सही उत्तर: 3.\n• Step 1: 'of' Division से पहले solve होता है: 6 of 2 = 6 × 2 = 12।\n• Step 2: अब expression बचा 36 ÷ 12 = 3।\n• Step 3: इसलिए उत्तर 3 है।\nबाकी 3 विकल्प क्यों गलत हैं:\n• 12: यह 'of' को आम × समझकर left-to-right करने का उत्तर है: 36 ÷ 6 = 6, फिर 6 × 2 = 12।\n• 24: यह तब आता है जब 6 of 2 = 12 के बाद Division की जगह घटाओ कर दिया जाए: 36 − 12 = 24।\n• 18: यह तब आता है जब 6 को ignore करके सिर्फ 36 ÷ 2 = 18 कर दिया जाए।"
             },
-            "practice": [
-              {
-                "q": "24 ÷ 4 of 2 + 7 का मान क्या होगा?",
-                "options": [
-                  "19",
-                  "10",
-                  "3",
-                  "12"
-                ],
-                "ans": "10",
-                "exp": "सही उत्तर: 10.\n• चरण 1 (Of सबसे पहले): 4 of 2 = 4 × 2 = 8।\n• चरण 2 (भाग): 24 ÷ 8 = 3।\n• चरण 3 (जोड़): 3 + 7 = 10।\nबाकी विकल्प क्यों गलत हैं:\n• 19: यह तब आता है जब पहले 24 ÷ 4 = 6 करके left-to-right 6 × 2 = 12, फिर 12 + 7 = 19 करते हैं — Of वाला ट्रैप, परीक्षा इसी को रखती है।\n• 3: यह चरण 2 तक का उत्तर है; अंतिम +7 भूल गए तो 3 आएगा।\n• 12: 24 ÷ 4 = 6 × 2 = 12 — Of को साधारण गुणा समझकर left-to-right चलने और फिर +7 भूलने से आता है।"
-              },
-              {
-                "q": "40 - [20 - {12 - (6 - 2)}] का मान निकालें:",
-                "options": [
-                  "28",
-                  "12",
-                  "32",
-                  "24"
-                ],
-                "ans": "28",
-                "exp": "सही उत्तर: 28.\n• चरण 1: (6 - 2) = 4।\n• चरण 2: {12 - 4} = 8।\n• चरण 3: [20 - 8] = 12।\n• चरण 4: 40 - 12 = 28।\nबाकी विकल्प क्यों गलत हैं:\n• 12: यह चरण 3 का बीच वाला उत्तर है — सबसे बाहर का 40 - ... करना भूल गए तो 12 आएगा।\n• 32: सबसे बाहर वाला [ ] bracket छोड़कर सीधा 40 - 8 करने से आता है।\n• 24: यदि (6 - 2) की जगह 6 + 2 = 8 लिया जाए तो: {12 - 8} = 4, [20 - 4] = 16, 40 - 16 = 24 आता है — अंदर वाले घटाव को जोड़ पढ़ने वाली गलती।"
-              },
-              {
-                "q": "30 - [18 - {12 - (9 - 4 - 1̄)}] का मान क्या होगा?",
-                "options": [
-                  "18",
-                  "12",
-                  "24",
-                  "6"
-                ],
-                "ans": "18",
-                "exp": "सही उत्तर: 18.\n• चरण 1 (Bar): 4 - 1̄ = 4 - 1 = 3।\n• चरण 2 (छोटा Bracket): (9 - 3) = 6।\n• चरण 3 (मँझला Bracket): {12 - 6} = 6।\n• चरण 4 (बड़ा Bracket): [18 - 6] = 12।\n• चरण 5 (घटाव): 30 - 12 = 18।\nबाकी विकल्प क्यों गलत हैं:\n• 12: यह चरण 4 का बीच वाला उत्तर है — सबसे बाहर का 30 - ... भूल गए तो 12 आएगा।\n• 24: सबसे बाहर वाला [18 - ...] bracket छोड़कर सीधा 30 - 6 करने से आता है।\n• 6: {12 - 6} = 6 पर रुक गए, या [18 - 12] = 6 लिया — दोनों ही अधूरी गणना हैं, अंतिम चरण बाकी रह गया।"
-              },
-              {
-                "q": "15 - (8 - 3) + 2 × 4 का मान निकालें:",
-                "options": [
-                  "18",
-                  "12",
-                  "10",
-                  "28"
-                ],
-                "ans": "18",
-                "exp": "सही उत्तर: 18.\n• चरण 1 (Bracket): (8 - 3) = 5।\n• चरण 2 (गुणा): 2 × 4 = 8।\n• चरण 3 (बाएँ से दाएँ जोड़-घटाव): 15 - 5 = 10, फिर 10 + 8 = 18।\nबाकी विकल्प क्यों गलत हैं:\n• 12: यदि bracket के बाद ऋण अंदर घुसाकर 15 - 8 - 3 + 8 = 12 करते हैं तो यही आता है — ऋण-bracket चिह्न वाली गलती।\n• 10: केवल bracket हल करके रुक गए (15 - 5 = 10), अंतिम + 2 × 4 भूल गए।\n• 28: बाहर वाले ऋण को धन पढ़ लिया तो 15 + 5 + 8 = 28 आता है।"
-              },
-              {
-                "q": "(18 + 6) ÷ (4 - 1) × 2 + 9 ÷ 3 of 3 का मान क्या होगा?",
-                "options": [
-                  "17",
-                  "25",
-                  "19",
-                  "11"
-                ],
-                "ans": "17",
-                "exp": "सही उत्तर: 17.\n• चरण 1 (Brackets): (18 + 6) = 24 और (4 - 1) = 3।\n• चरण 2 (भाग-गुणा left-right): 24 ÷ 3 = 8, फिर 8 × 2 = 16।\n• चरण 3 (Of सबसे पहले): 3 of 3 = 9।\n• चरण 4 (भाग): 9 ÷ 9 = 1।\n• चरण 5 (जोड़): 16 + 1 = 17।\nबाकी विकल्प क्यों गलत हैं:\n• 25: यदि 9 ÷ 3 of 3 को left-to-right किया: 9 ÷ 3 = 3 × 3 = 9, फिर 16 + 9 = 25 — Of वाला क्लासिक ट्रैप।\n• 19: Of भूलकर केवल 9 ÷ 3 = 3 लिया, फिर 16 + 3 = 19 आया।\n• 11: यदि बीच में 8 × 2 की जगह 8 + 2 = 10 लिया (गुणा भूले), फिर 10 + 1 = 11 आता है।"
-              }
-            ]
+            {
+              "q": "80 − [35 − (12 − 4)] का मान क्या है?",
+              "options": [
+                "53",
+                "57",
+                "61",
+                "37"
+              ],
+              "ans": "53",
+              "exp": "सही उत्तर: 53.\n• Step 1: सबसे अंदर (12 − 4) = 8।\n• Step 2: अब [ ] के अंदर: 35 − 8 = 27। (Bracket क्रम: ( ) पहले, फिर { } / [ ]।)\n• Step 3: अंत में 80 − 27 = 53।\nबाकी 3 विकल्प क्यों गलत हैं:\n• 57: यह तब आता है जब (12 − 4) में से 4 भूल जाएँ: 80 − 35 + 12 = 57।\n• 61: यह तब आता है जब अंदर घटाओ की जगह जोड़ कर दें: (12 + 4) = 16, 35 − 16 = 19, 80 − 19 = 61।\n• 37: यह तब आता है जब बाहर वाला minus bracket खोलते वक्त अंदर के चिह्न न बदलें: 80 − 35 − 8 = 37।"
+            },
+            {
+              "q": "50 ÷ 5 of 2 + 3 × 4 का मान क्या है?",
+              "options": [
+                "17",
+                "32",
+                "22",
+                "12"
+              ],
+              "ans": "17",
+              "exp": "सही उत्तर: 17.\n• Step 1: 'of' पहले: 5 of 2 = 10।\n• Step 2: अब 50 ÷ 10 = 5, और 3 × 4 = 12 (Division और Multiplication एक स्तर पर, left to right)।\n• Step 3: अंत में जोड़: 5 + 12 = 17।\nबाकी 3 विकल्प क्यों गलत हैं:\n• 32: यह तब आता है जब 'of' को आम × समझकर left-to-right करें: 50 ÷ 5 = 10, 10 × 2 = 20, फिर 20 + 12 = 32।\n• 22: यह तब आता है जब 'of' वाला हिस्सा ही भूल जाएँ: 50 ÷ 5 = 10, फिर 10 + 12 = 22।\n• 12: यह सिर्फ 3 × 4 का हिस्सा है — पहला हिस्सा 50 ÷ 5 of 2 = 5 जोड़ना भूल गए।"
+            },
+            {
+              "q": "36 ÷ (6 ÷ 2 + 3) × 3 का मान क्या है, जहाँ (6 ÷ 2 + 3) पर vinculum है?",
+              "options": [
+                "18",
+                "2",
+                "6",
+                "54"
+              ],
+              "ans": "18",
+              "exp": "सही उत्तर: 18.\n• Step 1: Vinculum वाला हिस्सा पहले: 6 ÷ 2 + 3 में पहले Division 6 ÷ 2 = 3, फिर 3 + 3 = 6।\n• Step 2: अब expression बना 36 ÷ 6 × 3। ÷ और × एक स्तर पर, left to right: 36 ÷ 6 = 6।\n• Step 3: 6 × 3 = 18।\nबाकी 3 विकल्प क्यों गलत हैं:\n• 6: यह सिर्फ Step 2 का बीच वाला उत्तर है (36 ÷ 6 = 6) — अंतिम × 3 लगाना भूल गए।\n• 2: यह तब आता है जब अंतिम × 3 को गलती से ÷ 3 समझ लिया जाए: 36 ÷ 6 = 6, फिर 6 ÷ 3 = 2।\n• 54: यह तब आता है जब vinculum के अंदर सिर्फ 2 को लिया जाए: 36 ÷ 2 × 3 = 18 × 3 = 54 — पूरा vinculum हिस्सा (6÷2+3 = 6) नहीं निकाला।"
+            },
+            {
+              "q": "100 − (40 − (15 − 5)) का मान क्या है?",
+              "options": [
+                "70",
+                "75",
+                "60",
+                "85"
+              ],
+              "ans": "70",
+              "exp": "सही उत्तर: 70.\n• Step 1: सबसे अंदर (15 − 5) = 10।\n• Step 2: अब (40 − 10) = 30।\n• Step 3: अंत में 100 − 30 = 70। (Sign-flip जाँच: 100 − 40 + 15 − 5 = 70, दोनों तरीके एक उत्तर देते हैं।)\nबाकी 3 विकल्प क्यों गलत हैं:\n• 75: यह तब आता है जब चिह्न बदलते वक्त अंतिम − 5 भूल जाएँ: 100 − 40 + 15 = 75।\n• 60: यह तब आता है जब अंदर वाला पूरा bracket (15 − 5) ही ignore कर दें: 100 − 40 = 60।\n• 85: यह तब आता है जब दोनों अंदर वाले brackets ignore करके सिर्फ 15 घटा दें: 100 − 15 = 85।"
+            }
+          ]
+        }
+      ]
+    },
+    "english": {
+      "title": "Chapter 1: Number System & VBODMAS Simplification",
+      "tiers": [
+        {
+          "tierName": "Part 1: Zero Basics — Number Types & Divisibility Rules",
+          "lesson": {
+            "concept": "The Number System is the language for understanding the world of numbers. In exams the question is often not a direct calculation — first you have to recognise what type of number it is. If you recognise the type, half the question is solved right there. That is why in this Part we will understand every number family one by one, completely from zero, and see their examples line by line.\n\nFirst understand the most basic difference — what is the difference between a Digit and a Number. A digit means the ten symbols from 0 to 9: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. These are the building blocks, like the letters of the alphabet. A number means a value made by joining digits — one number can have one or more digits. Like 7 is both a digit and a number, but 47 is only a number which has two digits (4 and 7). 123 is a number which has three digits. Remember: digits are always only ten in total, but numbers are infinite. In an exam when the question says \"how many digits are there in 47\", the answer will be 2, and when it says \"which number is this\", the answer will be 47.\n\nNatural Numbers — definition: counting numbers that start from 1. How to recognise: can you count it on your fingers? If yes, then it is a natural number. 0 is not included in it, because counting never starts from 0.\nExamples of Natural Numbers:\n1 (the smallest natural number)\n2\n27\n\nWhole Numbers — definition: numbers made by adding 0 to the natural numbers. How to recognise: a natural number or exactly zero. Whole numbers start from 0, so 0 is only a whole number, not a natural number — this is the classic SSC trap.\nExamples of Whole Numbers:\n0 (the smallest whole number)\n1\n45\n\nIntegers — definition: whole values — positive, negative and zero, all together. How to recognise: can the number be written completely without a decimal or a fraction? If yes, then it is an integer. Integers are made of three parts — positive integers, negative integers, and zero stays in the middle.\nExamples of Integers:\n-3\n0\n18\n\nPrime Numbers — definition: a number which can be divided completely only by 1 and by itself, it has exactly two factors (1 and the number itself). How to recognise: try dividing it by 2, 3, 5, 7 — if it never divides completely, then it is prime. A prime number is always greater than 1.\nExamples of Prime Numbers:\n2 (the smallest prime number)\n3\n11\n\nNow one very important point — why is 1 not prime? The definition of prime requires exactly two factors: 1 and the number itself. But for 1 both factors are the same — 1 and 1. So 1 is not prime. And 1 is not composite either, because composite requires at least one more factor (a third factor besides 1 and itself), which 1 simply does not have. So 1 is the only number which is neither prime nor composite — this fact is asked again and again in exams.\n\nList and count of primes: from 1 to 100 there are a total of 25 prime numbers. They are — 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97. Counting them gives 25, so whenever SSC asks \"how many primes are there between 1 and 100\", always write 25. Notice: the smallest even prime number is 2. Even numbers mean those which divide completely by 2 — 4, 6, 8 are all even, but they are not prime because their factors exist besides 1 and themselves. 2 is the only even prime because even while being even it can be divided only by 1 and 2. All other primes are odd.\n\nComposite Numbers — definition: a number (greater than 1) whose factors are at least one more besides 1 and itself — meaning three or more factors. How to recognise: if it divides completely by any small number (2, 3, 5...), then it is composite.\nExamples of Composite Numbers:\n4 (factors: 1, 2, 4)\n6 (factors: 1, 2, 3, 6)\n9 (factors: 1, 3, 9)\n\nCo-Prime Numbers — definition: two numbers which have no common factor besides 1. The HCF between them is always 1. How to recognise: look for a common divisor (2, 3, 5...) of both — if none is found, they are co-prime. It is not necessary that both be prime — like 8 and 15 are both composite but still co-prime.\nExamples of Co-Prime Pairs:\n8 and 15 (HCF = 1)\n4 and 9 (HCF = 1)\n6 and 35 (HCF = 1)\n\nRational Numbers — definition: a number which can be written in the form p/q, where p and q are integers and q is never zero. How to recognise: can the number be written as a fraction? If yes, then it is rational. All integers, all fractions and all terminating decimals are rational.\nExamples of Rational Numbers:\n3/4\n-5 (that is, -5/1)\n0.25 (that is, 1/4)\n\nIrrational Numbers — definition: a number which can never be written in the form p/q and whose decimal goes on forever without repeating. How to recognise: is the number not a perfect square or perfect cube of a whole number? If its decimal value never ends and never repeats, then it is irrational.\nExamples of Irrational Numbers:\n√2 (approximately 1.414...)\nπ (approximately 3.14159...)\n√5 (approximately 2.236...)\n\nMemorise the summary in one line: counting numbers are Natural, add 0 and they become Whole, add negatives and they become Integers. Those with only two factors are Prime, those with more factors are Composite, and 1 is neither of the two. Those whose HCF is 1 are Co-Prime. Those which can be made into fractions are Rational, and those with decimals that never end are Irrational. In the next Part we will learn VBODMAS, but first make this recognition strong — in the exam, the student who recognises the type is the one who moves ahead.",
+            "formula": "• Rule of 2: any number whose last digit is 0, 2, 4, 6 or 8 is divisible by 2. Example: 246 ÷ 2 = 123.\n• Rule of 3: if the sum of digits is divisible by 3, the number is divisible by 3. Example: sum of 123 = 1+2+3 = 6, 6 ÷ 3 = 2, so 123 is divisible by 3.\n• Rule of 4: if the number formed by the last 2 digits is divisible by 4, the whole number is divisible by 4. Example: in 316 the last 2 digits are 16, 16 ÷ 4 = 4, so 316 is divisible by 4.\n• Rule of 5: if the last digit is 0 or 5, the number is divisible by 5. Example: 475 ends in 5, so it is divisible by 5.\n• Rule of 6: a number divisible by both 2 and 3 is divisible by 6. Example: 72 is even and its digit sum is 9 (divisible by 3), so 72 is divisible by 6.\n• Rule of 7: multiply the last digit by 2 and subtract it from the remaining number; if the result is divisible by 7, so is the original. Example: 343 → 34 − (3×2) = 34 − 6 = 28, 28 ÷ 7 = 4, so 343 is divisible by 7.\n• Rule of 8: if the number formed by the last 3 digits is divisible by 8, the whole number is divisible by 8. Example: in 1128 the last 3 digits are 128, 128 ÷ 8 = 16, so 1128 is divisible by 8.\n• Rule of 9: if the sum of digits is divisible by 9, the number is divisible by 9. Example: sum of 729 = 7+2+9 = 18, 18 ÷ 9 = 2, so 729 is divisible by 9.\n• Rule of 10: if the last digit is 0, the number is divisible by 10. Example: 120 ÷ 10 = 12.\n• ⚠️ EXAM TRAP — Rule of 11 (Alternate Sum): starting from the units digit, take the sum of alternate digits, then take the difference of the two sums — if the difference is 0 or a multiple of 11, the number is divisible by 11. Example: 2728 → (8+7) − (2+2) = 15 − 4 = 11, so 2728 is divisible by 11. This rule is forgotten the most, memorise it carefully.\n• Rule of 13: multiply the last digit by 4 and add it to the remaining number; if the result is divisible by 13, so is the original. Example: 169 → 16 + (9×4) = 16 + 36 = 52, 52 = 13×4, so 169 is divisible by 13.\n• ⚠️ EXAM TRAP: 0 is an Even Integer — 0 ÷ 2 = 0 gives a complete integer, so 0 is even. But 0 is neither Natural, nor Prime, nor Composite. Remember all three facts together.\n• ⚠️ EXAM TRAP: 2 is the only Even Prime — all remaining primes are odd. And 1 is neither Prime nor Composite, because its only factor is 1 itself.\n• ⚠️ EXAM TRAP: from 1 to 100 there are a total of 25 primes, not 24 or 26. And never count 0 in the prime list.",
+            "solvedExample": "PYQ 1 (SSC CHSL): Is 2728 divisible by 11? Check completely.\n• Step 1: Find the two alternate-digit sums — starting from the units digit, skipping one at a time: (8 + 7) = 15 and (2 + 2) = 4. (How and Why: the rule of 11 uses sums of alternate positions, so first find both sums separately.)\n• Step 2: Take the difference of the two sums: 15 − 4 = 11. (How and Why: the Rule of 11 says that if the difference is 0 or a multiple of 11, the number is divisible — here the difference is exactly 11.)\n• Step 3: Confirm by actual division: 2728 ÷ 11 = 248, and 248 × 11 = 2728. (How and Why: verifying the rule result by real division protects against mistakes in the exam — 248 × 11 comes to exactly 2728.)\n• Answer: Yes, 2728 is completely divisible by 11.\n\nPYQ 2 (RRB NTPC): Which is the largest 4-digit number divisible by 8?\n• Step 1: The largest 4-digit number is 9999; its last-3-digits part is 999; 999 ÷ 8 = 124.875, it does not divide completely (8 × 124 = 992, 8 × 125 = 1000). (How and Why: for the rule of 8 only the last 3 digits matter, so first the 999 part was checked.)\n• Step 2: Find the multiple of 8 closest below 999: 8 × 124 = 992. (How and Why: the last 3 digits have to be brought to the nearest smaller multiple 992, because 8 × 125 = 1000, which is bigger than 999 and cannot be taken.)\n• Step 3: Subtract (999 − 992) = 7 from 9999: 9999 − 7 = 9992. (How and Why: the last 3 digits of the whole number have to be brought to the lower multiple 992, so subtract exactly the excess amount 7.)\n• Answer: 9992 (check: 9992 ÷ 8 = 1249, divides completely).\n\nPYQ 3 (SSC CGL): How many prime numbers are there between 1 and 100?\n• Step 1: First check all numbers by their factors — only the one divisible by 1 and itself is prime. Start checking from 2, 3, 5, 7 up to 100. (How and Why: the definition of prime is having only two factors, so every number has to be tested with small primes.)\n• Step 2: Make the list of primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97. (How and Why: making a list and counting is the safest method — no prime is missed in between.)\n• Step 3: Count the list: a total of 25 numbers come. (How and Why: on counting, 25 are found, so the answer is 25 — 1 was not counted as prime because it does not have two separate factors.)\n• Answer: 25 prime numbers.",
+            "trap": "⚠️ 0 is an Even Integer, but neither Natural, nor Prime, nor Composite — remember all three facts together.\n⚠️ 2 is the only Even Prime; all remaining primes are odd. And 1 is neither Prime nor Composite.\n⚠️ The rule of 11 is the difference of alternate sums, not the simple sum — this is where the exam plants its biggest trap."
           },
-          {
-            "tierName": "Part 3: Unit Digit, Remainder Theorem & Trailing Zeros Shortcuts",
-            "lesson": {
-              "concept": "इकाई अंक का मतलब है किसी संख्या का अंतिम (सबसे दाएँ वाला) अंक। जोड़, घटाव और गुणा में केवल इकाई अंक ही उत्तर का इकाई अंक तय करता है।\nक्यों? क्योंकि 10, 20, 30, 100... सब 10 के गुणज हैं। उनका हिस्सा carry में चला जाता है, इकाई अंक को नहीं बदलता।\nजोड़ का उदाहरण: 128 + 457। इकाई अंक 8 + 7 = 15, इसलिए उत्तर का इकाई अंक 5 होगा (बीच वाला 1 carry है, इकाई अंक नहीं)।\nगुणा का उदाहरण: 23 × 47। केवल इकाई अंकों का गुणा करो: 3 × 7 = 21, इसलिए उत्तर का इकाई अंक 1 होगा।\nघटाव में ध्यान: यदि इकाई अंक छोटा हो तो पिछले अंक से 10 उधार लेना पड़ता है। 52 - 38: 12 - 8 = 4, इसलिए इकाई अंक 4 आएगा।\nएक सबसे बड़ा ट्रैप: भाग (division) में इकाई अंक का सीधा नियम नहीं लगता। भाग के सवालों के लिए हमेशा शेषफल प्रमेय लगाओ, इकाई अंक नहीं।\n\nघातों (powers) में इकाई अंक एक चक्र (cycle) बनाता है। 2 की घातें देखो: 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16 (इकाई 6), 2⁵ = 32 (इकाई 2) — यहाँ से 2, 4, 8, 6 दोबारा दोहराएगा।\nहर आधार (base) का अपना चक्र होता है: 2, 3, 7, 8 का चक्र period 4 का होता है; 4 और 9 का period 2 का; 0, 1, 5, 6 का इकाई अंक हमेशा वही रहता है (fixed)।\nचक्र सारणी याद रखो: 2→2,4,8,6 | 3→3,9,7,1 | 7→7,9,3,1 | 8→8,4,2,6 | 4→4,6 | 9→9,1।\nसूत्र: घातांक को 4 से भाग दो। शेष 0 मतलब चक्र का 4था अंक; शेष r मतलब चक्र का r-वाँ अंक (1-indexed)।\nउदाहरण तर्क: 3⁴⁷ में 47 ÷ 4 का शेष 3 है, इसलिए चक्र 3, 9, 7, 1 का 3रा अंक = 7, उत्तर का इकाई अंक 7 होगा।\nदो घातों के गुणा में: पहले हर घात का इकाई अंक निकालो, फिर उन दोनों का गुणा करके उसका इकाई अंक लो। जैसे 3⁴⁷ × 7⁴²: इकाइयाँ 7 और 9, गुणा 63, इकाई अंक 3।\n\nशेषफल प्रमेय (Remainder Theorem): भाज्य = भाजक × भागफल + शेषफल, जहाँ 0 ≤ शेषफल < भाजक होता है।\nशेषफल का मतलब है भाग देने के बाद बचा हुआ हिस्सा। जैसे 47 ÷ 5: 47 = 5 × 9 + 2, इसलिए शेषफल = 2।\nबड़ी घातों का शेषफल चक्र से निकालो: 2¹⁰⁰ को 7 से भाग देने पर चक्र period 3 का बनता है (2, 4, 1), क्योंकि 2³ = 8 को 7 से भाग देने पर 1 बचता है।\nऋणात्मक ट्रिक भी काम करती है: 2 को 3 से भाग देने पर 2 ≡ -1 (mod 3), इसलिए 2ʸ (सम घात) mod 3 = 1 और 2ⁿ (विषम घात) mod 3 = 2 होता है।\nजोड़ का शेषफल: पहले हर संख्या का शेषफल (उस भाजक से) निकालो, उनका योग करो, फिर योग को भाजक से भाग दो।\nगुणा का शेषफल: पहले हर संख्या का शेषफल निकालो, उनका गुणा करो, फिर गुणा को भाजक से भाग दो। उदाहरण: mod 11 में 12345 का शेषफल 3 और 6789 का शेषफल 2 है, गुणा = 6, इसलिए पूरे गुणा का शेषफल 6 होगा।\nबीजगणितीय शेषफल प्रमेय: f(x) को (x - a) से भाग देने पर शेषफल = f(a) होता है। यानी भाजक का मूल x की जगह डाल दो, वही शेषफल मिलेगा।\n\nTrailing Zeros का मतलब है किसी संख्या के अंत में लगे हुए शून्यों की गिनती। ये 10 = 2 × 5 के जोड़ों (pairs) से बनते हैं।\nसंख्या के अंदर 2 के गुणनखंड अक्सर बहुत सारे होते हैं, लेकिन 5 के गुणनखंड कम होते हैं — इसलिए शून्यों की गिनती हमेशा 5 के गुणनखंडों पर रुकती है।\nFactorial के लिए Legendre सूत्र: n! में trailing zeros = floor(n/5) + floor(n/25) + floor(n/125) + ... जब तक भाग 1 से अधिक आता रहे।\nउदाहरण: 100! के zeros = 100/5 (20) + 100/25 (4) = 24। केवल 20 लिखना सबसे आम ट्रैप है, क्योंकि 25, 50, 75, 100 में एक अतिरिक्त 5 छिपा होता है।\nकिसी गुणनफल में zeros गिनने के लिए सारी संख्याओं के 2 और 5 के गुणनखंड गिनो; जितने पूरे (2,5) जोड़े बनेंगे, उतने ही zeros होंगे — यानी min(2s की गिनती, 5s की गिनती)।\nजांचकर देखो: 5! = 120 (1 zero, क्योंकि floor(5/5)=1) और 10! = 3628800 (2 zeros, क्योंकि floor(10/5)=2)।\nपरीक्षा में इसका उपयोग: चार विकल्पों में से इकाई अंक मेल न खाने वाले तुरंत हटा दो, और शेषफल वाले सवालों में चक्र वाला तरीका 10 सेकंड में उत्तर दे देता है।\nएक अंतिम ध्यान देने वाली बात: शेषफल हमेशा धनात्मक होता है और भाजक से छोटा होता है। बीच की गणना में ऋणात्मक शेषफल प्रयोग कर सकते हो, लेकिन अंतिम उत्तर 0 से भाजक-1 के बीच ही आएगा।",
-              "formula": "• इकाई अंक जोड़/गुणा: केवल अंतिम अंक (इकाई अंक) देखो; carry अंतिम इकाई अंक नहीं बदलता।\n• घात चक्र: 2, 3, 7, 8 → period 4 | 4, 9 → period 2 | 0, 1, 5, 6 → fixed इकाई अंक।\n• चक्र नियम: घातांक ÷ 4 का शेष लो; शेष 0 हो तो चक्र का 4था अंक, वरना शेष-वाँ अंक।\n• ⚠️ परीक्षा ट्रैप: भाग में इकाई अंक का नियम नहीं लगता — भाग के लिए शेषफल प्रमेय लगाओ।\n• शेषफल सर्वसमिका: भाज्य = भाजक × भागफल + शेषफल, जहाँ 0 ≤ शेषफल < भाजक।\n• (a + b) mod m और (a × b) mod m: पहले शेषफल निकालो, फिर उन पर जोड़/गुणा लगाकर mod m लो।\n• 2ⁿ mod 3: (-1)ⁿ ट्रिक — सम घातांक = 1, विषम घातांक = 2। 2ⁿ mod 7 चक्र (period 3): 2, 4, 1।\n• n! के trailing zeros = floor(n/5) + floor(n/25) + floor(n/125) + ... (जब तक भाग ≥ 1 आए)।\n• गुणनफल के trailing zeros = min(2 के गुणनखंडों की गिनती, 5 के गुणनखंडों की गिनती)।\n• ⚠️ परीक्षा ट्रैप: 100! में zeros 24 होते हैं, 20 नहीं — 25, 50, 75, 100 हर एक में दूसरा 5 छिपा होता है।",
-              "solvedExample": "उदाहरण 1: 3⁴⁷ × 7⁴² का इकाई अंक निकालो।\n• चरण 1: 3⁴⁷ का इकाई अंक: चक्र 3, 9, 7, 1; 47 ÷ 4 शेष 3, इसलिए 3रा अंक = 7। (कैसे और क्यों: 3 की घातों का इकाई अंक हर 4 चरणों में दोहराता है, इसलिए घातांक mod 4 लेते हैं।)\n• चरण 2: 7⁴² का इकाई अंक: चक्र 7, 9, 3, 1; 42 ÷ 4 शेष 2, इसलिए 2रा अंक = 9। (कैसे और क्यों: 7 का चक्र भी period 4 का है, शेष 2 मतलब 2री स्थिति।)\n• चरण 3: दोनों इकाइयों का गुणा: 7 × 9 = 63, इसका इकाई अंक 3। (कैसे और क्यों: गुणा में केवल इकाई अंकों का गुणा अंतिम इकाई अंक देता है, बीच के अंक matter नहीं करते।)\n• उत्तर: पूरे गुणा का इकाई अंक = 3। (कैसे और क्यों: बीच वाला 6 carry है — असली संख्या 3 से खत्म होगी।)\n\nउदाहरण 2: 2¹⁰⁰ को 7 से भाग देने पर शेषफल क्या आएगा?\n• चरण 1: 2 की घातें mod 7 का चक्र बनाओ: 2¹=2, 2²=4, 2³=8→1 (mod 7), इसलिए चक्र 2, 4, 1 (period 3)। (कैसे और क्यों: 8 को 7 से भाग देने पर 1 बचता है, इसलिए हर 3री घात पर वापस 1 आ जाता है।)\n• चरण 2: घातांक 100 को 3 से भाग दो: 100 = 3 × 33 + 1, शेष 1। (कैसे और क्यों: चक्र period 3 का है, इसलिए घातांक mod 3 से स्थिति मिलती है।)\n• चरण 3: शेष 1 मतलब चक्र का 1ला अंक = 2। (कैसे और क्यों: 2⁹⁹ = (2³)³³ ≡ 1 (mod 7), इसलिए 2¹⁰⁰ = 2⁹⁹ × 2 ≡ 2 (mod 7)।)\n• उत्तर: शेषफल = 2। (कैसे और क्यों: 2, भाजक 7 से छोटा है, इसलिए यह वैध शेषफल है।)\n\nउदाहरण 3: 75! के अंत में कितने zeros होंगे?\n• चरण 1: floor(75/5) = 15 — 1 से 75 तक कुल 15 संख्याएँ 5 की गुणज हैं। (कैसे और क्यों: हर 5 का गुणज एक गुणनखंड 5 देता है, और साथ में 2s की कोई कमी नहीं होती।)\n• चरण 2: floor(75/25) = 3 — 25, 50, 75 में एक अतिरिक्त 5 छिपा है। (कैसे और क्यों: 25 = 5 × 5, मतलब 25 में दो 5s होते हैं; पहला 15 में गिन चुके, दूसरा यहाँ गिनना है।)\n• चरण 3: floor(75/125) = 0 — 125, 75 से बड़ा है, इसलिए यहाँ रुक जाओ। (कैसे और क्यों: भाग 1 से कम हो जाए तो आगे कोई पद नहीं जुड़ता।)\n• चरण 4: कुल zeros = 15 + 3 = 18। (कैसे और क्यों: 75! में 5 के कुल गुणनखंड 18 हैं, और 2 के गुणनखंड इससे अधिक हैं, इसलिए 18 पूरे (2×5) जोड़े बनेंगे — हर जोड़ा एक zero देता है।)",
-              "trap": "⚠️ भाग में इकाई अंक का नियम मत लगाना — वहाँ शेषफल प्रमेय लगेगा, इकाई अंक नहीं।\n⚠️ घातांक mod 4 में शेष 0 आए तो 0 नहीं, चक्र का 4था अंक लेना है — यह सबसे आम चक्र गलती है।\n⚠️ 100! के zeros 24 हैं, 20 नहीं। 25 के गुणज (25, 50, 75, 100) हर एक एक अतिरिक्त 5 देते हैं।"
+          "practice": [
+            {
+              "q": "What is the smallest even prime number?",
+              "options": [
+                "1",
+                "2",
+                "4",
+                "0"
+              ],
+              "ans": "2",
+              "exp": "Correct answer: 2.\n• Step 1: Even means dividing completely by 2. 2 ÷ 2 = 1, it divided completely — 2 is even.\n• Step 2: Prime means dividing only by 1 and itself. The factors of 2 are only 1 and 2 — so 2 is prime as well.\n• Step 3: The smallest number satisfying both conditions together is 2 itself.\nWhy the other 3 options are wrong:\n• 1: 1 is neither even nor prime — its only factor is 1, there are no two separate factors.\n• 4: 4 is even but not prime, because the factors of 4 are 1, 2, 4 — three in total.\n• 0: 0 is an even integer, but it is never prime — a prime is always greater than 1."
             },
-            "practice": [
-              {
-                "q": "2³⁵ का इकाई अंक क्या होगा?",
-                "options": [
-                  "2",
-                  "4",
-                  "6",
-                  "8"
-                ],
-                "ans": "8",
-                "exp": "सही उत्तर: 8.\n• 2 का चक्र: 2, 4, 8, 6 (period 4)। 35 ÷ 4 = शेष 3, इसलिए चक्र का 3रा अंक = 8।\nबाकी विकल्प क्यों गलत हैं:\n• 2: यह चक्र का 1ला अंक है — गलत तब आता है जब 35 को 4 से भाग देने में शेष 1 ले लें (35 ÷ 4 = 8 शेष 3 होता है, 1 नहीं)।\n• 4: यह चक्र का 2रा अंक है — शेष 2 लेने वाली गलती से आता है।\n• 6: यह चक्र का 4था अंक है — शेष 0 लेने वाली गलती; 35 विषम है, शेष 0 नहीं आ सकता।"
-              },
-              {
-                "q": "3¹⁰⁰ को 5 से भाग देने पर शेषफल क्या आएगा?",
-                "options": [
-                  "3",
-                  "4",
-                  "2",
-                  "1"
-                ],
-                "ans": "1",
-                "exp": "सही उत्तर: 1.\n• 3 को 5 से भाग देने पर चक्र: 3¹=3, 3²=9→4, 3³→2, 3⁴→1, फिर दोहराता है (period 4)। 100 ÷ 4 का शेष 0, मतलब चक्र का 4था अंक = 1।\nबाकी विकल्प क्यों गलत हैं:\n• 3: चक्र का 1ला अंक है — शेष 1 लेने वाली गलती।\n• 4: चक्र का 2रा अंक है — शेष 2 लेने वाली गलती।\n• 2: चक्र का 3रा अंक है — शेष 3 लेने वाली गलती।\nस्वर्ण नियम: शेष 0 आए तो '0' मत लिखो, चक्र के अंतिम अंक को लो।"
-              },
-              {
-                "q": "100! के अंत में कितने trailing zeros होंगे?",
-                "options": [
-                  "20",
-                  "24",
-                  "25",
-                  "10"
-                ],
-                "ans": "24",
-                "exp": "सही उत्तर: 24.\n• Legendre सूत्र: floor(100/5) + floor(100/25) + floor(100/125) = 20 + 4 + 0 = 24।\nबाकी विकल्प क्यों गलत हैं:\n• 20: केवल पहला पद (floor(100/5)) लिया और रुक गए — 25, 50, 75, 100 में छिपे अतिरिक्त 5s भूल गए। यह सबसे बड़ा ट्रैप विकल्प है।\n• 25: दूसरे पद को गलत (100/20 = 5) ले लेने से आता है; सही दूसरा पद 100/25 = 4 है।\n• 10: 100 को 10 से भाग देने वाला गलत सूत्र है — zeros 10s गिनने से नहीं, 5 के गुणनखंड गिनने से मिलते हैं।"
-              },
-              {
-                "q": "9¹⁸ का इकाई अंक क्या होगा?",
-                "options": [
-                  "9",
-                  "1",
-                  "7",
-                  "3"
-                ],
-                "ans": "1",
-                "exp": "सही उत्तर: 1.\n• 9 का चक्र: 9, 1 (period 2) — विषम घात पर 9, सम घात पर 1। 18 सम है, इसलिए इकाई अंक = 1।\nबाकी विकल्प क्यों गलत हैं:\n• 9: यह तब होता यदि घातांक विषम होता (9¹, 9³, 9⁵... सब का इकाई 9) — 18 सम है, इसलिए नहीं।\n• 7: 7 के चक्र (7, 9, 3, 1) का अंक है — आधार 9 है, 7 नहीं, इसलिए चक्र ही गलत लिया गया।\n• 3: 3 के चक्र का अंक है — आधार गलत पढ़ा गया।"
-              },
-              {
-                "q": "12345 × 6789 को 11 से भाग देने पर शेषफल क्या आएगा?",
-                "options": [
-                  "6",
-                  "5",
-                  "7",
-                  "11"
-                ],
-                "ans": "6",
-                "exp": "सही उत्तर: 6.\n• चरण 1: 12345 ÷ 11 = 1122 शेष 3 (क्योंकि 11×1122 = 12342)।\n• चरण 2: 6789 ÷ 11 = 617 शेष 2 (क्योंकि 11×617 = 6787)।\n• चरण 3 (गुणा का शेषफल): शेषफलों का गुणा = 3 × 2 = 6; 6 < 11 है, इसलिए अंतिम शेषफल = 6।\nबाकी विकल्प क्यों गलत हैं:\n• 5: यह शेषफलों को गुणा करने के बजाय जोड़ देने (3 + 2 = 5) वाली गलती है — गुणा के सवाल में गुणा का ही शेषफल नियम लगेगा।\n• 7: तब आता है जब एक शेषफल 1 अधिक गिन लिया जाए (जैसे 3 × 2 की जगह कोई शेषफल गलत लिया)।\n• 11: शेषफल कभी भाजक (11) के बराबर नहीं हो सकता — शेषफल हमेशा भाजक से छोटा होता है (0 से 10 के बीच)।"
-              }
-            ]
+            {
+              "q": "Which of these pairs is co-prime?",
+              "options": [
+                "6 and 9",
+                "8 and 15",
+                "12 and 16",
+                "14 and 21"
+              ],
+              "ans": "8 and 15",
+              "exp": "Correct answer: 8 and 15.\n• Step 1: Co-prime means HCF = 1.\n• Step 2: Factors of 8 are 1, 2, 4, 8; factors of 15 are 1, 3, 5, 15. The only common factor is 1, so HCF = 1.\n• Step 3: 8 and 15 are co-prime, even though both are composite.\nWhy the other 3 options are wrong:\n• 6 and 9: both divide by 3, HCF = 3 — not co-prime.\n• 12 and 16: both divide by 4, HCF = 4 — not co-prime.\n• 14 and 21: both divide by 7, HCF = 7 — not co-prime."
+            },
+            {
+              "q": "Which number is divisible by 11?",
+              "options": [
+                "2739",
+                "2741",
+                "2751",
+                "2762"
+              ],
+              "ans": "2739",
+              "exp": "Correct answer: 2739.\n• Step 1: Apply the alternate sum rule: (9 + 7) − (3 + 2) = 16 − 5 = 11.\n• Step 2: The difference is 11, which is a multiple of 11 — so 2739 is divisible by 11.\n• Step 3: Check: 2739 ÷ 11 = 249, it divided completely.\nWhy the other 3 options are wrong:\n• 2741: alternate difference = (1+7)−(4+2) = 8−2 = 6, neither 0 nor a multiple of 11.\n• 2751: alternate difference = (1+7)−(5+2) = 8−7 = 1, not divisible.\n• 2762: alternate difference = (2+7)−(6+2) = 9−8 = 1, not divisible."
+            },
+            {
+              "q": "Which statement about the number 1 is correct?",
+              "options": [
+                "1 is a prime number",
+                "1 is a composite number",
+                "1 is neither prime nor composite",
+                "1 is the smallest even prime"
+              ],
+              "ans": "1 is neither prime nor composite",
+              "exp": "Correct answer: 1 is neither prime nor composite.\n• Step 1: Prime needs exactly two factors (1 and itself). For 1 both are the same — only factor 1.\n• Step 2: Composite needs one more factor besides 1 and itself. 1 has no such factor.\n• Step 3: So 1 falls outside both categories.\nWhy the other 3 options are wrong:\n• 1 is a prime number: wrong, because prime needs two separate factors.\n• 1 is a composite number: wrong, because composite needs a factor besides 1 and itself.\n• 1 is the smallest even prime: wrong, because 1 is not even either (even means dividing completely by 2, and 1 ÷ 2 does not divide completely) and not prime either."
+            },
+            {
+              "q": "Which of these numbers is irrational?",
+              "options": [
+                "√9",
+                "22/7",
+                "√5",
+                "0.5"
+              ],
+              "ans": "√5",
+              "exp": "Correct answer: √5.\n• Step 1: Irrational means it cannot be written in the form p/q and its decimal never ends.\n• Step 2: √5 = 2.2360679... the decimal goes on without stopping and without repeating — so it is irrational.\n• Step 3: The remaining three can all be written as fractions, so they are rational.\nWhy the other 3 options are wrong:\n• √9: √9 = 3 is a whole number, it can be written as 3/1 — rational.\n• 22/7: it is already in p/q form, q = 7 ≠ 0 — rational (it is an approximation of pi; pi itself is irrational but 22/7 is just a fraction).\n• 0.5: 0.5 can be written as 1/2, it is a terminating decimal — rational."
+            }
+          ]
+        },
+        {
+          "tierName": "Part 2: VBODMAS Priority Order, Bracket Opening & 'Of' vs 'Multiply' Trap",
+          "lesson": {
+            "concept": "In the previous Part you learned to recognise numbers. Now the question is: in what order should operations be applied on those numbers? If the order is wrong, the answer will also be wrong — however clean the calculation may be. VBODMAS is the name of this order. VBODMAS means: first Vinculum (the line bracket), then Brackets, then Of, then Division, then Multiplication, then Addition, and at the very end Subtraction. That is why it is called VBODMAS — every letter is a step, and the steps must always be taken in this sequence.\n\nV — Vinculum (line bracket): this is a line drawn over some numbers, like a line over 12 ÷ 3 + 6. Its simple meaning is — the part under the line works like a bracket, and it must be solved first. If the line contains both division and addition, first the small VBODMAS order inside the line will apply, then the rest of the expression will be solved.\n\nB — Brackets: there are three types of brackets and they must be opened in a fixed order. First the small bracket ( ) — the round bracket, then the middle bracket { } — the curly bracket, and at the very end the big bracket [ ] — the square bracket. Meaning the sequence is: ( ) → { } → [ ]. If all three brackets appear together in an expression, the innermost ( ) will open first, then the { } part will become simple, and finally the whole part inside [ ] will be solved. That is why a bracket is always opened from inside out — the outer part is not solved until the inner part becomes one number.\n\nThe most important rule of bracket opening: if there is a Minus (-) sign outside the bracket, then on opening the bracket all the signs inside change. Understand carefully why they change. Minus means \"subtract\" — whatever is inside the bracket has to be subtracted completely. If there is a plus inside, subtracting it will turn it into minus; if there is a minus inside, subtracting a minus will turn it into plus. That is, as soon as a minus bracket opens, every sign flips. See this in 4 examples one by one.\n\nExample 1: 30 − (12 − 4). First solve directly: inside 12 − 4 = 8, then 30 − 8 = 22. Now open the bracket and see: minus is outside, so all signs inside will change — 30 − 12 + 4 = 22. Both methods give the same answer, 22.\n\nExample 2: 50 − (20 + 5 − 3). Direct solution: inside 20 + 5 − 3 = 22, then 50 − 22 = 28. Open the bracket: 50 − 20 − 5 + 3 = 28. Notice — plus (20) became minus, minus (5) became plus, and the last minus (3) also became plus because the outside minus applies to the whole bracket.\n\nExample 3: 100 − [40 − (15 − 5)] — an example of a nested bracket. Innermost (15 − 5) = 10, then the { } part: 40 − 10 = 30, then 100 − 30 = 70. Now see by flipping signs: 100 − 40 + 15 − 5 = 70. Here too the same rule worked — every minus kept flipping the signs inside its bracket.\n\nExample 4: 45 − (10 − (3 + 2)). First the innermost: 3 + 2 = 5. Then 10 − 5 = 5. Then 45 − 5 = 40. Check by opening brackets: the outside minus will first flip the sign of 10 (− 10) and the inside minus will flip the sign of (3 + 2) (+ (3 + 2)) — that is, 45 − 10 + (3 + 2) = 45 − 10 + 5 = 40. But in nested brackets do not hurry to flip signs — coming from inside out is always the safest method.\n\nO — Of: \"of\" means multiplication, but in VBODMAS its priority is higher than even Division. This is the point where the maximum number of students get trapped. When \"of\" appears in an expression, it must be solved before both Division and Multiplication.\n\nNow understand the biggest Exam Trap: 36 ÷ 6 of 2 and 36 ÷ 6 × 2 — they look alike, but their answers differ like earth and sky: the first answer is 3 and the second is 12.\n\nSolve the first one: 36 ÷ 6 of 2. According to VBODMAS, \"of\" comes before Division. Step 1: 6 of 2 = 6 × 2 = 12. Step 2: now the expression left is 36 ÷ 12. Step 3: 36 ÷ 12 = 3. The answer 3 came because \"of\" first joined 6 and 2 (multiplied them), and then 36 was divided by the bigger number 12, so the quotient became small.\n\nSolve the second one: 36 ÷ 6 × 2. There is no \"of\" in this at all, only Division and Multiplication. Division and Multiplication are at the same level in VBODMAS, and at the same level you always move from left to right. Step 1: start from the left — 36 ÷ 6 = 6. Step 2: now left is 6 × 2 = 12. The answer 12 came because here division happened first, then multiplication — the order reversed compared to the first one.\n\nUnderstand the reason for the difference in one line: \"of\" is a special multiplication which has to be done before Division, so in the first one 6 and 2 joined first; whereas ordinary multiplication (×) happens left-to-right along with Division, so in the second one 36 was first divided by 6, then multiplied by 2. In the exam this very difference is forgotten the most — wherever \"of\" is seen, immediately do the \"of\" multiplication first, even if there is a division behind it.\n\nD — Division (÷): division means distributing or making parts. In VBODMAS, Division does not come before Multiplication — both are at the same level. The rule is: if D and M come together, solve from left to right. Like in 48 ÷ 6 × 2, first 48 ÷ 6 = 8, then 8 × 2 = 16. If multiplication were done first, the answer 48 ÷ 12 = 4 would be wrong.\n\nM — Multiplication (×): multiplication means the short form of addition — adding the same number repeatedly. Its level is equal to Division, so the left-to-right rule applies. But remember: the \"of\" multiplication always happens before this, because O is above D and M.\n\nA — Addition (+): addition is the easiest operation, but in VBODMAS its priority is very low — addition happens only after Division, Multiplication and Of. Like in 5 + 3 × 2, first 3 × 2 = 6, then 5 + 6 = 11 — (5+3)×2 = 16 would be wrong.\n\nS — Subtraction (−): subtraction is at the same level as addition. Addition and Subtraction both come at the end, and when they come together they are solved from left to right. Like in 20 − 5 + 3, first 20 − 5 = 15, then 15 + 3 = 18.\n\nMemorise the whole order together: Vinculum (line) → Brackets ( ) then { } then [ ] → Of → Division and Multiplication (left to right) → Addition and Subtraction (left to right). If this sequence becomes firm, no big expression will look scary — you will keep making it smaller step by step and at the end one simple number will remain.",
+            "formula": "• VBODMAS order: Vinculum (line) > Brackets ( ) > { } > [ ] > Of > Division = Multiplication (left to right) > Addition = Subtraction (left to right).\n• Vinculum rule: the part under the line drawn above works like a bracket — solve it first of all. Common mistake: ignoring the line and moving straight ahead.\n• Bracket order: first ( ), then { }, then [ ]. Common mistake: opening [ ] first while ( ) is still pending inside.\n• Minus bracket rule: if minus is outside the bracket, on opening all signs inside change. Example: 50 − (20 + 5) = 50 − 20 − 5 = 25.\n• ⚠️ EXAM TRAP — 'Of' vs '×': 36 ÷ 6 of 2 = 3 (first 6 of 2 = 12, then 36 ÷ 12 = 3) but 36 ÷ 6 × 2 = 12 (left to right: 36 ÷ 6 = 6, then 6 × 2 = 12). 'Of' comes even before Division.\n• ÷ and × are at the same level: always from left to right. Common mistake: always multiplying first. Example: 48 ÷ 6 × 2 = 16, not 4.\n• + and − are at the same level: always from left to right, and they come only after D/M. Example: 20 − 5 + 3 = 18.\n• Full VBODMAS applies inside a bracket too — if 'of' is inside, first 'of'; if Division is inside, first Division. Common mistake: starting calculation from outside as soon as the bracket is opened.\n• ⚠️ EXAM TRAP: 'of' takes priority only when the word \"of\" is clearly written; in some places numbers stick together without a sign (like 2(3+4)) — there too multiplication is understood, but the order comes after the bracket.\n• Common mistake: panicking at the sight of a big expression. Remember the rule — always solve the smallest innermost part first, the expression will keep shrinking on its own.",
+            "solvedExample": "PYQ 1 (SSC CGL): Find the value of 75 − [24 − {36 ÷ (6 of 2)}].\n• Step 1: The innermost ( ) part: 6 of 2 = 6 × 2 = 12. (How and Why: a bracket always opens from inside out, and inside it 'of' is solved before Division.)\n• Step 2: Now the { } part: 36 ÷ 12 = 3, then 24 − 3 = 21. (How and Why: the inner ( ) has now become one number 12, so inside { } Division will happen first, then subtraction.)\n• Step 3: Now the [ ] part: 75 − 21 = 54. (How and Why: after the bracket order ( ) → { } → [ ], the outside minus will now apply directly to 21.)\n• Answer: 54.\n\nPYQ 2 (RRB NTPC): Find the value of 90 ÷ (12 ÷ 3 + 6) × 2, where a vinculum (line) is given over (12 ÷ 3 + 6).\n• Step 1: The vinculum part first of all: in 12 ÷ 3 + 6, first Division 12 ÷ 3 = 4, then 4 + 6 = 10. (How and Why: the part under the line works like a bracket, and inside it VBODMAS applies too — Division comes before Addition.)\n• Step 2: Now the expression became: 90 ÷ 10 × 2. Division and Multiplication are at one level, from left to right: 90 ÷ 10 = 9. (How and Why: ÷ and × are at the same level, so the left-to-right rule will apply, multiplication will not happen first.)\n• Step 3: 9 × 2 = 18. (How and Why: after the vinculum is solved, the whole expression becomes a simple ÷-× pair, whose answer is 18.)\n• Answer: 18.\n\nPYQ 3 (SSC CHSL): Find the value of 27 ÷ 9 of 3 × 2 + 4.\n• Step 1: First of all 'of': 9 of 3 = 9 × 3 = 27. (How and Why: 'of' is solved even before Division — this is the core trap of this PYQ.)\n• Step 2: Now the expression became 27 ÷ 27 × 2 + 4. First Division-Multiplication left to right: 27 ÷ 27 = 1, then 1 × 2 = 2. (How and Why: after 'of' finishes, ÷ and × remain at one level, so move from left to right.)\n• Step 3: At the end, addition: 2 + 4 = 6. (How and Why: Addition comes at the very end, so this step happens last of all.)\n• Answer: 6. (Notice: if 'of' were taken as × and done left-to-right, then 27 ÷ 9 = 3, 3 × 3 = 9, 9 × 2 = 18, +4 = 22 would be the wrong answer.)",
+            "trap": "⚠️ 'Of' comes even before Division: 36 ÷ 6 of 2 = 3, but 36 ÷ 6 × 2 = 12 — do not treat the two as one.\n⚠️ If minus is outside a bracket, all signs inside change — in nested brackets always come from inside out.\n⚠️ ÷ and × are at the same level (left-to-right), and +/− are also at the same level — always multiplying first is the most common mistake."
           },
-          {
-            "tierName": "Part 4: SSC CGL / CHSL & RRB NTPC High-Level Simplification PYQs",
-            "lesson": {
-              "concept": "SSC CGL/CHSL और RRB NTPC के Mains-स्तर के सरलीकरण सवाल कोई नया गणित नहीं होते — ये Parts 1, 2 और 3 के नियमों को एक ही सवाल में मिलाकर पूछते हैं।\nसवाल बड़ा दिखता है, लेकिन अंदर केवल तीन चीजें छिपी होती हैं: VBODMAS क्रम, bracket/bar की गहराई, और एक छिपा हुआ ट्रैप (Of, ऋण-bracket, या दशमलव बिंदु)।\nइसलिए Mains की तैयारी का मतलब है अधिक सवाल रटना नहीं — मतलब है हर सवाल को 5 सेकंड में स्कैन करके सही पहला चरण पहचानना।\n\nपहले 5 सेकंड का स्कैन (परीक्षा रणनीति): (1) Bar है लेकिन? (2) Of है लेकिन? (3) Brackets कितने गहरे nest हुए हैं? (4) भिन्न रेखा है या दशमलव है? इस स्कैन के बाद पहला चरण स्वयं तय हो जाता है।\nहमेशा सबसे अंदर से शुरुआत करो: bar → सबसे छोटा bracket ( ) → { } → [ ] → Of → ÷× बाएँ-दाएँ → जोड़-घटाव बाएँ-दाएँ। यह क्रम कभी मत तोड़ो।\nविकल्प विलोपन सबसे तेज हथियार है: चार विकल्पों में से जिसका इकाई अंक तुम्हारे इकाई अंक से मेल नहीं खाता, उसे तुरंत काटो। अक्सर 2 विकल्प वहीं मर जाते हैं।\nविभाज्यता विलोपन भी काम करता है: यदि उत्तर को 3 से कटना चाहिए और किसी विकल्प का अंक योग 3 से नहीं कटता, तो वह विकल्प हट गया।\nबड़ी संख्याओं का गुणा करने से पहले हमेशा cancel करो: 210 ÷ 150 में सीधा भाग की जगह दोनों को 30 से काटो → 7/5 = 1.4। Cancel करने से गणना आधी हो जाती है।\nभिन्न में अंश और हर अलग-अलग हल करो, और बीच में आने वाले भिन्न को HCF से काटते रहो ताकि संख्याएँ छोटी रहें।\n\nप्रतिशत + Of वाले PYQs बहुत आम हैं: \"15% of 240\" का मतलब है 240 × 15/100। पहले 240 को 100 से काटने की जगह 15 से गुणा करके 240 के साथ cancel सोचो — 24 × 15 = 360, फिर ÷ 10 = 36।\nदशमलव वाले सवालों में सबसे अधिक गलती दशमलव बिंदु की जगह होती है: 56 ÷ 20 = 2.8 है, 28 नहीं। हर भाग के बाद एक बार आकार जांचो — उत्तर सवाल के आकार जैसा होना चाहिए।\nऋणात्मक मध्यवर्ती मानों से डरो मत: bracket के अंदर -4 आना सामान्य है। चिह्न को ध्यान से आगे बढ़ाओ, ऋण × ऋण = धन का नियम लगाओ।\n\nBar + nested bracket वाले PYQs (जैसे 100 - [60 - {30 - (20 - 10 - 5̄)}]) में सबसे आम गलती bar को साधारण ऋण समझना है।\nयाद रखो: bar वाला हिस्सा पहले हल होगा और उसके बाद ही उसके आस-पास की संख्याएँ जुड़ेंगी/घटेंगी। (20 - 10 - 5̄) में पहले bar = 5, फिर 20 - 5 = 15 — सीधा बाएँ-दाएँ 20 - 10 - 5 = 5 गलत उत्तर देगा।\nछोटा वर्ग शॉर्टकट PYQs में काम आता है: जिसका इकाई अंक 5 हो (जैसे 35, 75), उसका वर्ग = अंत में 25, और पहले अंकों (3) के साथ 3 × 4 = 12 → 1225। यह सरलीकरण में सीधा फिट होता है।\nइकाई अंक + VBODMAS संयुक्त सवाल भी आते हैं: पहले घात का इकाई अंक चक्र से निकालो, फिर बाकी सरलीकरण सामान्य करो।\n\nसमय प्रबंधन का सच: एक सरलीकरण सवाल पर 30-40 सेकंड से अधिक मत रुको। यदि brackets 3 से अधिक गहरे हैं और समझ न आए, तो उस सवाल को छोड़कर आगे बढ़ो — वही 40 सेकंड दूसरे आसान सवाल में एक नंबर पक्का करेंगे।\nहर चरण के बाद मध्यवर्ती मान एक छोटी पंक्ति में लिखो और पुरानी संख्या पर काट लगाओ। Mains में गलती गणना की नहीं, \"पुरानी संख्या दोबारा गिन लेने\" की होती है।\nयदि बीच की गणना में कोई विकल्प मेल खाता दिखे, तब भी अंतिम चरण तक जाओ — परीक्षा बनाने वाले बीच वाले मानों को ही गलत विकल्प बनाते हैं (intermediate traps)।\nउदाहरण पैटर्न पहचानो: SSC में \"72 ÷ [12 - {18 ÷ 3 of 2 + (7 - 4)}]\" जैसा सवाल बार-बार आता है — अंदर से बाहर खोलो और Of को पहले रखो, उत्तर 12 आएगा।\nRRB NTPC में दशमलव और प्रतिशत मिश्रण अधिक आता है: \"15% of 240 + 25% of 180 - 48 ÷ 4 × 2\" → 36 + 45 - 24 = 57। पहले Of (प्रतिशत) वाले हिस्से, फिर ÷×, अंत में जोड़-घटाव।\nअंतिम स्वर्ण नियम: स्कैन → अंदर से बाहर → cancel → इकाई अंक जांच। ये चार चरण अपनाओगे तो Mains का कोई भी सरलीकरण सवाल 40 सेकंड में होगा, चाहे कितना भी बड़ा दिखे।",
-              "formula": "• परीक्षा क्रम हमेशा वही: स्कैन (bar/Of/bracket?) → अंदर से बाहर → Of → ÷× बाएँ-दाएँ → जोड़-घटाव बाएँ-दाएँ।\n• इकाई-अंक विलोपन: जिसका इकाई अंक मेल नहीं खाता, वह विकल्प तुरंत काटो — अक्सर 2 विकल्प वहीं खत्म।\n• Cancel पहले, गुणा बाद में: 210 ÷ 150 = 7/5 = 1.4 (दोनों को 30 से काटो)।\n• प्रतिशत Of: x% of N = (x/100) × N। पहले छोटा cancel सोचो, फिर गुणा करो।\n• अंत-5 वर्ग ट्रिक: (10a + 5)² = 100 × a(a+1) + 25। जैसे 35² = 1225 (3×4 = 12, अंत में 25)।\n• Bar + bracket nested: पहले bar, फिर सबसे अंदर ( ), फिर { }, फिर [ ] — अंदर से बाहर, हमेशा।\n• हर bracket खोलने पर चिह्न जांचो: ऋण के बाद bracket = अंदर के चिह्न पलट जाएंगे।\n• ⚠️ परीक्षा ट्रैप: Of को ÷ से पहले रखो; बाएँ-दाएँ करने पर 1.4 की जगह गलत बड़ा उत्तर आता है।\n• ⚠️ परीक्षा ट्रैप: दशमलव बिंदु की जगह — 56÷20 = 2.8 है, 28 नहीं। हर भाग पर आकार जांचो।\n• समय नियम: एक सवाल पर 30-40 सेकंड से अधिक नहीं; बीच वाला मध्यवर्ती मान अक्सर गलत विकल्प होता है, अंतिम चरण तक जाओ।",
-              "solvedExample": "उदाहरण 1: 56 ÷ [12 + {18 - (15 - 9 - 4̄)}] का मान निकालो। (SSC पैटर्न: bar + nested bracket + दशमलव उत्तर)\n• चरण 1 (Bar): 9 - 4̄ = 9 - 4 = 5। (कैसे और क्यों: VBODMAS में V सबसे पहले है, bar bracket से भी पहले हल होती है।)\n• चरण 2 (छोटा Bracket): (15 - 5) = 10। (कैसे और क्यों: bar खत्म होते ही सबसे अंदर वाला ( ) bracket खुलता है।)\n• चरण 3 (मँझला Bracket): {18 - 10} = 8। (कैसे और क्यों: ( ) के बाद { } खुलने की बारी आती है।)\n• चरण 4 (बड़ा Bracket): [12 + 8] = 20। (कैसे और क्यों: {} खत्म होते ही सबसे बाहर वाला [ ] bracket बचता है।)\n• चरण 5 (भाग): 56 ÷ 20 = 2.8। (कैसे और क्यों: सारे brackets खत्म; 56 को 20 से काटने पर 2.8 आता है — दशमलव बिंदु का ध्यान रखो, 28 नहीं आएगा।)\n\nउदाहरण 2: {(36 ÷ 9 × 5) + (24 ÷ 8 of 3)} ÷ {(20 - 8) ÷ 4} + 3 का मान निकालो।\n• चरण 1 (अंश का पहला हिस्सा): 36 ÷ 9 = 4, फिर 4 × 5 = 20। (कैसे और क्यों: ÷ और × एक ही स्तर पर हैं, इसलिए बाएँ से दाएँ चले।)\n• चरण 2 (अंश का Of वाला हिस्सा): 8 of 3 = 24, फिर 24 ÷ 24 = 1। (कैसे और क्यों: Of भाग से पहले हल होता है, इसलिए पहले 8 of 3 = 24 किया, फिर 24 ÷ 24 = 1।)\n• चरण 3 (अंश का योग): 20 + 1 = 21। (कैसे और क्यों: भिन्न के ऊपर वाला हिस्सा पूरा हल किए बिना नीचे नहीं जा सकते।)\n• चरण 4 (हर): (20 - 8) = 12, फिर 12 ÷ 4 = 3। (कैसे और क्यों: भिन्न रेखा bracket की तरह काम करती है — नीचे वाला हिस्सा अलग से हल होता है।)\n• चरण 5 (भिन्न भाग): 21 ÷ 3 = 7। (कैसे और क्यों: ऊपर 21 और नीचे 3 तैयार हैं, अब अंतिम भाग लगेगा।)\n• चरण 6 (अंतिम जोड़): 7 + 3 = 10। उत्तर: 10। (कैसे और क्यों: जोड़-घटाव सबसे अंतिम चरण है।)\n\nउदाहरण 3: 15% of 240 + 25% of 180 - 48 ÷ 4 × 2 का मान निकालो। (RRB पैटर्न: प्रतिशत Of + ÷× मिश्रण)\n• चरण 1 (पहला प्रतिशत): 15% of 240 = 240 × 15/100 = 36। (कैसे और क्यों: \"of\" का मतलब गुणा है, और 240 ÷ 100 × 15 शॉर्टकट से 36 आता है।)\n• चरण 2 (दूसरा प्रतिशत): 25% of 180 = 180 × 25/100 = 45। (कैसे और क्यों: 25% का मतलब है एक चौथाई हिस्सा, 180 का चौथाई = 45।)\n• चरण 3 (भाग-गुणा): 48 ÷ 4 = 12, फिर 12 × 2 = 24। (कैसे और क्यों: ÷ और × एक ही स्तर पर हैं, बाएँ से दाएँ चलेंगे।)\n• चरण 4 (जोड़): 36 + 45 = 81। (कैसे और क्यों: दोनों प्रतिशत हिस्से तैयार हैं, अब उनका योग होगा।)\n• चरण 5 (घटाव): 81 - 24 = 57। उत्तर: 57। (कैसे और क्यों: जोड़-घटाव अंतिम चरण हैं, पहले गुणा-भाग के हिस्से तैयार करने जरूरी थे।)",
-              "trap": "⚠️ बीच वाला मध्यवर्ती मान अक्सर गलत विकल्प होता है — किसी बीच के चरण पर रुककर टिक मत लगाओ, अंतिम चरण तक जाओ।\n⚠️ दशमलव बिंदु की गलती: 56÷20 = 2.8 है, 28 नहीं। हर भाग के बाद उत्तर का आकार जांचो।\n⚠️ Bar को साधारण ऋण समझना सबसे बड़ा nested-bracket ट्रैप है — bar हमेशा पहले, फिर bracket।"
+          "practice": [
+            {
+              "q": "What is the value of 36 ÷ 6 of 2?",
+              "options": [
+                "3",
+                "12",
+                "24",
+                "18"
+              ],
+              "ans": "3",
+              "exp": "Correct answer: 3.\n• Step 1: 'of' is solved before Division: 6 of 2 = 6 × 2 = 12.\n• Step 2: Now the expression left is 36 ÷ 12 = 3.\n• Step 3: So the answer is 3.\nWhy the other 3 options are wrong:\n• 12: this is the answer of treating 'of' as ordinary × and going left-to-right: 36 ÷ 6 = 6, then 6 × 2 = 12.\n• 24: this comes when, after 6 of 2 = 12, subtraction is done instead of division: 36 − 12 = 24.\n• 18: this comes when 6 is ignored and only 36 ÷ 2 = 18 is done."
             },
-            "practice": [
-              {
-                "q": "100 - [60 - {30 - (20 - 10 - 5̄)}] का मान क्या होगा?",
-                "options": [
-                  "55",
-                  "45",
-                  "35",
-                  "65"
-                ],
-                "ans": "55",
-                "exp": "सही उत्तर: 55.\n• चरण 1 (Bar): 10 - 5̄ = 10 - 5 = 5।\n• चरण 2 (छोटा Bracket): (20 - 5) = 15।\n• चरण 3 (मँझला Bracket): {30 - 15} = 15।\n• चरण 4 (बड़ा Bracket): [60 - 15] = 45।\n• चरण 5 (घटाव): 100 - 45 = 55।\nबाकी विकल्प क्यों गलत हैं:\n• 45: यह चरण 4 का बीच वाला उत्तर है — सबसे बाहर का 100 - ... भूल गए तो 45 आएगा।\n• 65: यदि bar को बिना हल किए सीधा बाएँ-दाएँ (20 - 10 - 5) = 5 लिया, तो: {30 - 5} = 25, [60 - 25] = 35, 100 - 35 = 65 आता है — bar प्राथमिकता वाली गलती।\n• 35: ऊपर वाली गलती के बाद बीच में [60 - 25] = 35 पर रुक गए तो यह आएगा।"
-              },
-              {
-                "q": "(7/8 of 240) ÷ (5/6 of 180) + 15 का मान क्या होगा?",
-                "options": [
-                  "16.4",
-                  "15.4",
-                  "1.4",
-                  "17.4"
-                ],
-                "ans": "16.4",
-                "exp": "सही उत्तर: 16.4.\n• चरण 1: 7/8 of 240 = 240 ÷ 8 × 7 = 30 × 7 = 210।\n• चरण 2: 5/6 of 180 = 180 ÷ 6 × 5 = 30 × 5 = 150।\n• चरण 3: 210 ÷ 150 = 21/15 = 1.4 (दोनों को 10 से काटा)।\n• चरण 4: 1.4 + 15 = 16.4।\nबाकी विकल्प क्यों गलत हैं:\n• 1.4: यह चरण 3 का बीच वाला उत्तर है — अंतिम +15 भूल गए तो यह आएगा।\n• 15.4: यदि 210 ÷ 150 को गलत 0.4 पढ़ा (दशमलव बिंदु की गलती), तो 15 + 0.4 = 15.4 आता है।\n• 17.4: यदि एक भिन्न का गुणा गलत हुआ (जैसे 7/8 of 240 को 230 लिया), तो भाग के बाद ~2.4 बनेगा और +15 = 17.4 आएगा — भिन्न cancel न करने वाली गलती।"
-              },
-              {
-                "q": "45 ÷ [9 + {12 - (8 - 6 - 1̄)}] × 2 का मान क्या होगा?",
-                "options": [
-                  "5",
-                  "2.5",
-                  "10",
-                  "4"
-                ],
-                "ans": "5",
-                "exp": "सही उत्तर: 5.\n• चरण 1 (Bar): 6 - 1̄ = 5।\n• चरण 2 (छोटा Bracket): (8 - 5) = 3।\n• चरण 3 (मँझला Bracket): {12 - 3} = 9।\n• चरण 4 (बड़ा Bracket): [9 + 9] = 18।\n• चरण 5 (÷× बाएँ-दाएँ): 45 ÷ 18 = 2.5, फिर 2.5 × 2 = 5।\nबाकी विकल्प क्यों गलत हैं:\n• 2.5: यह चरण 5 का बीच वाला उत्तर है — अंतिम × 2 भूल गए तो 2.5 आएगा।\n• 10: यदि bracket को [9] ही लिया (अंदर के brackets छोड़ दिए), तो 45 ÷ 9 = 5 × 2 = 10 आता है।\n• 4: यदि 45 ÷ 18 को 2.5 की जगह 2 लिया (दशमलव काट दिया), तो 2 × 2 = 4 आएगा।"
-              },
-              {
-                "q": "3²⁰ × 2¹⁵ के एक साथ गुणा का इकाई अंक क्या होगा?",
-                "options": [
-                  "8",
-                  "2",
-                  "6",
-                  "4"
-                ],
-                "ans": "8",
-                "exp": "सही उत्तर: 8.\n• चरण 1: 3²⁰ का इकाई अंक — 3 का चक्र 3, 9, 7, 1; 20 ÷ 4 शेष 0, मतलब 4था अंक = 1।\n• चरण 2: 2¹⁵ का इकाई अंक — 2 का चक्र 2, 4, 8, 6; 15 ÷ 4 शेष 3, मतलब 3रा अंक = 8।\n• चरण 3: दोनों इकाइयों का गुणा: 1 × 8 = 8, इसलिए पूरे गुणा का इकाई अंक = 8।\nबाकी विकल्प क्यों गलत हैं:\n• 2: यदि 3²⁰ का इकाई गलत 9 लिया (सम घातांक पर 9 पढ़ा), तो 9 × 8 = 72, इकाई 2 आता है।\n• 6: यदि 2¹⁵ का इकाई गलत 6 लिया (शेष 0 वाला 4था अंक, जबकि शेष 3 है), तो 1 × 6 = 6 आता है।\n• 4: दोनों चक्रों में एक-एक स्थिति गलत लेने से आता है — घातांक mod 4 ध्यान से लो।"
-              },
-              {
-                "q": "{(144 ÷ 12 of 2) × 15} - [24 ÷ 8 × 3] का मान क्या होगा?",
-                "options": [
-                  "81",
-                  "90",
-                  "89",
-                  "99"
-                ],
-                "ans": "81",
-                "exp": "सही उत्तर: 81.\n• चरण 1 (Of): 12 of 2 = 24।\n• चरण 2 (भाग): 144 ÷ 24 = 6।\n• चरण 3 (गुणा): 6 × 15 = 90।\n• चरण 4 (दूसरा हिस्सा, बाएँ-दाएँ): 24 ÷ 8 = 3, फिर 3 × 3 = 9।\n• चरण 5 (घटाव): 90 - 9 = 81।\nबाकी विकल्प क्यों गलत हैं:\n• 90: यह चरण 3 का बीच वाला उत्तर है — दूसरा हिस्सा [24 ÷ 8 × 3] घटाना भूल गए तो 90 आएगा।\n• 99: बीच वाले ऋण को धन पढ़ लिया तो 90 + 9 = 99 आता है।\n• 89: यदि दूसरे हिस्से को 24 ÷ (8 × 3) = 1 पढ़ा (बाएँ-दाएँ ÷× का नियम भूले), तो 90 - 1 = 89 आता है।"
-              }
-            ]
-          }
-        ]
-      },
-      "english": {
-        "title": "Chapter 1: Number System & VBODMAS Simplification (Complete Chapter)",
-        "tiers": [
-          {
-            "tierName": "Part 1: Zero Basics — Number Types (Natural, Whole, Integer, Prime, Rational) & Divisibility Rules (2 to 13)",
-            "lesson": {
-              "concept": "The Number System is the language for recognizing numbers — knowing which family every number belongs to solves half the question right there in the exam.\nThink of when you start counting: 1, 2, 3, 4... that is the very first family.\nNatural Numbers (N): 1, 2, 3, 4, ... the counting numbers. Zero is NOT included, because counting always starts from 1 — in Indian exams, 0 is not treated as a natural number.\nWhole Numbers (W): 0, 1, 2, 3, ... natural numbers with 0 added. 0 is a whole number only, not natural — this is the classic SSC trap.\nIntegers (Z): ..., -3, -2, -1, 0, 1, 2, 3, ... negatives, zero and positives together. Integer means a \"whole number\" — a fraction or decimal is not an integer.\nZero is a special number: it is neither positive nor negative, neither prime nor composite — completely neutral.\nRational Numbers (Q): every number that can be written in p/q form, where p and q are integers and q ≠ 0.\nEvery integer is also a rational number, because 5 = 5/1. But not every rational is an integer — 3/5 is rational, not an integer.\nRationals come in two types: those whose decimal terminates (like 1/4 = 0.25) and those whose decimal repeats forever (like 1/3 = 0.333...).\nIrrational Numbers: those that CANNOT be written in p/q form. Their decimal neither terminates nor repeats — like √2, √3 and π (pi).\nReal Numbers = all Rationals + all Irrationals. Whatever number appears in an exam, it will be a real number.\nNow to Prime Numbers: a number greater than 1 with exactly TWO factors — 1 and the number itself. Like 2, 3, 5, 7, 11, 13, 17, 19, 23.\n1 is NOT prime, because it has only one factor (itself). And 1 is not composite either — 1 stands in its own class, separate from both.\n2 is the smallest prime and the only even prime, because every other prime is odd.\nComposite Numbers: numbers greater than 1 with more than two factors — like 4 (1, 2, 4), 6 (1, 2, 3, 6), 9 (1, 3, 9).\nCo-prime numbers: their HCF = 1. Note carefully — 4 and 9 are both composite, yet they are co-prime because they share no common factor except 1.\nTwin Primes: two prime numbers whose difference is only 2, like (3, 5), (5, 7), (11, 13), (17, 19).\nAn even number is one divisible by 2, an odd number is one not divisible by 2. The sum of one even and one odd is always odd.\nOne of the most powerful exam ideas: the real reason behind a divisibility rule is its LOGIC. For example, 10 divided by 3 leaves remainder 1, which is why the rule for 3 works on the digit sum.\nDivisibility by 2: if the last digit (unit digit) is 0, 2, 4, 6 or 8, the whole number is divisible by 2.\nDivisibility by 3: if the digit sum is divisible by 3, the whole number is divisible by 3. Example 48240: sum = 4+8+2+4+0 = 18 and 18 ÷ 3 = 6, so the number is divisible by 3.\nDivisibility by 5: last digit 0 or 5. Divisibility by 10: last digit only 0.\nDivisibility by 4: the number formed by the last TWO digits must be divisible by 4, because 100 itself is divisible by 4. Divisibility by 8: the last THREE digits must be divisible by 8, because 1000 itself is divisible by 8.\nDivisibility by 6: the number must be divisible by 2 AND by 3. Divisibility by 12: by 3 AND by 4 — both conditions together are required.\nDivisibility by 9: if the digit sum is divisible by 9, the whole number is divisible by 9.\nDivisibility by 11: starting from the right, the alternating (+, -, +, -) sum difference must be 0 or a multiple of 11.\nDivisibility by 7: double the last digit and subtract it from the remaining number. If the result is divisible by 7, the whole number is divisible by 7.\nDivisibility by 13: multiply the last digit by 4 and add it to the remaining number. If the result is divisible by 13, the whole number is divisible by 13.",
-              "formula": "• Natural Numbers N = {1, 2, 3, ...} — 0 is not included.\n• Whole Numbers W = {0, 1, 2, 3, ...} — 0 is whole only, not natural.\n• Integers Z = {..., -2, -1, 0, 1, 2, ...} — every whole number, negatives too.\n• Rational Q = p/q (q ≠ 0); every integer is rational because 5 = 5/1.\n• Irrational: cannot be written as p/q; decimal neither terminates nor repeats (√2, π).\n• Prime: exactly 2 factors (1 and itself); 1 is neither prime nor composite; 2 is the only even prime.\n• Composite: greater than 1 with more than 2 factors. Co-prime: HCF = 1 (like 4, 9).\n• ⚠️ Exam Trap: never call 0 natural; never call 1 prime; 9, 25, 49 are composite — being perfect squares does not make them prime.\n• Divisibility: 2→last digit even | 3→digit sum ÷3 | 4→last 2 digits ÷4 | 5→0/5 | 6→2+3 both | 7→rest − 2×last | 8→last 3 digits ÷8 | 9→digit sum ÷9 | 10→last digit 0 | 11→alternating diff ÷11 | 12→3+4 both | 13→rest + 4×last.\n• ⚠️ Exam Trap: for 6, checking 3 alone is not enough — the number must also be even; for 12, both 3 and 4 are required.",
-              "solvedExample": "Example 1: Classification — the numbers are: -7, 0, 3/5, √2, 11. Identify each family.\n• -7: Integer and Rational, but not Natural/Whole. (How and Why: negative numbers belong only to Integers and larger families, and -7 = -7/1 so it is rational.)\n• 0: Whole, Integer and Rational; not Natural. (How and Why: counting starts from 1 so 0 is not natural, but 0 = 0/1 so it is rational.)\n• 3/5: Rational only. (How and Why: it is in p/q form so rational, but it is not a whole number so not an integer.)\n• √2: Irrational (Real) only. (How and Why: its decimal 1.41421356... neither terminates nor repeats, so it cannot be written as p/q at all.)\n• 11: Natural, Whole, Integer, Rational — all of them, and Prime too. (How and Why: the factors of 11 are only 1 and 11, so it is prime.)\n\nExample 2: Can 48236 be divided by 3, 4, 6 and 11? Apply every rule.\n• By 3: digit sum = 4+8+2+3+6 = 23; 23 does not divide by 3. (How and Why: the rule for 3 says the digit sum must be divisible by 3; 23 is not, so 48236 is not divisible by 3 either.)\n• By 4: last two digits = 36; 36 ÷ 4 = 9 exactly. (How and Why: 100 itself is divisible by 4, so only the last 2 digits need checking.)\n• By 6: the number failed 3 itself, so it also fails 6. (How and Why: 6 = 2 × 3, so divisibility by 6 needs divisibility by both 2 and 3.)\n• By 11: alternating sum from the right = 6 - 3 + 2 - 8 + 4 = 1; 1 is neither 0 nor a multiple of 11. (How and Why: 10 ≡ -1 (mod 11), which is why the rule for 11 works on the alternating sum.)\n\nExample 3: Is 123456 divisible by 8 and by 13? Apply the 13 trick step by step.\n• By 8: last three digits = 456; 456 ÷ 8 = 57 exactly. (How and Why: 1000 itself is divisible by 8, so only the last 3 digits need checking.)\n• By 13 (Step 1): last digit 6 × 4 = 24; remaining number 12345 + 24 = 12369. (How and Why: in the 13 rule, last digit × 4 is added to the rest because 10 × 4 = 40, and 40 leaves remainder 1 on dividing by 13 — this does the job of 10.)\n• By 13 (Step 2): apply the same trick to 12369: 1236 + (9 × 4) = 1236 + 36 = 1272. (How and Why: to shrink a big number, repeat the trick until a 2-digit number remains.)\n• By 13 (Step 3): 1272 → 127 + (2 × 4) = 135. (How and Why: at every step the number shrank, but its property of divisibility by 13 did not change.)\n• By 13 (Step 4): 135 → 13 + (5 × 4) = 33; 33 does not divide by 13. (How and Why: the final result 33 is not divisible by 13, so the original number 123456 is not divisible by 13 either.)",
-              "trap": "⚠️ 0 is not natural, only whole. 1 is neither prime nor composite — these two are the most frequently asked traps.\n⚠️ Perfect squares (9, 25, 49) are NOT prime, they are composite because they have more than two factors.\n⚠️ For 6 check both 2 and 3; for 12 check both 3 and 4. Never tick an option seeing only one condition."
+            {
+              "q": "What is the value of 80 − [35 − (12 − 4)]?",
+              "options": [
+                "53",
+                "57",
+                "61",
+                "37"
+              ],
+              "ans": "53",
+              "exp": "Correct answer: 53.\n• Step 1: Innermost (12 − 4) = 8.\n• Step 2: Now inside [ ]: 35 − 8 = 27. (Bracket order: ( ) first, then { } / [ ].)\n• Step 3: Finally 80 − 27 = 53.\nWhy the other 3 options are wrong:\n• 57: this comes when the 4 in (12 − 4) is forgotten: 80 − 35 + 12 = 57.\n• 61: this comes when addition is done instead of subtraction inside: (12 + 4) = 16, 35 − 16 = 19, 80 − 19 = 61.\n• 37: this comes when the signs inside are not flipped while opening the outside-minus bracket: 80 − 35 − 8 = 37."
             },
-            "practice": [
-              {
-                "q": "Which of these numbers is neither prime nor composite?",
-                "options": [
-                  "0",
-                  "1",
-                  "4",
-                  "9"
-                ],
-                "ans": "1",
-                "exp": "Correct answer: 1.\n• 1 has only one factor — itself. A prime needs exactly 2 factors (1 and itself), so 1 is not prime.\n• A composite also needs more than 2 factors, so 1 is not composite either — 1 stands in its own class.\nWhy the other options are wrong:\n• 0: 0 is also neither prime nor composite, but when exams ask 'neither', the answer is always 1 because 0 is not counted in the factor family at all; 0 is a whole/integer number, its factor test does not even apply.\n• 4: factors 1, 2, 4 — more than 2, so it is composite.\n• 9: factors 1, 3, 9 — more than 2, so it is composite (being a perfect square does not make it prime)."
-              },
-              {
-                "q": "Which of these numbers is exactly divisible by 11?",
-                "options": [
-                  "48236",
-                  "13579",
-                  "2728",
-                  "4567"
-                ],
-                "ans": "2728",
-                "exp": "Correct answer: 2728.\n• Rule: the alternating sum difference from the right must be 0 or a multiple of 11. For 2728: 8 - 2 + 7 - 2 = 11. 11 is a multiple of 11, so 2728 ÷ 11 = 248 exactly.\nWhy the other options are wrong:\n• 48236: 6 - 3 + 2 - 8 + 4 = 1 — neither 0 nor a multiple of 11, so it will not divide.\n• 13579: 9 - 7 + 5 - 3 + 1 = 5 — not a multiple of 11.\n• 4567: 7 - 6 + 5 - 4 = 2 — will not divide by 11.\nRemember the trick: for 11, always apply + - + - from the right; the answer must come out 0 or 11, 22, 33..."
-              },
-              {
-                "q": "What is the smallest 4-digit number that is exactly divisible by 12?",
-                "options": [
-                  "1002",
-                  "1008",
-                  "1014",
-                  "1020"
-                ],
-                "ans": "1008",
-                "exp": "Correct answer: 1008.\n• 12 = 3 × 4, so the number must be divisible by 3 AND by 4. 1008: digit sum = 1+0+0+8 = 9, 9 ÷ 3 divides; last two digits 08, 8 ÷ 4 divides. Both conditions meet, so 1008 ÷ 12 = 84.\n• Why it is the smallest: above 1000, the first exact multiple of 12 is 1008 itself (1000 = 12×83 + 4, so the next multiple is 1000 + 8 = 1008).\nWhy the other options are wrong:\n• 1002: digit sum = 3 (divisible by 3), but last two digits 02, 2 ÷ 4 does not divide — the 4-condition fails.\n• 1014: digit sum = 6 (divisible by 3), but last two digits 14 ÷ 4 does not divide — the 4-condition fails.\n• 1020: this is divisible by 12 (1020 ÷ 12 = 85), but it is larger than 1008, so it is not the 'smallest'."
-              },
-              {
-                "q": "Which of these numbers is Irrational?",
-                "options": [
-                  "√9",
-                  "0.333...",
-                  "√2",
-                  "22/7"
-                ],
-                "ans": "√2",
-                "exp": "Correct answer: √2.\n• The decimal of √2 is 1.41421356... it neither terminates nor ever repeats in any pattern — so it cannot be written in p/q form at all, making it irrational.\nWhy the other options are wrong:\n• √9 = 3 — the root of a perfect square gives a whole integer, and every integer is rational (3 = 3/1).\n• 0.333... = 1/3 — the decimal is repeating, and anything repeating can be written as p/q, so it is rational.\n• 22/7 — this is itself in p/q form (22 and 7 are integers), so it is rational. It is only an approximation of π; the real π is irrational."
-              },
-              {
-                "q": "Using the 13 trick, check — which number is exactly divisible by 13?",
-                "options": [
-                  "6552",
-                  "7845",
-                  "1234",
-                  "5678"
-                ],
-                "ans": "6552",
-                "exp": "Correct answer: 6552.\n• Trick: add last digit × 4 to the rest, repeat. 6552 → 655 + (2×4) = 663 → 66 + (3×4) = 78 → 78 ÷ 13 = 6 exactly, so 6552 is also divisible by 13 (6552 ÷ 13 = 504).\nWhy the other options are wrong:\n• 7845 → 784 + 20 = 804 → 80 + 16 = 96 → 96 ÷ 13 does not divide (13×7 = 91), so it will not divide.\n• 1234 → 123 + 16 = 139 → 13 + 36 = 49 → 49 ÷ 13 does not divide.\n• 5678 → 567 + 32 = 599 → 59 + 36 = 95 → 95 ÷ 13 does not divide (13×7 = 91)."
-              }
-            ]
-          },
-          {
-            "tierName": "Part 2: VBODMAS Priority Order, Bracket Opening & 'Of' vs 'Multiply' Trap",
-            "lesson": {
-              "concept": "VBODMAS does not just mean \"remember BODMAS\" — it means first V, then B, then O, then D/M, then A/S. Every step is solved in exactly this order; no shortcut can change the order.\nV = Vinculum, the straight line drawn over a number (bar). Example: in 8 - 3̄, the line over 3 is called a bar.\nThe bar is solved first of all — even before brackets, because the bar itself works like a small bracket.\nThe minus sign outside the bar does NOT enter inside the bar. 18 - (8 - 3̄): first the bar = 8 - 3 = 5, then (18 - 5) = 13. The outside minus will not become +3 inside.\nB = Brackets: ( ), { }, [ ]. Opening order is always smallest to biggest — first ( ), then { }, then [ ]. It never happens the other way round.\nIf one bracket sits inside another, the innermost opens first — exactly like onion layers, from inside to outside.\nIf a minus sign stands outside a bracket, opening the bracket flips every sign inside: -(a - b) = -a + b. If a plus sign stands outside, nothing changes.\nIf a number stands before a bracket without any sign, like 3(2+1), it means 3 × (2+1) = 9. The bracket itself hides a multiplication.\nO = Of, meaning \"ka\" in Hindi. Like \"4 ka 2\" means 4 × 2 = 8. But Of is not an ordinary multiplication — Of is solved even BEFORE Division (÷), and this is the biggest trap in VBODMAS.\nTrap example: 36 ÷ 6 of 3. If you do 36 ÷ 6 = 6 first, the answer becomes 18 — that is WRONG. Correct way: first 6 of 3 = 18, then 36 ÷ 18 = 2.\nIn percentage questions, \"15% of 240\" also uses this same Of: 15/100 × 240 = 36.\nD = Divide (÷) and M = Multiply (×): these two are at the SAME level. Their order is left to right — whichever operator appears first gets solved first.\nThis does not mean all divisions in the question happen before all multiplications. In 48 ÷ 8 × 3 move left to right: 48 ÷ 8 = 6, then 6 × 3 = 18.\nA = Add (+) and S = Subtract (-): these are also at one level, moving left to right, but they come only after multiplication/division.\nThe full VBODMAS order in one line: V (bar) → B (bracket) → O (Of) → D/M (left-right) → A/S (left-right).\nThe fraction bar (the horizontal line) also works like a bracket: first solve the numerator (top part) and denominator (bottom part) separately, then divide at the very end.\nLike (18 + 6) ÷ (4 - 1): top 24, bottom 3, answer 8. Fraction or not, the top and bottom parts finish first.\nRemember sign rules for negatives: (+) × (+) = +, (-) × (-) = +, (+) × (-) = -, (-) × (+) = -. Two minuses make a plus.\nVBODMAS applies in exactly the same way to decimal numbers — decimals do not change the order at all.\nThe safest exam strategy: first the bar, then the innermost bracket, then brackets moving outward, then Of, then ÷× left to right, and finally add-subtract left to right.\nAfter every step write the new number and cross out the old one — in long calculations, counting an old number again is the most common mistake.\nSpeed trick: scan the question first to see if a bar or Of is present — if yes, that will be the first step, and that is exactly the step most students miss.\nFinal golden rule: every time a bracket opens, the number should get smaller. If the number grows after opening a bracket, a sign mistake has happened somewhere — stop right there and check.",
-              "formula": "• VBODMAS order: V (Bar) > B (Bracket ()→{}→[]) > O (Of = ka) > D/M (÷, × left to right) > A/S (+, - left to right).\n• Bar rule: the line over a number is solved first; the outside minus does not go inside. 18-(8-3̄): bar = 5 → 18-5 = 13.\n• Bracket order: first ( ), then { }, then [ ]; the innermost bracket always opens first.\n• Minus-bracket rule: -(a-b) = -a+b (inner signs flip); +(a-b) = a-b (no change).\n• ⚠️ Exam Trap (Of trap): 36÷6 of 3 = 36÷18 = 2. Doing 36÷6 first is the biggest trap — Of comes before Division.\n• D/M same level: 48÷8×3 = 6×3 = 18 (left to right). The myth \"all ÷ first, all × later\" is wrong.\n• A/S same level: addition-subtraction comes after ÷× and moves left to right.\n• Fraction bar: solve the numerator first, then the denominator, divide at the very end.\n• A bracket without a sign hides a multiplication: 3(2+1) = 3×3 = 9.\n• ⚠️ Exam Trap: re-check inner signs the moment a bracket opens; after a minus, a bracket flips every inner -, +.",
-              "solvedExample": "Example 1: Find the value of 36 ÷ 6 of 3 + [15 - (8 - 3)].\n• Step 1 (Bracket): first (8 - 3) = 5. (How and Why: the innermost bracket opens first, so the small bracket was solved first.)\n• Step 2 (Bracket): [15 - 5] = 10. (How and Why: as soon as the inner bracket finishes, the outer bracket opens.)\n• Step 3 (Of): 6 of 3 = 6 × 3 = 18. (How and Why: Of means multiplication, and Of is solved before Division — that is why 36 ÷ 6 was not done first.)\n• Step 4 (Divide): 36 ÷ 18 = 2. (How and Why: the Of part became 18, now it is division's turn.)\n• Step 5 (Add): 2 + 10 = 12. Answer: 12. (How and Why: addition-subtraction comes last in VBODMAS.)\n\nExample 2: Find the value of 25 - [16 - {14 - (18 - 8 - 3̄)}]. This is a bar question.\n• Step 1 (Bar): 8 - 3̄ will be solved first, inside the bar 8 - 3 = 5. (How and Why: in VBODMAS, V comes first; the bar is solved even before brackets.)\n• Step 2 (Small Bracket): (18 - 5) = 13. (How and Why: as soon as the bar finishes, the ( ) bracket outside it opens; the outside minus did not go inside.)\n• Step 3 (Middle Bracket): {14 - 13} = 1. (How and Why: after ( ), it is the turn of {} to open.)\n• Step 4 (Big Bracket): [16 - 1] = 15. (How and Why: after {} finishes, the outermost [ ] bracket remains.)\n• Step 5 (Subtract): 25 - 15 = 10. Answer: 10. (How and Why: all brackets are done, only the final subtraction remains.)\n\nExample 3: Find the value of 72 ÷ [12 - {18 ÷ 3 of 2 + (7 - 4)}].\n• Step 1 (Small Bracket): (7 - 4) = 3. (How and Why: the innermost ( ) bracket opens first.)\n• Step 2 (Of): 3 of 2 = 3 × 2 = 6. (How and Why: Of is solved before Division, so 18 ÷ 3 was not done first.)\n• Step 3 (Divide): 18 ÷ 6 = 3. (How and Why: the Of part became 6, now division can be applied.)\n• Step 4 (Middle Bracket): {3 + 3} = 6. (How and Why: inside {} both the division and the small bracket are finished, now their sum will be taken.)\n• Step 5 (Big Bracket): [12 - 6] = 6. (How and Why: as soon as {} finishes, [ ] opens.)\n• Step 6 (Divide): 72 ÷ 6 = 12. Answer: 12. (How and Why: all brackets are finished, division remains at the end.)",
-              "trap": "⚠️ The Of trap is the biggest: in 36÷6 of 3 never do 36÷6 first, first do 6 of 3 = 18.\n⚠️ The minus outside a bar does not go inside — in 18-(8-3̄) the outside minus will not become +3.\n⚠️ ÷ and × are at one level: move left to right; the \"all ÷ first\" myth gives the wrong answer in exams."
+            {
+              "q": "What is the value of 50 ÷ 5 of 2 + 3 × 4?",
+              "options": [
+                "17",
+                "32",
+                "22",
+                "12"
+              ],
+              "ans": "17",
+              "exp": "Correct answer: 17.\n• Step 1: 'of' first: 5 of 2 = 10.\n• Step 2: Now 50 ÷ 10 = 5, and 3 × 4 = 12 (Division and Multiplication at one level, left to right).\n• Step 3: Finally addition: 5 + 12 = 17.\nWhy the other 3 options are wrong:\n• 32: this comes when 'of' is treated as ordinary × and done left-to-right: 50 ÷ 5 = 10, 10 × 2 = 20, then 20 + 12 = 32.\n• 22: this comes when the 'of' part itself is forgotten: 50 ÷ 5 = 10, then 10 + 12 = 22.\n• 12: this is only the 3 × 4 part — forgot to add the first part 50 ÷ 5 of 2 = 5."
             },
-            "practice": [
-              {
-                "q": "What will be the value of 24 ÷ 4 of 2 + 7?",
-                "options": [
-                  "19",
-                  "10",
-                  "3",
-                  "12"
-                ],
-                "ans": "10",
-                "exp": "Correct answer: 10.\n• Step 1 (Of first): 4 of 2 = 4 × 2 = 8.\n• Step 2 (Divide): 24 ÷ 8 = 3.\n• Step 3 (Add): 3 + 7 = 10.\nWhy the other options are wrong:\n• 19: this comes when you first do 24 ÷ 4 = 6 and move left-to-right 6 × 2 = 12, then 12 + 7 = 19 — the Of trap, which exams love to set.\n• 3: this is the answer up to Step 2; forgetting the final +7 gives 3.\n• 12: 24 ÷ 4 = 6 × 2 = 12 — treating Of as ordinary multiplication, moving left-to-right, and then forgetting +7."
-              },
-              {
-                "q": "Evaluate: 40 - [20 - {12 - (6 - 2)}]",
-                "options": [
-                  "28",
-                  "12",
-                  "32",
-                  "24"
-                ],
-                "ans": "28",
-                "exp": "Correct answer: 28.\n• Step 1: (6 - 2) = 4.\n• Step 2: {12 - 4} = 8.\n• Step 3: [20 - 8] = 12.\n• Step 4: 40 - 12 = 28.\nWhy the other options are wrong:\n• 12: this is the middle answer of Step 3 — forgetting the outermost 40 - ... gives 12.\n• 32: this comes from skipping the outermost [ ] bracket and directly doing 40 - 8.\n• 24: if instead of (6 - 2) you take 6 + 2 = 8: {12 - 8} = 4, [20 - 4] = 16, 40 - 16 = 24 — misreading the inner subtraction as addition."
-              },
-              {
-                "q": "What will be the value of 30 - [18 - {12 - (9 - 4 - 1̄)}]?",
-                "options": [
-                  "18",
-                  "12",
-                  "24",
-                  "6"
-                ],
-                "ans": "18",
-                "exp": "Correct answer: 18.\n• Step 1 (Bar): 4 - 1̄ = 4 - 1 = 3.\n• Step 2 (Small Bracket): (9 - 3) = 6.\n• Step 3 (Middle Bracket): {12 - 6} = 6.\n• Step 4 (Big Bracket): [18 - 6] = 12.\n• Step 5 (Subtract): 30 - 12 = 18.\nWhy the other options are wrong:\n• 12: this is the middle answer of Step 4 — forgetting the outermost 30 - ... gives 12.\n• 24: this comes from skipping the outermost [18 - ...] bracket and directly doing 30 - 6.\n• 6: stopping at {12 - 6} = 6, or taking [18 - 12] = 6 — both are incomplete calculations, the final step remains."
-              },
-              {
-                "q": "Evaluate: 15 - (8 - 3) + 2 × 4",
-                "options": [
-                  "18",
-                  "12",
-                  "10",
-                  "28"
-                ],
-                "ans": "18",
-                "exp": "Correct answer: 18.\n• Step 1 (Bracket): (8 - 3) = 5.\n• Step 2 (Multiply): 2 × 4 = 8.\n• Step 3 (Add-subtract left to right): 15 - 5 = 10, then 10 + 8 = 18.\nWhy the other options are wrong:\n• 12: pushing the minus inside the bracket, 15 - 8 - 3 + 8 = 12 — the minus-bracket sign mistake.\n• 10: solving only the bracket and stopping (15 - 5 = 10), forgetting the final + 2 × 4.\n• 28: misreading the outside minus as plus gives 15 + 5 + 8 = 28."
-              },
-              {
-                "q": "What will be the value of (18 + 6) ÷ (4 - 1) × 2 + 9 ÷ 3 of 3?",
-                "options": [
-                  "17",
-                  "25",
-                  "19",
-                  "11"
-                ],
-                "ans": "17",
-                "exp": "Correct answer: 17.\n• Step 1 (Brackets): (18 + 6) = 24 and (4 - 1) = 3.\n• Step 2 (Divide-Multiply left-right): 24 ÷ 3 = 8, then 8 × 2 = 16.\n• Step 3 (Of first): 3 of 3 = 9.\n• Step 4 (Divide): 9 ÷ 9 = 1.\n• Step 5 (Add): 16 + 1 = 17.\nWhy the other options are wrong:\n• 25: doing 9 ÷ 3 of 3 left-to-right: 9 ÷ 3 = 3 × 3 = 9, then 16 + 9 = 25 — the classic Of trap.\n• 19: forgetting Of and taking only 9 ÷ 3 = 3, then 16 + 3 = 19.\n• 11: taking 8 + 2 = 10 instead of 8 × 2 in the middle (forgetting multiplication), then 10 + 1 = 11."
-              }
-            ]
-          },
-          {
-            "tierName": "Part 3: Unit Digit, Remainder Theorem & Trailing Zeros Shortcuts",
-            "lesson": {
-              "concept": "Unit digit means the last (rightmost) digit of a number. In addition, subtraction and multiplication, only the unit digit decides the unit digit of the answer.\nWhy? Because 10, 20, 30, 100... are all multiples of 10. Their part goes into carry, it cannot change the unit digit.\nAddition example: 128 + 457. Unit digits 8 + 7 = 15, so the unit digit of the answer will be 5 (the middle 1 is carry, not the unit digit).\nMultiplication example: 23 × 47. Multiply only the unit digits: 3 × 7 = 21, so the unit digit of the answer will be 1.\nCareful in subtraction: if the unit digit is smaller, borrow 10 from the previous digit. 52 - 38: 12 - 8 = 4, so the unit digit will be 4.\nOne of the biggest traps: there is NO direct unit-digit rule in DIVISION. For division questions, always apply the Remainder Theorem, not the unit digit.\nIn powers, the unit digit forms a cycle. Look at powers of 2: 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16 (unit 6), 2⁵ = 32 (unit 2) — from here 2, 4, 8, 6 will repeat again.\nEvery base has its own cycle: 2, 3, 7, 8 have period 4; 4 and 9 have period 2; 0, 1, 5, 6 always keep the same unit digit (fixed).\nRemember the cycle table: 2→2,4,8,6 | 3→3,9,7,1 | 7→7,9,3,1 | 8→8,4,2,6 | 4→4,6 | 9→9,1.\nFormula: divide the exponent by 4. Remainder 0 means the 4th digit of the cycle; remainder r means the r-th digit of the cycle (1-indexed).\nExample logic: in 3⁴⁷, dividing 47 by 4 leaves remainder 3, so the 3rd digit of cycle 3, 9, 7, 1 = 7, and the unit digit of the answer will be 7.\nIn multiplication of two powers: first find the unit digit of each power, then multiply those two and take its unit digit. Like 3⁴⁷ × 7⁴²: units 7 and 9, product 63, unit digit 3.\nRemainder Theorem: Dividend = Divisor × Quotient + Remainder, where 0 ≤ Remainder < Divisor.\nRemainder means the part left over after division. Like 47 ÷ 5: 47 = 5 × 9 + 2, so remainder = 2.\nFind remainders of big powers using cycles: dividing 2¹⁰⁰ by 7 gives a cycle of period 3 (2, 4, 1), because dividing 2³ = 8 by 7 leaves 1.\nThe negative trick also works: dividing 2 by 3, 2 ≡ -1 (mod 3), so 2ʸ (even power) mod 3 = 1 and 2ⁿ (odd power) mod 3 = 2.\nRemainder of a sum: first find the remainder of each number (with that divisor), add them, then divide the sum by the divisor.\nRemainder of a product: first find the remainder of each number, multiply them, then divide the product by the divisor. Example: mod 11, 12345 has remainder 3 and 6789 has remainder 2, product = 6, so the remainder of the whole product will be 6.\nAlgebraic Remainder Theorem: dividing f(x) by (x - a) gives remainder = f(a). That is, put the root of the divisor in place of x, and you get the remainder directly.\nTrailing Zeros means the count of zeros lined up at the end of a number. They are formed by pairs of 10 = 2 × 5.\nInside a number, factors of 2 are usually plentiful, but factors of 5 are fewer — so the count of zeros always stops at the factors of 5.\nLegendre Formula for factorials: trailing zeros in n! = floor(n/5) + floor(n/25) + floor(n/125) + ... as long as the quotient stays above 1.\nExample: zeros in 100! = 100/5 (20) + 100/25 (4) = 24. Writing only 20 is the most common trap, because 25, 50, 75, 100 each hide an extra 5.\nTo count zeros in any product, count the factors of 2 and 5 in all numbers; as many complete (2,5) pairs form, that many zeros there will be — i.e. min(count of 2s, count of 5s).\nVerify it yourself: 5! = 120 (1 zero, because floor(5/5)=1) and 10! = 3628800 (2 zeros, because floor(10/5)=2).\nIts exam use: in four options, immediately eliminate those whose unit digit does not match, and in remainder questions the cycle method gives the answer in 10 seconds.\nOne last thing to note: the remainder is always positive and smaller than the divisor. You may use a negative remainder in middle calculations, but the final answer will always lie between 0 and divisor-1.",
-              "formula": "• Unit digit addition/multiplication: look only at last digits (unit digits); carry does not change the final unit digit.\n• Power cycles: 2, 3, 7, 8 → period 4 | 4, 9 → period 2 | 0, 1, 5, 6 → fixed unit digit.\n• Cycle rule: take exponent ÷ 4 remainder; remainder 0 means the 4th digit of the cycle, otherwise the remainder-th digit.\n• ⚠️ Exam Trap: there is NO unit-digit rule in division — for division, apply the remainder theorem.\n• Remainder identity: Dividend = Divisor × Quotient + Remainder, where 0 ≤ Remainder < Divisor.\n• (a + b) mod m and (a × b) mod m: first find remainders, then apply addition/multiplication on them and take mod m.\n• 2ⁿ mod 3: (-1)ⁿ trick — even exponent = 1, odd exponent = 2. 2ⁿ mod 7 cycle (period 3): 2, 4, 1.\n• Trailing zeros of n! = floor(n/5) + floor(n/25) + floor(n/125) + ... (while quotient ≥ 1).\n• Trailing zeros of a product = min(count of factors of 2, count of factors of 5).\n• ⚠️ Exam Trap: zeros in 100! are 24, not 20 — 25, 50, 75, 100 each hide a second 5.",
-              "solvedExample": "Example 1: Find the unit digit of 3⁴⁷ × 7⁴².\n• Step 1: unit digit of 3⁴⁷: cycle 3, 9, 7, 1; 47 ÷ 4 remainder 3, so the 3rd digit = 7. (How and Why: the unit digit of powers of 3 repeats every 4 steps, so we take exponent mod 4.)\n• Step 2: unit digit of 7⁴²: cycle 7, 9, 3, 1; 42 ÷ 4 remainder 2, so the 2nd digit = 9. (How and Why: the cycle of 7 also has period 4; remainder 2 means the 2nd position.)\n• Step 3: multiply both units: 7 × 9 = 63, its unit digit is 3. (How and Why: in multiplication, only the unit digits' product gives the final unit digit; middle digits do not matter.)\n• Answer: the unit digit of the whole product = 3. (How and Why: the middle 6 is carry — the real number will end in 3.)\n\nExample 2: What remainder will 2¹⁰⁰ give on dividing by 7?\n• Step 1: build the cycle of powers of 2 mod 7: 2¹=2, 2²=4, 2³=8→1 (mod 7), so the cycle is 2, 4, 1 (period 3). (How and Why: dividing 8 by 7 leaves 1, so every 3rd power returns to 1.)\n• Step 2: divide exponent 100 by 3: 100 = 3 × 33 + 1, remainder 1. (How and Why: the cycle has period 3, so exponent mod 3 gives the position.)\n• Step 3: remainder 1 means the 1st digit of the cycle = 2. (How and Why: 2⁹⁹ = (2³)³³ ≡ 1 (mod 7), so 2¹⁰⁰ = 2⁹⁹ × 2 ≡ 2 (mod 7).)\n• Answer: remainder = 2. (How and Why: 2 is smaller than divisor 7, so this is a valid remainder.)\n\nExample 3: How many zeros will be at the end of 75!?\n• Step 1: floor(75/5) = 15 — from 1 to 75 there are 15 multiples of 5 in total. (How and Why: every multiple of 5 gives one factor 5, and 2s are never in short supply alongside.)\n• Step 2: floor(75/25) = 3 — 25, 50, 75 each hide an extra 5. (How and Why: 25 = 5 × 5, meaning 25 contains TWO 5s; the first was counted in 15, the second is counted here.)\n• Step 3: floor(75/125) = 0 — 125 is bigger than 75, so stop here. (How and Why: once the quotient falls below 1, no further term is added.)\n• Step 4: total zeros = 15 + 3 = 18. (How and Why: 75! has 18 factors of 5 in total, and more factors of 2 than that, so 18 complete (2×5) pairs will form — each pair gives one zero.)",
-              "trap": "⚠️ Never apply the unit-digit rule in division — there the remainder theorem applies, not the unit digit.\n⚠️ When exponent mod 4 gives remainder 0, take the 4th digit of the cycle, not 0 — this is the most common cycle mistake.\n⚠️ Zeros in 100! are 24, not 20. Multiples of 25 (25, 50, 75, 100) each give one extra 5."
+            {
+              "q": "What is the value of 36 ÷ (6 ÷ 2 + 3) × 3, where (6 ÷ 2 + 3) has a vinculum?",
+              "options": [
+                "18",
+                "2",
+                "6",
+                "54"
+              ],
+              "ans": "18",
+              "exp": "Correct answer: 18.\n• Step 1: The vinculum part first: in 6 ÷ 2 + 3, first Division 6 ÷ 2 = 3, then 3 + 3 = 6.\n• Step 2: Now the expression became 36 ÷ 6 × 3. ÷ and × at one level, left to right: 36 ÷ 6 = 6.\n• Step 3: 6 × 3 = 18.\nWhy the other 3 options are wrong:\n• 6: this is only the middle answer of Step 2 (36 ÷ 6 = 6) — forgot to apply the final × 3.\n• 2: this comes when the final × 3 is mistakenly taken as ÷ 3: 36 ÷ 6 = 6, then 6 ÷ 3 = 2.\n• 54: this comes when only 2 is taken inside the vinculum: 36 ÷ 2 × 3 = 18 × 3 = 54 — the whole vinculum part (6÷2+3 = 6) was not evaluated."
             },
-            "practice": [
-              {
-                "q": "What will be the unit digit of 2³⁵?",
-                "options": [
-                  "2",
-                  "4",
-                  "6",
-                  "8"
-                ],
-                "ans": "8",
-                "exp": "Correct answer: 8.\n• Cycle of 2: 2, 4, 8, 6 (period 4). 35 ÷ 4 = remainder 3, so the 3rd digit of the cycle = 8.\nWhy the other options are wrong:\n• 2: this is the 1st digit of the cycle — it comes from wrongly taking remainder 1 on dividing 35 by 4 (35 ÷ 4 = 8 remainder 3, not 1).\n• 4: this is the 2nd digit of the cycle — the mistake of taking remainder 2.\n• 6: this is the 4th digit of the cycle — the mistake of taking remainder 0; 35 is odd, remainder 0 is impossible."
-              },
-              {
-                "q": "What remainder will 3¹⁰⁰ give on dividing by 5?",
-                "options": [
-                  "3",
-                  "4",
-                  "2",
-                  "1"
-                ],
-                "ans": "1",
-                "exp": "Correct answer: 1.\n• Dividing by 5, cycle of 3: 3¹=3, 3²=9→4, 3³→2, 3⁴→1, then it repeats (period 4). 100 ÷ 4 leaves remainder 0, meaning the 4th digit of the cycle = 1.\nWhy the other options are wrong:\n• 3: the 1st digit of the cycle — the mistake of taking remainder 1.\n• 4: the 2nd digit of the cycle — the mistake of taking remainder 2.\n• 2: the 3rd digit of the cycle — the mistake of taking remainder 3.\nGolden rule: when remainder comes 0, do not write '0' — take the last digit of the cycle."
-              },
-              {
-                "q": "How many trailing zeros will 100! have?",
-                "options": [
-                  "20",
-                  "24",
-                  "25",
-                  "10"
-                ],
-                "ans": "24",
-                "exp": "Correct answer: 24.\n• Legendre formula: floor(100/5) + floor(100/25) + floor(100/125) = 20 + 4 + 0 = 24.\nWhy the other options are wrong:\n• 20: taking only the first term (floor(100/5)) and stopping — forgetting the extra 5s hidden in 25, 50, 75, 100. This is the biggest trap option.\n• 25: this comes from wrongly taking the second term as (100/20 = 5); the correct second term is 100/25 = 4.\n• 10: this is the wrong formula of dividing 100 by 10 — zeros are found by counting factors of 5, not by counting 10s."
-              },
-              {
-                "q": "What will be the unit digit of 9¹⁸?",
-                "options": [
-                  "9",
-                  "1",
-                  "7",
-                  "3"
-                ],
-                "ans": "1",
-                "exp": "Correct answer: 1.\n• Cycle of 9: 9, 1 (period 2) — odd power gives 9, even power gives 1. 18 is even, so the unit digit = 1.\nWhy the other options are wrong:\n• 9: this would happen if the exponent were odd (9¹, 9³, 9⁵... all end in 9) — 18 is even, so no.\n• 7: this is a digit from the cycle of 7 (7, 9, 3, 1) — the base is 9, not 7, so the cycle itself was taken wrong.\n• 3: this is a digit from the cycle of 3 — the base was misread."
-              },
-              {
-                "q": "What remainder will 12345 × 6789 give on dividing by 11?",
-                "options": [
-                  "6",
-                  "5",
-                  "7",
-                  "11"
-                ],
-                "ans": "6",
-                "exp": "Correct answer: 6.\n• Step 1: 12345 ÷ 11 = 1122 remainder 3 (because 11×1122 = 12342).\n• Step 2: 6789 ÷ 11 = 617 remainder 2 (because 11×617 = 6787).\n• Step 3 (remainder of a product): product of remainders = 3 × 2 = 6; 6 < 11, so the final remainder = 6.\nWhy the other options are wrong:\n• 5: this is the mistake of adding the remainders (3 + 2 = 5) instead of multiplying — a product question needs the product-of-remainders rule.\n• 7: this comes when one remainder is counted 1 too high (taking a wrong remainder instead of 3 × 2).\n• 11: a remainder can never equal the divisor (11) — the remainder is always smaller than the divisor (between 0 and 10)."
-              }
-            ]
-          },
-          {
-            "tierName": "Part 4: SSC CGL / CHSL & RRB NTPC High-Level Simplification PYQs",
-            "lesson": {
-              "concept": "Mains-level simplification questions in SSC CGL/CHSL and RRB NTPC are no new mathematics — they mix the rules of Parts 1, 2 and 3 into a single question.\nThe question looks big, but inside it hides only three things: VBODMAS order, the depth of brackets/bars, and one hidden trap (Of, minus-bracket, or decimal point).\nSo preparation for Mains does not mean memorizing more questions — it means recognizing the correct first step by scanning every question in 5 seconds.\nThe first-5-seconds scan (exam strategy): (1) Is there a bar? (2) Is there an Of? (3) How deeply are brackets nested? (4) Is this a fraction bar or a decimal? After this scan the first step decides itself.\nAlways begin from the innermost: bar → smallest bracket ( ) → { } → [ ] → Of → ÷× left-right → add-subtract left-right. Never break this order.\nOption elimination is the fastest weapon: among four options, cut the one whose unit digit does not match your unit digit. Often 2 options die right there.\nDivisibility elimination also works: if the answer must be divisible by 3 and some option's digit sum is not divisible by 3, that option is out.\nBefore multiplying big numbers, always cancel: in 210 ÷ 150, instead of direct division cut both by 30 → 7/5 = 1.4. Cancelling halves the calculation.\nIn fractions, solve numerator and denominator separately, and keep cancelling fractions appearing in between by HCF so numbers stay small.\nPercentage + Of PYQs are very common: \"15% of 240\" means 240 × 15/100. Instead of cutting 240 by 100 first, think of cancelling with 15 — 24 × 15 = 360, then ÷ 10 = 36.\nIn decimal questions the most common mistake is the place of the decimal point: 56 ÷ 20 = 2.8, not 28. After every division, check the size once — the answer should look the size of the question.\nDo not fear negative intermediate values: -4 coming inside a bracket is normal. Carry the sign carefully forward and apply minus × minus = plus.\nIn bar + nested bracket PYQs (like 100 - [60 - {30 - (20 - 10 - 5̄)}]) the most common mistake is treating the bar as an ordinary minus.\nRemember: the bar part will be solved first, and only after that will the numbers around it get added/subtracted. In (20 - 10 - 5̄), first bar = 5, then 20 - 5 = 15 — directly left-to-right 20 - 10 - 5 = 5 gives the wrong answer.\nThe small square shortcut works in PYQs: if the unit digit is 5 (like 35, 75), its square = 25 at the end, and with the preceding digits (3) 3 × 4 = 12 → 1225. This fits directly into simplifications.\nCombined unit-digit + VBODMAS questions also come: first find the unit digit of the power from its cycle, then do the rest of the simplification normally.\nThe truth about time management: do not spend more than 30-40 seconds on one simplification question. If brackets are nested more than 3 deep and nothing clicks, leave that question and move on — those same 40 seconds will secure one definite number in another easy question.\nAfter every step, write the intermediate value in a short line and cross out the old number. In Mains, mistakes happen not in calculation, but in \"counting the old number again\".\nEven if some option seems to match a middle calculation, still go to the final step — question setters turn middle values themselves into wrong options (intermediate traps).\nRecognize example patterns: in SSC, a question like \"72 ÷ [12 - {18 ÷ 3 of 2 + (7 - 4)}]\" comes again and again — open from inside to outside and keep Of first, the answer will be 12.\nIn RRB NTPC, decimal and percentage mixes come more: \"15% of 240 + 25% of 180 - 48 ÷ 4 × 2\" → 36 + 45 - 24 = 57. First the Of (percentage) parts, then ÷×, finally add-subtract.\nFinal golden rule: scan → inside to outside → cancel → unit-digit check. Follow these four steps and any Mains simplification question, however big it looks, will be done in 40 seconds.",
-              "formula": "• Exam order is always the same: scan (bar/Of/bracket?) → inside to outside → Of → ÷× left-right → add-subtract left-right.\n• Unit-digit elimination: cut the option whose unit digit does not match immediately — often 2 options die right there.\n• Cancel first, multiply later: 210 ÷ 150 = 7/5 = 1.4 (cut both by 30).\n• Percentage Of: x% of N = (x/100) × N. Think of the small cancellation first, then multiply.\n• Ending-5 square trick: (10a + 5)² = 100 × a(a+1) + 25. Like 35² = 1225 (3×4 = 12, 25 at the end).\n• Bar + bracket nested: first the bar, then the innermost ( ), then { }, then [ ] — inside to outside, always.\n• Check signs every time a bracket opens: after a minus, a bracket flips the inner signs.\n• ⚠️ Exam Trap: keep Of before ÷; moving left-to-right gives a wrong big answer instead of 1.4.\n• ⚠️ Exam Trap: decimal point place — 56÷20 = 2.8, not 28. Check size after every division.\n• Time rule: not more than 30-40 seconds on one question; a middle intermediate value is often a wrong option, go to the final step.",
-              "solvedExample": "Example 1: Find the value of 56 ÷ [12 + {18 - (15 - 9 - 4̄)}]. (SSC pattern: bar + nested bracket + decimal answer)\n• Step 1 (Bar): 9 - 4̄ = 9 - 4 = 5. (How and Why: in VBODMAS, V comes first; the bar is solved even before brackets.)\n• Step 2 (Small Bracket): (15 - 5) = 10. (How and Why: as soon as the bar finishes, the innermost ( ) bracket opens.)\n• Step 3 (Middle Bracket): {18 - 10} = 8. (How and Why: after ( ), it is the turn of {} to open.)\n• Step 4 (Big Bracket): [12 + 8] = 20. (How and Why: after {} finishes, the outermost [ ] bracket remains.)\n• Step 5 (Divide): 56 ÷ 20 = 2.8. (How and Why: all brackets are done; cutting 56 by 20 gives 2.8 — mind the decimal point, 28 will not come.)\n\nExample 2: Find the value of {(36 ÷ 9 × 5) + (24 ÷ 8 of 3)} ÷ {(20 - 8) ÷ 4} + 3.\n• Step 1 (First part of numerator): 36 ÷ 9 = 4, then 4 × 5 = 20. (How and Why: ÷ and × are at one level, so we moved left to right.)\n• Step 2 (Of part of numerator): 8 of 3 = 24, then 24 ÷ 24 = 1. (How and Why: Of is solved before Division, so first 8 of 3 = 24 was done, then 24 ÷ 24 = 1.)\n• Step 3 (Numerator sum): 20 + 1 = 21. (How and Why: without completely solving the top part of the fraction, we cannot go below.)\n• Step 4 (Denominator): (20 - 8) = 12, then 12 ÷ 4 = 3. (How and Why: the fraction bar works like a bracket — the bottom part is solved separately.)\n• Step 5 (Fraction divide): 21 ÷ 3 = 7. (How and Why: top 21 and bottom 3 are ready, now the final division will apply.)\n• Step 6 (Final addition): 7 + 3 = 10. Answer: 10. (How and Why: addition-subtraction is the final step.)\n\nExample 3: Find the value of 15% of 240 + 25% of 180 - 48 ÷ 4 × 2. (RRB pattern: percentage Of + ÷× mix)\n• Step 1 (First percentage): 15% of 240 = 240 × 15/100 = 36. (How and Why: \"of\" means multiplication, and the shortcut 240 ÷ 100 × 15 gives 36.)\n• Step 2 (Second percentage): 25% of 180 = 180 × 25/100 = 45. (How and Why: 25% means one-fourth part, one-fourth of 180 = 45.)\n• Step 3 (Divide-Multiply): 48 ÷ 4 = 12, then 12 × 2 = 24. (How and Why: ÷ and × are at one level, they will move left to right.)\n• Step 4 (Addition): 36 + 45 = 81. (How and Why: both percentage parts are ready, now their sum will be taken.)\n• Step 5 (Subtraction): 81 - 24 = 57. Answer: 57. (How and Why: addition-subtraction are the final steps; the multiplication-division parts had to be ready first.)",
-              "trap": "⚠️ A middle intermediate value is often a wrong option — never tick an option stopping at a middle step, go to the final step.\n⚠️ Decimal point mistake: 56÷20 = 2.8, not 28. Check the size of the answer after every division.\n⚠️ Treating the bar as an ordinary minus is the biggest nested-bracket trap — bar always first, then bracket."
-            },
-            "practice": [
-              {
-                "q": "What will be the value of 100 - [60 - {30 - (20 - 10 - 5̄)}]?",
-                "options": [
-                  "55",
-                  "45",
-                  "35",
-                  "65"
-                ],
-                "ans": "55",
-                "exp": "Correct answer: 55.\n• Step 1 (Bar): 10 - 5̄ = 10 - 5 = 5.\n• Step 2 (Small Bracket): (20 - 5) = 15.\n• Step 3 (Middle Bracket): {30 - 15} = 15.\n• Step 4 (Big Bracket): [60 - 15] = 45.\n• Step 5 (Subtract): 100 - 45 = 55.\nWhy the other options are wrong:\n• 45: this is the middle answer of Step 4 — forgetting the outermost 100 - ... gives 45.\n• 65: taking (20 - 10 - 5) = 5 directly left-to-right without solving the bar: {30 - 5} = 25, [60 - 25] = 35, 100 - 35 = 65 — the bar-priority mistake.\n• 35: stopping in the middle at [60 - 25] = 35 after the above mistake gives this."
-              },
-              {
-                "q": "What will be the value of (7/8 of 240) ÷ (5/6 of 180) + 15?",
-                "options": [
-                  "16.4",
-                  "15.4",
-                  "1.4",
-                  "17.4"
-                ],
-                "ans": "16.4",
-                "exp": "Correct answer: 16.4.\n• Step 1: 7/8 of 240 = 240 ÷ 8 × 7 = 30 × 7 = 210.\n• Step 2: 5/6 of 180 = 180 ÷ 6 × 5 = 30 × 5 = 150.\n• Step 3: 210 ÷ 150 = 21/15 = 1.4 (cut both by 10).\n• Step 4: 1.4 + 15 = 16.4.\nWhy the other options are wrong:\n• 1.4: this is the middle answer of Step 3 — forgetting the final +15 gives this.\n• 15.4: misreading 210 ÷ 150 as 0.4 (decimal point mistake), 15 + 0.4 = 15.4.\n• 17.4: a wrong fraction multiplication (e.g. taking 7/8 of 240 as 230) makes about 2.4 after division, then +15 = 17.4 — the mistake of not cancelling fractions."
-              },
-              {
-                "q": "What will be the value of 45 ÷ [9 + {12 - (8 - 6 - 1̄)}] × 2?",
-                "options": [
-                  "5",
-                  "2.5",
-                  "10",
-                  "4"
-                ],
-                "ans": "5",
-                "exp": "Correct answer: 5.\n• Step 1 (Bar): 6 - 1̄ = 5.\n• Step 2 (Small Bracket): (8 - 5) = 3.\n• Step 3 (Middle Bracket): {12 - 3} = 9.\n• Step 4 (Big Bracket): [9 + 9] = 18.\n• Step 5 (÷× left-right): 45 ÷ 18 = 2.5, then 2.5 × 2 = 5.\nWhy the other options are wrong:\n• 2.5: this is the middle answer of Step 5 — forgetting the final × 2 gives 2.5.\n• 10: taking the bracket as [9] itself (skipping the inner brackets), 45 ÷ 9 = 5 × 2 = 10.\n• 4: taking 45 ÷ 18 as 2 instead of 2.5 (cutting the decimal), 2 × 2 = 4."
-              },
-              {
-                "q": "What will be the unit digit of the product 3²⁰ × 2¹⁵ together?",
-                "options": [
-                  "8",
-                  "2",
-                  "6",
-                  "4"
-                ],
-                "ans": "8",
-                "exp": "Correct answer: 8.\n• Step 1: unit digit of 3²⁰ — cycle of 3 is 3, 9, 7, 1; 20 ÷ 4 remainder 0, meaning the 4th digit = 1.\n• Step 2: unit digit of 2¹⁵ — cycle of 2 is 2, 4, 8, 6; 15 ÷ 4 remainder 3, meaning the 3rd digit = 8.\n• Step 3: product of both units: 1 × 8 = 8, so the unit digit of the whole product = 8.\nWhy the other options are wrong:\n• 2: taking the unit of 3²⁰ wrongly as 9 (reading 9 on an even exponent), 9 × 8 = 72, unit 2 comes.\n• 6: taking the unit of 2¹⁵ wrongly as 6 (the remainder-0 4th digit, while remainder is 3), 1 × 6 = 6 comes.\n• 4: this comes from taking one wrong position in both cycles — take exponent mod 4 carefully."
-              },
-              {
-                "q": "What will be the value of {(144 ÷ 12 of 2) × 15} - [24 ÷ 8 × 3]?",
-                "options": [
-                  "81",
-                  "90",
-                  "89",
-                  "99"
-                ],
-                "ans": "81",
-                "exp": "Correct answer: 81.\n• Step 1 (Of): 12 of 2 = 24.\n• Step 2 (Divide): 144 ÷ 24 = 6.\n• Step 3 (Multiply): 6 × 15 = 90.\n• Step 4 (Second part, left-right): 24 ÷ 8 = 3, then 3 × 3 = 9.\n• Step 5 (Subtract): 90 - 9 = 81.\nWhy the other options are wrong:\n• 90: this is the middle answer of Step 3 — forgetting to subtract the second part [24 ÷ 8 × 3] gives 90.\n• 99: misreading the middle minus as plus, 90 + 9 = 99.\n• 89: reading the second part as 24 ÷ (8 × 3) = 1 (forgetting the left-to-right ÷× rule), 90 - 1 = 89."
-              }
-            ]
-          }
-        ]
-      }
+            {
+              "q": "What is the value of 100 − (40 − (15 − 5))?",
+              "options": [
+                "70",
+                "75",
+                "60",
+                "85"
+              ],
+              "ans": "70",
+              "exp": "Correct answer: 70.\n• Step 1: Innermost (15 − 5) = 10.\n• Step 2: Now (40 − 10) = 30.\n• Step 3: Finally 100 − 30 = 70. (Sign-flip check: 100 − 40 + 15 − 5 = 70, both methods give one answer.)\nWhy the other 3 options are wrong:\n• 75: this comes when the last − 5 is forgotten while flipping signs: 100 − 40 + 15 = 75.\n• 60: this comes when the whole inner bracket (15 − 5) is ignored: 100 − 40 = 60.\n• 85: this comes when both inner brackets are ignored and only 15 is subtracted: 100 − 15 = 85."
+            }
+          ]
+        }
+      ]
     }
-  },
+  }
+},
 
   {
     id: "HIN_01",

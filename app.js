@@ -62,28 +62,28 @@ const UI_TEXT = {
     revFinish: "Revision Complete"
   },
   hindi: {
-    dayBadge: (d) => `दिन ${d} रिलीज़ • 2 टॉपिक / विषय`,
+    dayBadge: (d) => `दिन ${d} रिलीज़ • 2 अध्याय / विषय`,
     revLabel: "रिवीजन",
-    lockStatus: "परीकढ़षा-आधारित पाठढ़यकढ़रम लॉक",
-    nextDayBtn: "+ अगला दिन (2 नझ टॉपिक)",
-    pathTitle: (s) => `${s} — ${state.profile.exam} पाठढ़यकढ़रम`,
-    ready: "शढ़रू करें",
-    done: "पूरढ़ण",
-    lockedDay: (d) => `दिन ${d} को उपलबढ़ध होगा`,
-    lockedPrev: (n) => `पहले टॉपिक #${n} पूरा करें`,
-    backMap: "↝ वापस जाझं",
-    conceptTitle: "1. विसढ़तृत अवधारणा और नियम",
+    lockStatus: "परीक्षा-आधारित पाठ्यक्रम लॉक",
+    nextDayBtn: "+ अगला दिन (2 नए अध्याय)",
+    pathTitle: (s) => `${s} — ${state.profile.exam} पाठ्यक्रम`,
+    ready: "शुरू करें",
+    done: "पूर्ण",
+    lockedDay: (d) => `दिन ${d} को उपलब्ध होगा`,
+    lockedPrev: (n) => `पहले अध्याय #${n} पूरा करें`,
+    backMap: "↝ वापस जाएं",
+    conceptTitle: "1. विस्तृत अवधारणा और नियम",
     exampleTitle: "2. चरण-दर-चरण हल उदाहरण",
-    trapTitle: "3. परीकढ़षा चेतावनी (जहाझ गलती होती है)",
-    startDrillBtn: (n) => `${n} अभढ़यास पढ़रशढ़न शढ़रू करें →`,
-    drillProgress: (curr, total) => `अभढ़यास पढ़रशढ़न ${curr} / ${total}`,
-    wrongHint: "गलत उतढ़तर! नियम और हल किया गया उदाहरण धढ़यान से देखें और पढ़नः पढ़रयास करें।",
-    nextQBtn: "अगला अभढ़यास पढ़रशढ़न →",
-    unlockNextTierBtn: "अगला सढ़तर (Level) खोलें →",
-    masterTopicBtn: "टॉपिक पूरढ़ण करें और अगला खोलें →",
+    trapTitle: "3. परीक्षा चेतावनी (जहां गलती होती है)",
+    startDrillBtn: (n) => `${n} अभ्यास प्रश्न शुरू करें →`,
+    drillProgress: (curr, total) => `अभ्यास प्रश्न ${curr} / ${total}`,
+    wrongHint: "गलत उत्तर! नियम और हल किया गया उदाहरण ध्यान से देखें और पढ़ना अभ्यास करें।",
+    nextQBtn: "अगला अभ्यास प्रश्न →",
+    unlockNextTierBtn: "अगला स्तर (Level) खोलें →",
+    masterTopicBtn: "अध्याय पूर्ण करें और अगला खोलें →",
     revTitle: (i, t) => `दैनिक रिवीजन (${i}/${t})`,
-    revNext: "अगला पढ़रशढ़न →",
-    revFinish: "रिवीजन समापढ़त करें"
+    revNext: "अगला प्रश्न →",
+    revFinish: "रिवीजन समाप्त करें"
   },
   english: {
     dayBadge: (d) => `Day ${d} Release \u2022 2 Complete Chapters / Subject`,
@@ -122,7 +122,7 @@ UI_TEXT.hindi.trapTitle = "\u26A0\uFE0F \u092a\u0930\u0940\u0915\u094d\u0937\u09
 
 const SUBJECT_LABELS = {
   hinglish: { Maths: "Maths", Reasoning: "Reasoning", English: "English", Hindi: "Hindi", GK: "GK & GS" },
-  hindi: { Maths: "गणित (Maths)", Reasoning: "तरढ़कशकढ़ति (Reasoning)", English: "अंगढ़रेज़ी (English)", Hindi: "सामानढ़य हिंदी", GK: "सामानढ़य जढ़ञान (GK)" },
+  hindi: { Maths: "गणित (Maths)", Reasoning: "तर्कशक्ति (Reasoning)", English: "अंग्रेज़ी (English)", Hindi: "सामान्य हिंदी", GK: "सामान्य ज्ञान (GK)" },
   english: { Maths: "Mathematics", Reasoning: "Reasoning", English: "English", Hindi: "Hindi", GK: "General Studies" }
 };
 
@@ -511,6 +511,50 @@ function getChapterNumber(topic) {
   return m ? parseInt(m[1], 10) : 1;
 }
 
+// Long-form lesson formatter: turns plain-text lesson lines into book/PDF style blocks.
+// - "Example/Problem/उदाहरण/प्रश्न" lines -> bold headings
+// - consecutive bullet lines -> real <ul> list
+// - "Step n:/चरण n:" lines -> separate step blocks, each step on its own line
+// - **bold** markers and Step/Example prefixes -> <b>
+function formatLessonText(text) {
+  const raw = String(text || "");
+  const headingRe = /^((?:Example|Problem|Sawal|Question)\s*\d*\s*:|\u0909\u0926\u093e\u0939\u0930\u0923\s*\d*\s*:|\u092a\u094d\u0930\u0936\u094d\u0928\s*:)/i;
+  const stepRe = /^(Step|\u091a\u0930\u0923)\s*\d+\s*:/i;
+  const stepPrefixRe = /^((?:Step|\u091a\u0930\u0923)\s*\d+\s*:)/i;
+  let html = "";
+  let inList = false;
+  const closeList = () => { if (inList) { html += "</ul>"; inList = false; } };
+  const inline = (s) => {
+    let t = escapeHtml(s);
+    t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    t = t.replace(stepPrefixRe, "<b>$1</b>");
+    const hm = t.match(headingRe);
+    if (hm && !t.startsWith("<b>")) t = t.replace(hm[0], "<b>" + hm[0] + "</b>");
+    return t;
+  };
+  raw.split(/\r?\n/).forEach(line => {
+    const trimmed = line.trim();
+    if (!trimmed) { closeList(); return; }
+    const bulletMatch = trimmed.match(/^(?:\u2022|\u26a0\ufe0f|[-*])\s+(.*)$/);
+    const body = bulletMatch ? bulletMatch[1] : trimmed;
+    if (headingRe.test(body)) {
+      closeList();
+      html += `<div class="lesson-heading">${inline(body)}</div>`;
+    } else if (stepRe.test(body)) {
+      closeList();
+      html += `<div class="lesson-step">${inline(body)}</div>`;
+    } else if (bulletMatch) {
+      if (!inList) { html += `<ul class="lesson-list">`; inList = true; }
+      html += `<li>${inline(body)}</li>`;
+    } else {
+      closeList();
+      html += `<p class="lesson-para">${inline(body)}</p>`;
+    }
+  });
+  closeList();
+  return html;
+}
+
 function selectPart(idx) {
   playSound("click");
   partIndex = idx;
@@ -562,18 +606,18 @@ function renderTierView() {
 
       <div class="capsule-box rules-box">
         <h4>${t("conceptTitle")}</h4>
-        <p class="chapter-text">${part.concept}</p>
-        ${part.formula ? `<p class="chapter-text" style="margin-top:10px;">${part.formula}</p>` : ""}
+        <div class="chapter-text lesson-body">${formatLessonText(part.concept)}</div>
+        ${part.formula ? `<div class="chapter-text lesson-body" style="margin-top:12px;">${formatLessonText(part.formula)}</div>` : ""}
       </div>
 
       <div class="capsule-box traps-box warning">
         <h4>${t("trapTitle")}</h4>
-        <p class="chapter-text">${part.trap}</p>
+        <div class="chapter-text lesson-body">${formatLessonText(part.trap)}</div>
       </div>
 
       <div class="capsule-box examples-box">
         <h4>${t("exampleTitle")}</h4>
-        <p class="chapter-text">${part.solvedExample}</p>
+        <div class="chapter-text lesson-body">${formatLessonText(part.solvedExample)}</div>
       </div>
 
       <button class="btn-primary" onclick="startTierDrills()">${partIndex === 3 ? `\u{1F4DD} Start SSC/Railway Mains PYQs (${part.practice.length}) \u2192` : t("startDrillBtn", part.practice.length)}</button>
@@ -675,15 +719,15 @@ function buildChapterPDFHtml(topic) {
   const chapterNo = getChapterNumber(topic);
   const tiers = getEffectiveTiers(topic);
   const lastTier = tiers[tiers.length - 1];
-  const pyqHtml = lastTier.practice.map((q, i) => `<li><b>Q${i + 1}. ${escapeHtml(q.q)}</b><br><span class="opts">${q.options.map(o => escapeHtml(o)).join(" &nbsp;|&nbsp; ")}</span><br><span class="ans">Ans: ${escapeHtml(q.ans)}</span><div class="exp">${escapeHtml(q.exp)}</div></li>`).join("");
+  const pyqHtml = lastTier.practice.map((q, i) => `<li><b>Q${i + 1}. ${escapeHtml(q.q)}</b><br><span class="opts">${q.options.map(o => escapeHtml(o)).join(" &nbsp;|&nbsp; ")}</span><br><span class="ans">Ans: ${escapeHtml(q.ans)}</span><div class="exp">${formatLessonText(q.exp)}</div></li>`).join("");
   const sectionsHtml = parts.map(part => `
     <section class="part${part.index > 0 ? " part-break" : ""}">
       <h2>${escapeHtml(part.title)}</h2>
       <p class="tier-line">${escapeHtml(part.tierName)}</p>
       <p class="desc">${escapeHtml(part.desc)}</p>
-      <div class="box rules"><h3>\u{1F4CC} Rules &amp; Formulas</h3><div class="chapter-text">${escapeHtml(part.concept)}${part.formula ? "\n\n" + escapeHtml(part.formula) : ""}</div></div>
-      <div class="box traps"><h3>\u26A0\uFE0F Exam Traps &amp; Shortcuts</h3><div class="chapter-text">${escapeHtml(part.trap)}</div></div>
-      <div class="box examples"><h3>\u270D\uFE0F Step-by-Step Solved Examples</h3><div class="chapter-text">${escapeHtml(part.solvedExample)}</div></div>
+      <div class="box rules"><h3>\u{1F4CC} Rules &amp; Formulas</h3><div class="chapter-text lesson-body">${formatLessonText(part.concept)}${part.formula ? formatLessonText(part.formula) : ""}</div></div>
+      <div class="box traps"><h3>\u26A0\uFE0F Exam Traps &amp; Shortcuts</h3><div class="chapter-text lesson-body">${formatLessonText(part.trap)}</div></div>
+      <div class="box examples"><h3>\u270D\uFE0F Step-by-Step Solved Examples</h3><div class="chapter-text lesson-body">${formatLessonText(part.solvedExample)}</div></div>
       ${part.index === 3 ? `<div class="box pyq"><h3>\u{1F4DD} SSC/Railway Mains PYQs (Practice Set)</h3><ol class="pyq-list">${pyqHtml}</ol></div>` : ""}
     </section>`).join("");
   return `<!DOCTYPE html>
@@ -707,10 +751,19 @@ function buildChapterPDFHtml(topic) {
   .box.traps { border-left-color: #e11d48; background: #fff1f2; } .box.traps h3 { color: #be123c; }
   .box.examples { border-left-color: #059669; background: #ecfdf5; } .box.examples h3 { color: #047857; }
   .box.pyq { border-left-color: #d97706; background: #fffbeb; } .box.pyq h3 { color: #b45309; }
-  .chapter-text { white-space: pre-line; line-height: 1.75; font-size: 14px; }
+  .chapter-text { line-height: 1.8; font-size: 14px; }
+  .lesson-body > :first-child { margin-top: 0; }
+  .lesson-para { margin: 0 0 10px; }
+  .lesson-heading { font-size: 15px; font-weight: 800; color: #1d4ed8; margin: 16px 0 7px; line-height: 1.5; }
+  .box.examples .lesson-heading { color: #047857; } .box.traps .lesson-heading { color: #be123c; }
+  .lesson-list { margin: 6px 0 12px; padding-left: 22px; }
+  .lesson-list li { margin: 0 0 7px; line-height: 1.8; }
+  .lesson-step { border-left: 3px solid #2563eb; background: #ffffff; border-radius: 4px; padding: 7px 10px; margin: 0 0 7px; line-height: 1.8; }
+  .box.examples .lesson-step { border-left-color: #059669; } .box.traps .lesson-step { border-left-color: #e11d48; }
+  .lesson-step b, .lesson-heading b { font-weight: 800; }
   .pyq-list li { margin-bottom: 12px; font-size: 14px; line-height: 1.65; }
   .pyq-list .ans { color: #059669; font-weight: 700; }
-  .pyq-list .exp { color: #334155; white-space: pre-line; margin-top: 2px; }
+  .pyq-list .exp { color: #334155; margin-top: 2px; }
   .part-break { page-break-before: always; }
   section.part { margin-top: 24px; }
   .footer { margin-top: 28px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; }
@@ -767,7 +820,7 @@ function openRevision() {
   const examTopics = getExamFilteredTopics().filter(t => state.completedIds.includes(t.id));
   if (examTopics.length === 0) {
     playSound("error");
-    alert(state.lang === "hindi" ? "पहले अपने चढ़ने हढ़झ परीकढ़षा पाठढ़यकढ़रम से कम से कम 1 टॉपिक पूरा करें।" : `Complete at least 1 ${state.profile.exam} chapter first to unlock Daily Revision.`);
+    alert(state.lang === "hindi" ? "पहले अपने चुने हुए परीक्षा पाठ्यक्रम से कम से कम 1 अध्याय पूरा करें।" : `Complete at least 1 ${state.profile.exam} chapter first to unlock Daily Revision.`);
     return;
   }
   playSound("click");
@@ -944,7 +997,7 @@ async function openLeaderboardModal() {
           <span class="lb-rank">#${i}</span>
           <div>
             <div style="font-size:13px; font-weight:700;">${d.name || 'User'}</div>
-            <div style="font-size:11px; color:#94a3b8;">${d.city || 'India'} � ${d.exam || '�'}</div>
+            <div style="font-size:11px; color:#94a3b8;">${d.city || 'India'} • ${d.exam || '—'}</div>
           </div>
         </div>
         <div style="font-weight:700; font-size:13px; color:#10b981;">${d.xp || 0} XP</div>

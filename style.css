@@ -72,10 +72,28 @@ body { background: var(--bg-outer); color: var(--text-main); display: flex; just
 .capsule-box.warning { border-left-color: var(--rose); background: rgba(244, 63, 94, 0.06); }
 .capsule-box h4 { font-size: 12px; font-weight: 700; color: #60a5fa; margin-bottom: 6px; text-transform: uppercase; }
 .capsule-box.warning h4 { color: #fb7185; }
-.capsule-box p { font-size: 14px; line-height: 1.75; white-space: pre-line; color: #e2e8f0; }
+.capsule-box p { font-size: 14px; line-height: 1.8; white-space: pre-line; color: #e2e8f0; }
 
 /* Complete Chapter Mastery — book-like lesson view */
-.chapter-text { white-space: pre-line; line-height: 1.75; font-size: 14.5px; color: #e2e8f0; }
+.chapter-text { line-height: 1.8; font-size: 14.5px; color: #e2e8f0; }
+.lesson-body { white-space: normal; }
+.lesson-body > :first-child { margin-top: 0; }
+.lesson-para { margin: 0 0 10px; line-height: 1.8; }
+.lesson-heading { font-size: 15px; font-weight: 800; color: #93c5fd; margin: 18px 0 8px; line-height: 1.5; }
+.lesson-list { margin: 6px 0 14px; padding-left: 22px; }
+.lesson-list li { margin: 0 0 8px; line-height: 1.8; }
+.lesson-list li::marker { color: var(--accent); font-weight: 700; }
+.lesson-step { border-left: 3px solid #3b82f6; background: rgba(255, 255, 255, 0.04); border-radius: 6px; padding: 9px 12px; margin: 0 0 8px; line-height: 1.8; }
+.lesson-step b, .lesson-heading b { font-weight: 800; }
+.rules-box .lesson-step { border-left-color: #3b82f6; }
+.rules-box .lesson-step b { color: #93c5fd; }
+.traps-box .lesson-step { border-left-color: #f43f5e; }
+.traps-box .lesson-step b, .traps-box .lesson-heading { color: #fda4af; }
+.examples-box .lesson-step { border-left-color: #10b981; }
+.examples-box .lesson-step b, .examples-box .lesson-heading { color: #6ee7b7; }
+.examples-box .lesson-list li::marker { color: #10b981; }
+.traps-box .lesson-list li::marker { color: #f43f5e; }
+.capsule-box.rules-box, .capsule-box.traps-box, .capsule-box.examples-box { padding: 18px 16px; }
 .chapter-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .save-pdf-btn { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); padding: 8px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 .save-pdf-btn:hover { background: #f59e0b; color: #111827; }
