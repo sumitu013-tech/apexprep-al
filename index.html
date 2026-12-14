@@ -36,7 +36,7 @@
       <button class="rank-pill" onclick="openLeaderboardModal()" title="View Global Rank">
         🏆 <span id="rank-label">Rank</span> <b id="global-rank-display">#--</b>
       </button>
-      <div class="xp-pill">XP <b id="xp-count">0</b></div><div class="xp-pill" id="streakBadge">&#128293; Streak: 0 Days</div>
+      <div class="xp-pill">XP <b id="xp-count">0</b></div><div class="xp-pill" id="streakBadge">🔥 Streak: 0 Days</div>
       <button id="rev-btn" class="rev-btn" onclick="openRevision()">
         <span id="rev-label">Revision</span> (<span id="rev-count">0</span>)
       </button>
@@ -71,6 +71,7 @@
         <button class="drawer-item" onclick="closeMenu(); renderTopicList();">📚 <span id="m-roadmap">Complete Chapters Roadmap</span></button>
         <button class="drawer-item" onclick="closeMenu(); openLeaderboardModal();">🏆 <span id="m-rank">Global Leaderboard</span></button>
         <button class="drawer-item" onclick="closeMenu(); openRevision();">🔄 <span id="m-rev">Daily Revision</span></button>
+        <button class="drawer-item" onclick="closeMenu(); openMockHome();">📝 <span id="m-mock">Mock Test</span></button>
         <button class="drawer-item" onclick="closeMenu(); openProfileModal();">👤 <span id="m-prof">My Profile & Stats</span></button>
         <button class="drawer-item share-highlight" onclick="closeMenu(); shareApp();">📤 <span id="m-share">Share App & Earn +100 XP</span></button>
       </div>
@@ -149,7 +150,9 @@
     </div>
   </div>
 
+  <script src="maths_chapters.js"></script>
   <script src="topics_data.js"></script>
+  <script src="dynamic_generator.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script><script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) {

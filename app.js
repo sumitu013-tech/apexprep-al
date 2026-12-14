@@ -1,3 +1,10 @@
+if (Array.isArray(window.MATHS_CHAPTERS) && Array.isArray(TOPICS_DATA)) {
+  const mathsIds = new Set(window.MATHS_CHAPTERS.map(ch => ch && ch.id).filter(Boolean));
+  const mergedTopics = [...window.MATHS_CHAPTERS, ...TOPICS_DATA.filter(tp => !mathsIds.has(tp.id))];
+  TOPICS_DATA.length = 0;
+  TOPICS_DATA.push(...mergedTopics);
+}
+
 let state = JSON.parse(localStorage.getItem("apexprep_state_v6")) || {
   currentDay: 1,
   activeSubject: "Maths",
@@ -54,7 +61,7 @@ const UI_TEXT = {
     startDrillBtn: (n) => `Start ${n} Practice Questions →`,
     drillProgress: (curr, total) => `Practice Question ${curr} of ${total}`,
     wrongHint: "Galat answer! Upar 'Lesson Dekhein' par click karke rule aur solved example dubara dekhein.",
-    nextQBtn: "Next Practice Question →",
+    nextQBtn: "Agla Question →",
     unlockNextTierBtn: "Unlock Next Level (Tier) →",
     masterTopicBtn: "Complete Chapter & Unlock Next \u2192",
     revTitle: (i, t) => `DAILY REVISION (${i}/${t})`,
@@ -102,7 +109,7 @@ const UI_TEXT = {
     startDrillBtn: (n) => `Start ${n} Practice Drills →`,
     drillProgress: (curr, total) => `Practice Question ${curr} of ${total}`,
     wrongHint: "Incorrect choice. Review the concept and worked example above, then retry.",
-    nextQBtn: "Next Practice Question →",
+    nextQBtn: "Next Question →",
     unlockNextTierBtn: "Proceed to Next Tier →",
     masterTopicBtn: "Complete Chapter & Unlock Next \u2192",
     revTitle: (i, t) => `CUMULATIVE REVISION (${i}/${t})`,
@@ -382,6 +389,7 @@ function renderTopicList() {
     </div>
     <div class="section-title">${t("pathTitle", SUBJECT_LABELS[state.lang][state.activeSubject])}</div>
     <div class="chapters-progress">\u{1F4DA} Complete Chapters: ${state.completedIds.filter(id => list.some(x => x.id === id)).length} / ${list.length} mastered \u2022 4 Parts per chapter</div>
+    <div style="margin-bottom:14px;">📝 Mock Test</button></div>
   `;
 
   if (list.length === 0) {
@@ -440,7 +448,12 @@ let tierIndex = 0;
 let partIndex = 0;
 let showingDrill = false;
 let drillIndex = 0;
+let drillOrder = [];
+let drillAnswered = false;
 let currentShuffledOptions = [];
+let infiniteMode = false;
+let infiniteQuestions = [];
+let infiniteSubject = "";
 
 function openTopic(topicId) {
   playSound("click");
@@ -448,22 +461,60 @@ function openTopic(topicId) {
   tierIndex = 0;
   partIndex = 0;
   showingDrill = false;
+  infiniteMode = false;
+  infiniteQuestions = [];
   drillIndex = 0;
   renderTierView();
 }
 
 function startTierDrills() {
   playSound("click");
+  infiniteMode = false;
+  infiniteQuestions = [];
   showingDrill = true;
+  const practice = getActivePracticeList();
+  drillOrder = shuffleArray(practice.map((_, i) => i));
   drillIndex = 0;
+  drillAnswered = false;
   prepareDrillOptions();
   renderTierView();
 }
 
-function prepareDrillOptions() {
+function startInfinitePractice() {
+  if (!window.generateInfiniteMathAndReasoning) {
+    alert("Infinite Practice generator load nahi hua. Page refresh karke dobara try karein.");
+    return;
+  }
+  playSound("click");
+  infiniteSubject = activeTopic ? activeTopic.subject : state.activeSubject;
+  infiniteQuestions = window.generateInfiniteMathAndReasoning(infiniteSubject, 10);
+  infiniteMode = true;
+  showingDrill = true;
+  drillOrder = shuffleArray(infiniteQuestions.map((_, i) => i));
+  drillIndex = 0;
+  drillAnswered = false;
+  prepareDrillOptions();
+  renderTierView();
+}
+
+function getActivePracticeList() {
+  if (infiniteMode) return infiniteQuestions;
   const tiers = getEffectiveTiers(activeTopic);
-  const qObj = tiers[tierIndex].practice[drillIndex];
-  currentShuffledOptions = shuffleArray(qObj.options);
+  return (tiers[tierIndex] && tiers[tierIndex].practice) || [];
+}
+
+function getCurrentQuestion() {
+  const practice = getActivePracticeList();
+  const qi = (drillOrder && drillOrder.length === practice.length && typeof drillOrder[drillIndex] === "number")
+    ? drillOrder[drillIndex]
+    : drillIndex;
+  return practice[qi];
+}
+
+function prepareDrillOptions() {
+  const qObj = getCurrentQuestion();
+  drillAnswered = false;
+  currentShuffledOptions = qObj ? shuffleArray(qObj.options.map((text, origIndex) => ({ text, origIndex }))) : [];
 }
 
 const CHAPTER_PARTS = [
@@ -561,6 +612,8 @@ function selectPart(idx) {
   const parts = getChapterParts(activeTopic);
   tierIndex = parts[idx].tierIndex;
   showingDrill = false;
+  infiniteMode = false;
+  infiniteQuestions = [];
   drillIndex = 0;
   renderTierView();
 }
@@ -621,23 +674,24 @@ function renderTierView() {
       </div>
 
       <button class="btn-primary" onclick="startTierDrills()">${partIndex === 3 ? `\u{1F4DD} Start SSC/Railway Mains PYQs (${part.practice.length}) \u2192` : t("startDrillBtn", part.practice.length)}</button>
+      ${(activeTopic.subject === "Maths" || activeTopic.subject === "Reasoning") ? `<button class="btn-primary" style="background:#7c3aed; margin-top:10px;" onclick="startInfinitePractice()">♾️ Infinite Practice (New Numbers)</button>` : ""}
     `;
   } else {
-    const qObj = tier.practice[drillIndex];
+    const qObj = getCurrentQuestion();
     main.innerHTML = `
       <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
-        <button class="btn-secondary" onclick="playSound('click'); showingDrill=false; renderTierView();">\u2190 Lesson Dekhein</button>
+        <button class="btn-secondary" onclick="playSound('click'); showingDrill=false; infiniteMode=false; renderTierView();">\u2190 Lesson Dekhein</button>
         <div>${tierPills}</div>
       </div>
 
       <span class="badge" style="color:#fbbf24; border-color:rgba(245,158,11,0.4);">
-        ${CHAPTER_PARTS[partIndex].title} \u2022 ${tier.tierName} \u2022 ${t("drillProgress", drillIndex + 1, tier.practice.length)}
+        ${infiniteMode ? `\u221e Infinite Practice \u2022 ${infiniteSubject}` : `${CHAPTER_PARTS[partIndex].title} \u2022 ${tier.tierName}`} \u2022 ${t("drillProgress", drillIndex + 1, getActivePracticeList().length)}
       </span>
 
       <h2 style="font-size:16px; margin:12px 0; line-height:1.5;">${qObj.q}</h2>
 
       ${currentShuffledOptions.map(opt => `
-        <button class="option-btn" onclick="checkDrillAnswer('${opt.replace(/'/g, "\\'")}')">${opt}</button>
+        <button class="option-btn" onclick="checkDrillAnswer(${opt.origIndex})">${opt.text}</button>
       `).join("")}
 
       <div id="drill-feedback"></div>
@@ -645,48 +699,102 @@ function renderTierView() {
   }
 }
 
-function checkDrillAnswer(selected) {
-  const tiers = getEffectiveTiers(activeTopic);
-  const tier = tiers[tierIndex];
-  const qObj = tier.practice[drillIndex];
-  const fb = document.getElementById("drill-feedback");
+// ---------- Answer matching (supports BOTH ans formats) ----------
+// q.ans may be a NUMBER index (0-3) or the correct option TEXT.
+// Text comparison is done after decoding any literal \uXXXX sequences,
+// NFC unicode normalization, trim, and whitespace collapsing.
+function normalizeAnsText(s) {
+  return String(s == null ? "" : s)
+    .replace(/\\u\{([0-9a-fA-F]+)\}/g, (m, h) => { try { return String.fromCodePoint(parseInt(h, 16)); } catch (e) { return m; } })
+    .replace(/\\u([0-9a-fA-F]{4})/g, (m, h) => String.fromCharCode(parseInt(h, 16)))
+    .normalize("NFC").trim().replace(/\s+/g, " ");
+}
+function getCorrectOptionIndex(qObj) {
+  if (!qObj || !Array.isArray(qObj.options) || !qObj.options.length) return -1;
+  const ans = qObj.ans;
+  if (typeof ans === "number" && Number.isInteger(ans) && ans >= 0 && ans < qObj.options.length) return ans;
+  const target = normalizeAnsText(ans);
+  const byText = qObj.options.findIndex(o => normalizeAnsText(o) === target);
+  if (byText >= 0) return byText;
+  if (typeof ans === "string" && /^\d+$/.test(ans.trim())) {
+    const n = parseInt(ans.trim(), 10);
+    if (n >= 0 && n < qObj.options.length) return n;
+  }
+  return -1;
+}
+function getCorrectAnswerText(qObj) {
+  const i = getCorrectOptionIndex(qObj);
+  return i >= 0 ? qObj.options[i] : "";
+}
+function isCorrectOption(qObj, selectedText, selectedIndex) {
+  const correctIndex = getCorrectOptionIndex(qObj);
+  if (correctIndex < 0) return false;
+  if (typeof selectedIndex === "number" && selectedIndex === correctIndex) return true;
+  const candText = (typeof selectedText === "string" && selectedText !== "") ? selectedText
+    : (typeof selectedIndex === "number" && selectedIndex >= 0 ? qObj.options[selectedIndex] : selectedText);
+  return normalizeAnsText(candText) === normalizeAnsText(qObj.options[correctIndex]);
+}
+function correctAnswerLabel() {
+  if (state.lang === "hindi") return "\u0938\u0939\u0940 \u0909\u0924\u094d\u0924\u0930:";
+  if (state.lang === "english") return "Correct Answer:";
+  return "Sahi Jawab:";
+}
+function buildNextDrillButton() {
+  if (drillIndex + 1 < getActivePracticeList().length) {
+    return `<button class="btn-primary" onclick="nextDrill()">${t("nextQBtn")}</button>`;
+  }
+  if (infiniteMode) {
+    return `<button class="btn-primary" style="background:#7c3aed;" onclick="startInfinitePractice()">♾️ Infinite Practice (New Numbers)</button> <button class="btn-secondary" onclick="playSound('click'); infiniteMode=false; showingDrill=false; renderTierView();">\u2190 Lesson Dekhein</button>`;
+  }
+  if (partIndex < 3) {
+    return `<button class="btn-primary" style="background:#10b981;" onclick="selectPart(${partIndex + 1})">${CHAPTER_PARTS[partIndex + 1].title} \u2192</button>`;
+  }
+  return `<button class="btn-primary" style="background:#10b981;" onclick="playSound('click'); renderTopicList()">${t("masterTopicBtn")}</button>`;
+}
 
-  if (selected === qObj.ans) {
+function checkDrillAnswer(selected, selectedText) {
+  if (drillAnswered) return;
+  const qObj = getCurrentQuestion();
+  if (!qObj) return;
+  const fb = document.getElementById("drill-feedback");
+  const selIndex = typeof selected === "number" ? selected : -1;
+  const selText = typeof selected === "string" ? selected : selectedText;
+  const isCorrect = isCorrectOption(qObj, selText, selIndex);
+  drillAnswered = true;
+  const isLastQuestion = drillIndex + 1 >= getActivePracticeList().length;
+  const nextButtonHtml = buildNextDrillButton();
+  const correctText = getCorrectAnswerText(qObj);
+  if (isCorrect) {
     state.xp += 10;
     saveState();
     syncUserToCloud();
     refreshLiveRank();
     renderHeader();
-
-    let nextButtonHtml = "";
-    if (drillIndex + 1 < tier.practice.length) {
-      playSound("success");
-      nextButtonHtml = `<button class="btn-primary" onclick="nextDrill()">${t("nextQBtn")}</button>`;
-    } else if (partIndex < 3) {
-      playSound("levelup");
-      nextButtonHtml = `<button class="btn-primary" style="background:#10b981;" onclick="selectPart(${partIndex + 1})">${CHAPTER_PARTS[partIndex + 1].title} \u2192</button>`;
-    } else {
-      playSound("levelup");
-      if (!state.completedIds.includes(activeTopic.id)) {
-        state.completedIds.push(activeTopic.id);
-        state.xp += 40;
-        saveState();
-        syncUserToCloud();
-        refreshLiveRank();
-        renderHeader();
-      }
-      nextButtonHtml = `<button class="btn-primary" style="background:#10b981;" onclick="playSound('click'); renderTopicList()">${t("masterTopicBtn")}</button>`;
+    if (!infiniteMode && isLastQuestion && partIndex === 3 && !state.completedIds.includes(activeTopic.id)) {
+      state.completedIds.push(activeTopic.id);
+      state.xp += 40;
+      saveState();
+      syncUserToCloud();
+      refreshLiveRank();
+      renderHeader();
     }
-
+    playSound(isLastQuestion ? "levelup" : "success");
     fb.innerHTML = `
       <div class="success-box">
-        <b>Correct! (+10 XP)</b><br>${qObj.exp.replace(/\n/g, "<br>")}
+        <b>Correct! (+10 XP)</b><br><b>${correctAnswerLabel()} ${escapeHtml(correctText)}</b>
+        <div style="margin-top:8px;">${formatLessonText(qObj.exp)}</div>
         ${nextButtonHtml}
       </div>
     `;
   } else {
     playSound("error");
-    fb.innerHTML = `<div class="hint-box">${t("wrongHint")}</div>`;
+    fb.innerHTML = `
+      <div class="hint-box">
+        <b>${t("wrongHint")}</b><br><b>${correctAnswerLabel()} ${escapeHtml(correctText)}</b>
+        <div style="margin-top:8px;">${formatLessonText(qObj.exp)}</div>
+        ${nextButtonHtml}
+      </div>
+    `;
   }
 }
 
@@ -719,7 +827,7 @@ function buildChapterPDFHtml(topic) {
   const chapterNo = getChapterNumber(topic);
   const tiers = getEffectiveTiers(topic);
   const lastTier = tiers[tiers.length - 1];
-  const pyqHtml = lastTier.practice.map((q, i) => `<li><b>Q${i + 1}. ${escapeHtml(q.q)}</b><br><span class="opts">${q.options.map(o => escapeHtml(o)).join(" &nbsp;|&nbsp; ")}</span><br><span class="ans">Ans: ${escapeHtml(q.ans)}</span><div class="exp">${formatLessonText(q.exp)}</div></li>`).join("");
+  const pyqHtml = lastTier.practice.map((q, i) => `<li><b>Q${i + 1}. ${escapeHtml(q.q)}</b><br><span class="opts">${q.options.map(o => escapeHtml(o)).join(" &nbsp;|&nbsp; ")}</span><br><span class="ans">Ans: ${escapeHtml(getCorrectAnswerText(q))}</span><div class="exp">${formatLessonText(q.exp)}</div></li>`).join("");
   const sectionsHtml = parts.map(part => `
     <section class="part${part.index > 0 ? " part-break" : ""}">
       <h2>${escapeHtml(part.title)}</h2>
@@ -842,7 +950,7 @@ function openRevision() {
 function renderRevisionCard() {
   const main = document.getElementById("main-view");
   const item = revPool[revIndex];
-  const opts = shuffleArray(item.options);
+  const opts = shuffleArray(item.options.map((text, origIndex) => ({ text, origIndex })));
 
   main.innerHTML = `
     <div style="margin-bottom:14px;">
@@ -852,32 +960,144 @@ function renderRevisionCard() {
     <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">${item.title}</div>
     <h2 style="font-size:16px; margin:10px 0 12px; line-height:1.5;">${item.q}</h2>
     ${opts.map(opt => `
-      <button class="option-btn" onclick="checkRevAnswer('${opt.replace(/'/g, "\\'")}')">${opt}</button>
+      <button class="option-btn" onclick="checkRevAnswer(${opt.origIndex})">${opt.text}</button>
     `).join("")}
     <div id="rev-feedback"></div>
   `;
 }
 
-function checkRevAnswer(selected) {
+function checkRevAnswer(selected, selectedText) {
   const item = revPool[revIndex];
   const fb = document.getElementById("rev-feedback");
-
-  if (selected === item.ans) {
+  if (!fb || fb.dataset.answered) return;
+  fb.dataset.answered = "1";
+  const selIndex = typeof selected === "number" ? selected : -1;
+  const selText = typeof selected === "string" ? selected : selectedText;
+  const nextBtn = revIndex + 1 < revPool.length
+    ? `<button class="btn-primary" onclick="playSound('click'); revIndex++; renderRevisionCard();">${t("revNext")}</button>`
+    : `<button class="btn-primary" onclick="playSound('levelup'); renderTopicList()">${t("revFinish")}</button>`;
+  const correctText = getCorrectAnswerText(item);
+  if (isCorrectOption(item, selText, selIndex)) {
     playSound("success");
     state.xp += 10;
     saveState();
     syncUserToCloud();
     refreshLiveRank();
     renderHeader();
-    const nextBtn = revIndex + 1 < revPool.length
-      ? `<button class="btn-primary" onclick="playSound('click'); revIndex++; renderRevisionCard();">${t("revNext")}</button>`
-      : `<button class="btn-primary" onclick="playSound('levelup'); renderTopicList()">${t("revFinish")}</button>`;
-
-    fb.innerHTML = `<div class="success-box"><b>+10 XP</b><br>${item.exp.replace(/\n/g, "<br>")}${nextBtn}</div>`;
+    fb.innerHTML = `<div class="success-box"><b>+10 XP</b><br><b>${correctAnswerLabel()} ${escapeHtml(correctText)}</b><div style="margin-top:8px;">${formatLessonText(item.exp)}</div>${nextBtn}</div>`;
   } else {
     playSound("error");
-    fb.innerHTML = `<div class="hint-box"><b>Solution:</b> ${item.exp.replace(/\n/g, "<br>")}</div>`;
+    fb.innerHTML = `<div class="hint-box"><b>${t("wrongHint")}</b><br><b>${correctAnswerLabel()} ${escapeHtml(correctText)}</b><div style="margin-top:8px;">${formatLessonText(item.exp)}</div>${nextBtn}</div>`;
   }
+}
+
+let mockQuestions = [];
+let mockIndex = 0;
+let mockScore = 0;
+let mockSubject = "";
+
+function openMockHome() {
+  playSound("click");
+  const main = document.getElementById("main-view");
+  main.innerHTML = `
+    <div style="margin-bottom:14px;"><button class="btn-secondary" onclick="playSound('click'); renderTopicList()">${t("backMap")}</button></div>
+    <span class="badge" style="color:#a78bfa; border-color:#7c3aed;">📝 MOCK TEST • ${escapeHtml(state.activeSubject)}</span>
+    <div class="capsule-box" style="margin-top:12px;">
+      <h4>📝 Mock Test — ${escapeHtml(state.activeSubject)}</h4>
+      <p class="chapter-text">10 sawalon ka test. Har sahi jawab par +10 XP. Neeche se apna mode chunein — Infinite Practice (New Numbers) mein har baar bilkul naye sawal generate honge, purane repeat nahi honge.</p>
+    </div>
+    <button class="btn-primary" onclick="startMockTest()">Start Mock Test (10 Sawal) →</button>
+    ${(state.activeSubject === "Maths" || state.activeSubject === "Reasoning") ? `<button class="btn-primary" style="background:#7c3aed; margin-top:10px;" onclick="startInfiniteMock()">♾️ Infinite Practice (New Numbers)</button>` : ""}
+  `;
+}
+
+function startMockTest() {
+  const pool = [];
+  getExamFilteredTopics(state.activeSubject).forEach(topic => {
+    getEffectiveTiers(topic).forEach(tr => {
+      tr.practice.forEach(p => pool.push({ subject: topic.subject, tierName: tr.tierName, ...p }));
+    });
+  });
+  if (!pool.length) {
+    alert("Is subject mein Mock Test ke liye sawal available nahi hain.");
+    return;
+  }
+  playSound("click");
+  mockSubject = state.activeSubject;
+  mockQuestions = shuffleArray(pool).slice(0, 10);
+  mockIndex = 0;
+  mockScore = 0;
+  renderMockCard();
+}
+
+function startInfiniteMock() {
+  if (!window.generateInfiniteMathAndReasoning) {
+    alert("Infinite Practice generator load nahi hua. Page refresh karke dobara try karein.");
+    return;
+  }
+  playSound("click");
+  mockSubject = state.activeSubject;
+  mockQuestions = window.generateInfiniteMathAndReasoning(mockSubject, 10);
+  mockIndex = 0;
+  mockScore = 0;
+  renderMockCard();
+}
+
+function renderMockCard() {
+  const main = document.getElementById("main-view");
+  const item = mockQuestions[mockIndex];
+  if (!item) { renderMockResult(); return; }
+  const opts = shuffleArray(item.options.map((text, origIndex) => ({ text, origIndex })));
+  main.innerHTML = `
+    <div style="margin-bottom:14px;"><button class="btn-secondary" onclick="playSound('click'); renderTopicList()">${t("backMap")}</button></div>
+    <span class="badge" style="color:#a78bfa; border-color:#7c3aed;">📝 MOCK TEST • ${escapeHtml(mockSubject)} • Sawal ${mockIndex + 1}/${mockQuestions.length} • Score: ${mockScore}</span>
+    <h2 style="font-size:16px; margin:12px 0; line-height:1.5;">${escapeHtml(item.q)}</h2>
+    ${opts.map(opt => `
+      <button class="option-btn" onclick="checkMockAnswer(${opt.origIndex})">${escapeHtml(opt.text)}</button>
+    `).join("")}
+    <div id="mock-feedback"></div>
+  `;
+}
+
+function checkMockAnswer(selected, selectedText) {
+  const item = mockQuestions[mockIndex];
+  const fb = document.getElementById("mock-feedback");
+  if (!item || !fb || fb.dataset.answered) return;
+  fb.dataset.answered = "1";
+  const selIndex = typeof selected === "number" ? selected : -1;
+  const selText = typeof selected === "string" ? selected : selectedText;
+  const correctText = getCorrectAnswerText(item);
+  const isLast = mockIndex + 1 >= mockQuestions.length;
+  const nextBtn = isLast
+    ? `<button class="btn-primary" onclick="playSound('levelup'); renderMockResult();">Result Dekhein →</button>`
+    : `<button class="btn-primary" onclick="playSound('click'); mockIndex++; renderMockCard();">${t("nextQBtn")}</button>`;
+  if (isCorrectOption(item, selText, selIndex)) {
+    mockScore++;
+    state.xp += 10;
+    saveState();
+    syncUserToCloud();
+    refreshLiveRank();
+    renderHeader();
+    playSound("success");
+    fb.innerHTML = `<div class="success-box"><b>Correct! (+10 XP)</b><br><b>${correctAnswerLabel()} ${escapeHtml(correctText)}</b><div style="margin-top:8px;">${formatLessonText(item.exp)}</div>${nextBtn}</div>`;
+  } else {
+    playSound("error");
+    fb.innerHTML = `<div class="hint-box"><b>${t("wrongHint")}</b><br><b>${correctAnswerLabel()} ${escapeHtml(correctText)}</b><div style="margin-top:8px;">${formatLessonText(item.exp)}</div>${nextBtn}</div>`;
+  }
+}
+
+function renderMockResult() {
+  const total = mockQuestions.length || 0;
+  const pct = total ? Math.round((mockScore / total) * 100) : 0;
+  const main = document.getElementById("main-view");
+  main.innerHTML = `
+    <div style="margin-bottom:14px;"><button class="btn-secondary" onclick="playSound('click'); renderTopicList()">${t("backMap")}</button></div>
+    <span class="badge" style="color:#a78bfa; border-color:#7c3aed;">📝 MOCK RESULT • ${escapeHtml(mockSubject)}</span>
+    <h2 style="font-size:16px; margin:12px 0; line-height:1.5;">Score: ${mockScore} / ${total} (${pct}%)</h2>
+    <div class="capsule-box"><p class="chapter-text">${pct >= 70 ? "Badhaai ho! Performance strong hai — isi streak ko banaye rakhein." : "Practice jaari rakhein: har sawal ke neeche Kaise aur Kyun steps padhein, phir Infinite Practice (New Numbers) se naye sawal solve karein."}</p></div>
+    ${(mockSubject === "Maths" || mockSubject === "Reasoning") ? `<button class="btn-primary" style="background:#7c3aed;" onclick="startInfiniteMock()">♾️ Infinite Practice (New Numbers)</button>` : ""}
+    <button class="btn-primary" style="margin-top:10px;" onclick="startMockTest()">Naya Mock Test (Existing Sawal) →</button>
+  `;
 }
 
 function closeScratchpad() { document.getElementById("scratchpad-modal").classList.add("hidden"); }
@@ -918,7 +1138,7 @@ init();// === Growth & Retention Features ===
     }
   }
   const badge = document.getElementById('streakBadge');
-  if (badge) badge.textContent = '&#128293; Streak: ' + streak.count + ' Days';
+  if (badge) badge.textContent = '🔥 Streak: ' + streak.count + ' Days';
 })();
 
 function shareWhatsApp(subject, score, accuracy) {

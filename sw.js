@@ -1,5 +1,5 @@
-const CACHE_NAME = "apexprep-v9";
-const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./topics_data.js", "./manifest.json"];
+const CACHE_NAME = "apexprep-v11";
+const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./maths_chapters.js", "./topics_data.js", "./dynamic_generator.js", "./manifest.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
