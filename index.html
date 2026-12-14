@@ -37,6 +37,7 @@
         🏆 <span id="rank-label">Rank</span> <b id="global-rank-display">#--</b>
       </button>
       <div class="xp-pill">XP <b id="xp-count">0</b></div><div class="xp-pill" id="streakBadge">🔥 Streak: 0 Days</div>
+      <button class="mock-live-btn" onclick="openMockLobby()">🎯 Live Mock Test</button>
       <button id="rev-btn" class="rev-btn" onclick="openRevision()">
         <span id="rev-label">Revision</span> (<span id="rev-count">0</span>)
       </button>
@@ -47,6 +48,10 @@
 
     <!-- Main Content Viewport -->
     <main id="main-view" class="main-view"></main>
+
+    <!-- Live Mock Test overlays (rendered by mock_engine.js) -->
+    <div id="mock-lobby-overlay" class="mock-overlay hidden"></div>
+    <div id="mock-exam-overlay" class="mock-overlay hidden"></div>
 
     <!-- Footer Controls -->
     <footer class="bottom-bar">
@@ -155,6 +160,7 @@
   <script src="english_chapters.js"></script>
   <script src="topics_data.js"></script>
   <script src="dynamic_generator.js"></script>
+<script src="mock_engine.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script><script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
