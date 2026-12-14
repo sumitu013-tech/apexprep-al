@@ -1,6 +1,11 @@
-if (Array.isArray(window.MATHS_CHAPTERS) && Array.isArray(TOPICS_DATA)) {
-  const mathsIds = new Set(window.MATHS_CHAPTERS.map(ch => ch && ch.id).filter(Boolean));
-  const mergedTopics = [...window.MATHS_CHAPTERS, ...TOPICS_DATA.filter(tp => !mathsIds.has(tp.id))];
+if (Array.isArray(TOPICS_DATA)) {
+  const subjectChapters = [
+    ...(Array.isArray(window.MATHS_CHAPTERS) ? window.MATHS_CHAPTERS : []),
+    ...(Array.isArray(window.REASONING_CHAPTERS) ? window.REASONING_CHAPTERS : []),
+    ...(Array.isArray(window.ENGLISH_CHAPTERS) ? window.ENGLISH_CHAPTERS : []),
+  ];
+  const seenIds = new Set(subjectChapters.map(ch => ch && ch.id).filter(Boolean));
+  const mergedTopics = [...subjectChapters, ...TOPICS_DATA.filter(tp => !seenIds.has(tp.id))];
   TOPICS_DATA.length = 0;
   TOPICS_DATA.push(...mergedTopics);
 }
